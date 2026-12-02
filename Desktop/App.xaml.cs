@@ -37,7 +37,8 @@ namespace Desktop
                 services.AddSingleton<IMessenger, WeakReferenceMessenger>();
 
                 services.AddHostedService<LocalIpService>();
-                services.AddHostedService<Announcer>();
+                services.AddHostedService<AnnouncerService>();
+
                 services.AddHostedService<ApplicationHostService>();
 
                 // Theme manipulation
