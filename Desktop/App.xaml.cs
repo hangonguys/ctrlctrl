@@ -1,4 +1,6 @@
-﻿using Desktop.Services;
+﻿using CommunityToolkit.Mvvm.Messaging;
+using Desktop.Resources;
+using Desktop.Services;
 using Desktop.ViewModels.Pages;
 using Desktop.ViewModels.Windows;
 using Desktop.Views.Pages;
@@ -7,7 +9,6 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using System.IO;
-using System.Reflection;
 using System.Windows.Threading;
 using Wpf.Ui;
 using Wpf.Ui.DependencyInjection;
@@ -31,6 +32,12 @@ namespace Desktop
             {
                 services.AddNavigationViewPageProvider();
 
+                services.AddSingleton(_ => ServerConfig.Load());
+
+                services.AddSingleton<IMessenger, WeakReferenceMessenger>();
+
+                services.AddHostedService<LocalIpService>();
+                services.AddHostedService<Announcer>();
                 services.AddHostedService<ApplicationHostService>();
 
                 // Theme manipulation
