@@ -38,18 +38,18 @@ namespace Desktop.Services
             socket.Connect("1.1.1.1", 65530);
             if (socket.LocalEndPoint == null)
             {
-                _messenger.Send(new LocalIpChanged(null));
+                _messenger.Send(new LocalIpMessage(null));
                 return;
             }
 
             if (socket.LocalEndPoint is not IPEndPoint endpoint)
             {
-                _messenger.Send(new LocalIpChanged(null));
+                _messenger.Send(new LocalIpMessage(null));
                 return;
             }
 
             IPAddress address = endpoint.Address;
-            _messenger.Send(new LocalIpChanged(address));
+            _messenger.Send(new LocalIpMessage(address));
         }
     }
 }

@@ -6,6 +6,6 @@ using System.Text;
 
 namespace Desktop.Helpers
 {
-    public sealed class LocalIpChanged(IPAddress? endpoint)
+    public sealed class LocalIpMessage(IPAddress? endpoint)
     : ValueChangedMessage<IPAddress?>(endpoint);
 }
