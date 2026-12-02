@@ -1,6 +1,4 @@
-﻿using Desktop.Views.Pages;
-using Desktop.Views.Windows;
-using Microsoft.Extensions.DependencyInjection;
+﻿using Desktop.Views.Windows;
 using Microsoft.Extensions.Hosting;
 using Wpf.Ui;
 

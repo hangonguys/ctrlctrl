@@ -1,11 +1,11 @@
 ﻿using CommunityToolkit.Mvvm.Messaging.Messages;
-using System;
-using System.Collections.Generic;
 using System.Net;
-using System.Text;
 
 namespace Desktop.Helpers
 {
+    /// <summary>
+    /// This is for internal event callback from any network changes only.
+    /// </summary>
     public sealed class LocalIpMessage(IPAddress? endpoint)
     : ValueChangedMessage<IPAddress?>(endpoint);
 }

@@ -1,12 +1,9 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
 using Desktop.Helpers;
 using Microsoft.Extensions.Hosting;
-using System;
-using System.Collections.Generic;
 using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
-using System.Text;
 
 namespace Desktop.Services
 {
