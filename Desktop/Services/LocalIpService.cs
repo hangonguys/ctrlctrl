@@ -7,46 +7,56 @@ using System.Net.Sockets;
 
 namespace Desktop.Services
 {
-    internal class LocalIpService(IMessenger messenger) : IHostedService
+    internal sealed class LocalIpService(IMessenger messenger) : IHostedService
     {
-        private readonly IMessenger _messenger = messenger;
+        private readonly Lock _lock = new();
+        private IPAddress? _lastAddress;
+        private bool _hasSent;
 
-        public async Task StartAsync(CancellationToken cancellationToken)
+        public Task StartAsync(CancellationToken cancellationToken)
         {
-            await LocalIpChangeEvent(cancellationToken);
+            NetworkChange.NetworkAddressChanged += OnNetworkAddressChanged;
+            PublishLocalIp();
+            return Task.CompletedTask;
         }
 
-        public async Task StopAsync(CancellationToken cancellationToken)
+        public Task StopAsync(CancellationToken cancellationToken)
         {
-            await Task.CompletedTask;
+            NetworkChange.NetworkAddressChanged -= OnNetworkAddressChanged;
+            return Task.CompletedTask;
         }
 
-        private async Task LocalIpChangeEvent(CancellationToken cancellationToken)
+        private void OnNetworkAddressChanged(object? sender, EventArgs e) => PublishLocalIp();
+
+        private void PublishLocalIp()
         {
-            NetworkChange.NetworkAddressChanged += (_, _) =>
+            lock (_lock)
             {
-                MessageLocalIp();
-            };
-        }
+                IPAddress? address = GetLocalIp();
 
-        public void MessageLocalIp()
-        {
-            using Socket socket = new(AddressFamily.InterNetwork, SocketType.Dgram, 0);
-            socket.Connect("1.1.1.1", 65530);
-            if (socket.LocalEndPoint == null)
-            {
-                _messenger.Send(new LocalIpMessage(null));
-                return;
+                if (_hasSent && Equals(address, _lastAddress))
+                {
+                    return;
+                }
+
+                _hasSent = true;
+                _lastAddress = address;
+                messenger.Send(new LocalIpMessage(address));
             }
+        }
 
-            if (socket.LocalEndPoint is not IPEndPoint endpoint)
+        private static IPAddress? GetLocalIp()
+        {
+            try
             {
-                _messenger.Send(new LocalIpMessage(null));
-                return;
+                using Socket socket = new(AddressFamily.InterNetwork, SocketType.Dgram, 0);
+                socket.Connect("1.1.1.1", 65530);
+                return (socket.LocalEndPoint as IPEndPoint)?.Address;
             }
-
-            IPAddress address = endpoint.Address;
-            _messenger.Send(new LocalIpMessage(address));
+            catch (SocketException)
+            {
+                return null;
+            }
         }
     }
 }
