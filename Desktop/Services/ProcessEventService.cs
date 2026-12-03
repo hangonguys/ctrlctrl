@@ -46,10 +46,8 @@ namespace Desktop.Services
         {
             lock (_messageLock)
             {
-                if (e.ApplicationData.AppPath.IsWhiteSpace())
-                    return;
                 _messenger.Send(new ProcessMessage(e.ApplicationData));
-                Debug.WriteLine(e.ApplicationData.AppPath);
+                Debug.WriteLine(e.ApplicationData.AppName);
             }
         }
 
