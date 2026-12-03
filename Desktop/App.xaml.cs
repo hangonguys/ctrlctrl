@@ -8,6 +8,7 @@ using Desktop.Views.Windows;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using System.Diagnostics;
 using System.IO;
 using System.Windows.Threading;
 using Wpf.Ui;
@@ -38,6 +39,7 @@ namespace Desktop
 
                 services.AddHostedService<LocalIpService>();
                 services.AddHostedService<AnnouncerService>();
+                services.AddHostedService<ProcessEventService>();
 
                 services.AddHostedService<ApplicationHostService>();
 
@@ -75,6 +77,17 @@ namespace Desktop
         /// </summary>
         private async void OnStartup(object sender, StartupEventArgs e)
         {
+            // Avoid any other instance of the same 
+            bool alreadyRunning = Process.GetProcessesByName(
+                Path.GetFileNameWithoutExtension(System.Reflection.Assembly.GetEntryAssembly()!.Location)
+            ).Length > 1;
+
+            if (alreadyRunning)
+            {
+                Shutdown();
+                return;
+            }
+
             await _host.StartAsync();
         }
 
