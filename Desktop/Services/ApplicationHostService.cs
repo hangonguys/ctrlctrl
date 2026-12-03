@@ -41,17 +41,15 @@ namespace Desktop.Services
         /// </summary>
         private async Task HandleActivationAsync()
         {
-            if (!Application.Current.Windows.OfType<MainWindow>().Any())
+            await Application.Current.Dispatcher.InvokeAsync(() =>
             {
-                _navigationWindow = (
-                    _serviceProvider.GetService(typeof(INavigationWindow)) as INavigationWindow
-                )!;
-                _navigationWindow!.ShowWindow();
-
-                _navigationWindow.Navigate(typeof(Views.Pages.DashboardPage));
-            }
-
-            await Task.CompletedTask;
+                if (!Application.Current.Windows.OfType<MainWindow>().Any())
+                {
+                    _navigationWindow = (INavigationWindow)_serviceProvider.GetService(typeof(INavigationWindow))!;
+                    _navigationWindow.ShowWindow();
+                    _navigationWindow.Navigate(typeof(Views.Pages.DashboardPage));
+                }
+            });
         }
     }
 }
