@@ -6,11 +6,10 @@ namespace Desktop.ViewModels.Windows
     public partial class MainWindowViewModel : ObservableObject
     {
         [ObservableProperty]
-        private string _applicationTitle = "WPF UI - Desktop";
+        private string _applicationTitle = "ctrlctrl";
 
         [ObservableProperty]
-        private ObservableCollection<object> _menuItems = new()
-        {
+        private ObservableCollection<object> _menuItems = [
             new NavigationViewItem()
             {
                 Content = "Home",
@@ -23,23 +22,21 @@ namespace Desktop.ViewModels.Windows
                 Icon = new SymbolIcon { Symbol = SymbolRegular.DataHistogram24 },
                 TargetPageType = typeof(Views.Pages.DataPage)
             }
-        };
+        ];
 
         [ObservableProperty]
-        private ObservableCollection<object> _footerMenuItems = new()
-        {
+        private ObservableCollection<object> _footerMenuItems = [
             new NavigationViewItem()
             {
                 Content = "Settings",
                 Icon = new SymbolIcon { Symbol = SymbolRegular.Settings24 },
                 TargetPageType = typeof(Views.Pages.SettingsPage)
             }
-        };
+        ];
 
         [ObservableProperty]
-        private ObservableCollection<MenuItem> _trayMenuItems = new()
-        {
+        private ObservableCollection<MenuItem> _trayMenuItems = [
             new MenuItem { Header = "Home", Tag = "tray_home" }
-        };
+        ];
     }
 }
