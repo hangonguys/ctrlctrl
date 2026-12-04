@@ -7,7 +7,7 @@ using System.Net;
 using System.Net.Sockets;
 using System.Text;
 
-internal sealed class AnnouncerService(ServerConfig serverConfig) : IHostedService, IRecipient<LocalIpMessage>, IDisposable
+internal sealed class AnnouncerService(ServiceSettings serverConfig) : IHostedService, IRecipient<LocalIpMessage>, IRecipient<ServerRestartMessage>, IDisposable
 {
     private static readonly IPEndPoint Group = new(IPAddress.Parse("224.3.29.115"), 45783);
 
@@ -18,6 +18,11 @@ internal sealed class AnnouncerService(ServerConfig serverConfig) : IHostedServi
     private bool _stopped;
 
     public void Receive(LocalIpMessage message)
+    {
+        _ = RestartAsync();
+    }
+
+    public void Receive(ServerRestartMessage message)
     {
         _ = RestartAsync();
     }

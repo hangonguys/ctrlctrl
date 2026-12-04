@@ -1,38 +1,40 @@
-﻿using System.IO;
+﻿using CommunityToolkit.Mvvm.Messaging;
+using Desktop.Helpers;
+using System.IO;
 using System.Text.Json;
 
 namespace Desktop.Resources
 {
 
-    public partial class ServerConfig : ObservableObject
+    public partial class ServiceSettings(IMessenger messenger) : ObservableObject
     {
-        private static readonly string FilePath = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-            "ctrlctrl", "server-config.json"
-        );
-
         [ObservableProperty]
         private string displayName = Environment.MachineName;
 
         [ObservableProperty]
         private ushort port = 45783;
 
-        public static ServerConfig Load()
+        private static readonly string FilePath = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            "ctrlctrl", "service-settings.json"
+        );
+
+        public static ServiceSettings Load(IMessenger messenger)
         {
             try
             {
                 if (File.Exists(FilePath))
                 {
                     var json = File.ReadAllText(FilePath);
-                    return JsonSerializer.Deserialize<ServerConfig>(json) ?? new ServerConfig();
+                    return JsonSerializer.Deserialize<ServiceSettings>(json) ?? new ServiceSettings(messenger);
                 }
             }
             catch (Exception)
             {
-                return new ServerConfig();
+                return new ServiceSettings(messenger);
             }
 
-            var settings = new ServerConfig();
+            var settings = new ServiceSettings(messenger);
             try
             {
                 settings.Save();
@@ -43,6 +45,12 @@ namespace Desktop.Resources
 
         private readonly JsonSerializerOptions Options = new() { WriteIndented = true };
 
+        public void SaveAndNotify()
+        {
+            Save();
+            Notify();
+        }
+
         public void Save()
         {
             Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!);
@@ -51,6 +59,11 @@ namespace Desktop.Resources
             var tmp = FilePath + ".tmp";
             File.WriteAllText(tmp, json);
             File.Move(tmp, FilePath, overwrite: true);
+        }
+
+        public void Notify()
+        {
+            messenger.Send(new ServerRestartMessage());
         }
     }
 }

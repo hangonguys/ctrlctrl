@@ -33,9 +33,11 @@ namespace Desktop
             {
                 services.AddNavigationViewPageProvider();
 
-                services.AddSingleton(_ => ServerConfig.Load());
-
                 services.AddSingleton<IMessenger, WeakReferenceMessenger>();
+
+                services.AddSingleton(
+                    provider => ServiceSettings.Load(provider.GetRequiredService<IMessenger>())
+                );
 
                 services.AddHostedService<LocalIpService>();
                 services.AddHostedService<AnnouncerService>();
