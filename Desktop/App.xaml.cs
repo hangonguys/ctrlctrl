@@ -40,6 +40,7 @@ namespace Desktop
                 );
 
                 services.AddHostedService<LocalIpService>();
+
                 services.AddHostedService<AnnouncerService>();
                 services.AddHostedService<ProcessEventService>();
 
@@ -60,8 +61,6 @@ namespace Desktop
 
                 services.AddSingleton<DashboardPage>();
                 services.AddSingleton<DashboardViewModel>();
-                services.AddSingleton<DataPage>();
-                services.AddSingleton<DataViewModel>();
                 services.AddSingleton<SettingsPage>();
                 services.AddSingleton<SettingsViewModel>();
             }).Build();
