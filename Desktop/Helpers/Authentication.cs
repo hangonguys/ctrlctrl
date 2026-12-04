@@ -2,9 +2,12 @@
 
 namespace Desktop.Helpers
 {
-    public class Authentication
+    public partial class Authentication : ObservableObject
     {
         private byte[]? _code;
+
+        [ObservableProperty]
+        public partial string CodeString { get; set; }
 
         public static Authentication Create()
         {
@@ -18,12 +21,9 @@ namespace Desktop.Helpers
                 result._code[i] = (byte)RandomNumberGenerator.GetInt32(0, 10);
             }
 
-            return result;
-        }
+            result.CodeString = string.Join("", result._code!);
 
-        public string GetCode()
-        {
-            return string.Join("", _code!);
+            return result;
         }
 
         public bool Verify(byte[] checking)
