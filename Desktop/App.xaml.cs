@@ -8,6 +8,7 @@ using Desktop.Views.Windows;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Nefarius.ViGEm.Client;
 using System.Diagnostics;
 using System.IO;
 using System.Windows.Threading;
@@ -33,7 +34,7 @@ namespace Desktop
             {
                 services.AddNavigationViewPageProvider();
 
-                services.AddSingleton<IMessenger, WeakReferenceMessenger>();
+                services.AddSingleton<IMessenger>(WeakReferenceMessenger.Default);
 
                 services.AddSingleton(
                     provider => ServiceSettings.Load(provider.GetRequiredService<IMessenger>())
@@ -41,6 +42,14 @@ namespace Desktop
 
                 services.AddHostedService<LocalIpService>();
 
+                services.AddSingleton<ViGEmClient>();
+                services.AddSingleton<ClientsCentral>();
+                services.AddHostedService(
+                    provider => provider.GetRequiredService<ClientsCentral>()
+                );
+
+                services.AddHostedService<TcpGatewayService>();
+                services.AddHostedService<UdpJoystickService>();
                 services.AddHostedService<AnnouncerService>();
                 services.AddHostedService<ProcessEventService>();
 
