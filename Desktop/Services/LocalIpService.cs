@@ -9,18 +9,17 @@ namespace Desktop.Services
 {
     internal sealed class LocalIpService(IMessenger messenger) : IHostedService
     {
-        private readonly Lock _lock = new();
         private IPAddress? _lastAddress;
         private bool _hasSent;
 
-        public Task StartAsync(CancellationToken cancellationToken)
+        public Task StartAsync(CancellationToken ct)
         {
             NetworkChange.NetworkAddressChanged += OnNetworkAddressChanged;
             PublishLocalIp();
             return Task.CompletedTask;
         }
 
-        public Task StopAsync(CancellationToken cancellationToken)
+        public Task StopAsync(CancellationToken ct)
         {
             NetworkChange.NetworkAddressChanged -= OnNetworkAddressChanged;
             return Task.CompletedTask;
@@ -30,19 +29,16 @@ namespace Desktop.Services
 
         private void PublishLocalIp()
         {
-            lock (_lock)
+            IPAddress? address = GetLocalIp();
+
+            if (_hasSent && Equals(address, _lastAddress))
             {
-                IPAddress? address = GetLocalIp();
-
-                if (_hasSent && Equals(address, _lastAddress))
-                {
-                    return;
-                }
-
-                _hasSent = true;
-                _lastAddress = address;
-                messenger.Send(new LocalIpMessage(address));
+                return;
             }
+
+            _hasSent = true;
+            _lastAddress = address;
+            messenger.Send(new LocalIpMessage(address));
         }
 
         private static IPAddress? GetLocalIp()

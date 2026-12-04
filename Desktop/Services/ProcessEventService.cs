@@ -12,7 +12,7 @@ namespace Desktop.Services
         private EventHookFactory? _eventHookFactory;
         private ApplicationWatcher? _appWatcher;
 
-        public async Task StartAsync(CancellationToken cancellationToken)
+        public async Task StartAsync(CancellationToken ct)
         {
 
             await Task.Run(() =>
@@ -24,10 +24,10 @@ namespace Desktop.Services
                     _appWatcher.OnApplicationWindowChange += OnApplicationWindowChanged;
                     _appWatcher.Start().ThrowIfFailed();
                 }
-            }, cancellationToken);
+            }, ct);
         }
 
-        public Task StopAsync(CancellationToken cancellationToken)
+        public Task StopAsync(CancellationToken ct)
         {
             Dispose();
             return Task.CompletedTask;
