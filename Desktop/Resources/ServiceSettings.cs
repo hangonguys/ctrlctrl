@@ -14,6 +14,9 @@ namespace Desktop.Resources
         [ObservableProperty]
         private ushort port = 45783;
 
+        [ObservableProperty]
+        private Uri communityApi = new("http://127.0.0.1");
+
         private static readonly string FilePath = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
             "ctrlctrl", "service-settings.json"
@@ -29,9 +32,8 @@ namespace Desktop.Resources
                     return JsonSerializer.Deserialize<ServiceSettings>(json) ?? new ServiceSettings(messenger);
                 }
             }
-            catch (Exception)
-            {
-                return new ServiceSettings(messenger);
+            catch {
+                try { File.Move(FilePath, FilePath + ".bad", overwrite: true); } catch { }
             }
 
             var settings = new ServiceSettings(messenger);
