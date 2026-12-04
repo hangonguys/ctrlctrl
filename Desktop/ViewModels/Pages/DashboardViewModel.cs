@@ -3,7 +3,7 @@
     public partial class DashboardViewModel : ObservableObject
     {
         [ObservableProperty]
-        private int _counter = 0;
+        public partial int Counter { get; set; } = 0;
 
         [RelayCommand]
         private void OnCounterIncrement()

@@ -20,6 +20,7 @@
     <Grid.ColumnDefinitions>
       <ColumnDefinition Width="Auto" />
       <ColumnDefinition Width="Auto" />
+      <ColumnDefinition Width="*" />
     </Grid.ColumnDefinitions>
     <ui:Button
       Grid.Column="0"
@@ -33,5 +34,15 @@
       VerticalAlignment="Center"
       Text="{Binding ViewModel.Counter, Mode=OneWay}"
     />
-  </Grid>
+        <ListView Grid.Column="2" ItemsSource="{Binding CentralViewModel.ObservableClients}">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Endpoint"
+                            DisplayMemberBinding="{Binding Key}" />
+                    <GridViewColumn Header="PIN"
+                            DisplayMemberBinding="{Binding Value.Auth.CodeString}" />
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </Grid>
 </Page>
