@@ -1,0 +1,177 @@
+﻿using CommunityToolkit.Mvvm.Messaging;
+using Desktop.Helpers;
+using Nefarius.ViGEm.Client;
+using Nefarius.ViGEm.Client.Targets;
+using Nefarius.ViGEm.Client.Targets.Xbox360;
+using System.Diagnostics;
+using System.Net;
+using System.Net.Sockets;
+
+namespace Desktop.Models
+{
+    public partial class ClientHandler : ObservableObject, IEquatable<ClientHandler>, IDisposable
+    {
+        [ObservableProperty]
+        public partial Authentication Auth { get; set; } = Authentication.Create();
+
+        [ObservableProperty]
+        public partial IPEndPoint Endpoint { get; set; }
+
+        private readonly Guid _connectionId = Guid.NewGuid();
+        private readonly TcpClient _connection;
+        private readonly NetworkStream _stream;
+        private readonly CancellationTokenSource _cts = new();
+        private readonly IXbox360Controller _controller;
+
+        private bool _disposed = false;
+        private bool _controllerConnected = false;
+
+        public ClientHandler(ViGEmClient vigemClient, TcpClient connection)
+        {
+            Endpoint = (IPEndPoint)connection.Client.RemoteEndPoint!;
+            _connection = connection;
+            _stream = _connection.GetStream();
+
+            _controller = vigemClient.CreateXbox360Controller();
+            _controller.AutoSubmitReport = false;
+
+            BootstrapConnection(_cts.Token);
+        }
+
+        private Task BootstrapConnection(CancellationToken ct)
+        {
+            return Task.Run(async () =>
+            {
+                byte[] accept = [1];
+                byte[] refuse = [0];
+
+                try
+                {
+                    bool authResult = await AuthenticationFlow(ct);
+
+                    if (!authResult)
+                    {
+                        await _stream.WriteAsync(refuse, ct);
+                        Dispose();
+                        return;
+                    }
+
+                    await _stream.WriteAsync(accept, ct);
+                    _controller.Connect();
+                    _controllerConnected = true;
+
+                    await ConnectionListener(ct);
+                } catch { }
+
+                Dispose();
+            }, ct);
+        }
+
+        private async Task<bool> AuthenticationFlow(CancellationToken ct)
+        {
+            byte[] flag = new byte[1];
+            byte[] code = new byte[4];
+
+            _connection.ReceiveTimeout = 30000;
+
+            int receives = await _stream.ReadAsync(flag, ct);
+
+            if (receives == 0 || flag[0] != 1)
+                return false;
+            
+
+            await _stream.ReadExactlyAsync(code, ct);
+
+            return Auth.Verify(code);
+        }
+
+        private async Task ConnectionListener(CancellationToken ct)
+        {
+            byte[] flag = new byte[1];
+
+            byte[] pong = [5];
+            byte[] buttonState = new byte[2];
+            byte[] joystickState = new byte[5];
+
+            _connection.ReceiveTimeout = 5000;
+
+            while (await _stream.ReadAsync(flag, ct) != 0)
+            {
+                switch (flag[0])
+                {
+                    case 2:
+                        await _stream.ReadExactlyAsync(buttonState, ct);
+                        _controller.SetButtonState(buttonState[0], buttonState[1] == 1);
+                        break;
+                    case 3:
+                        await _stream.ReadExactlyAsync(buttonState, ct);
+                        _controller.SetSliderValue(buttonState[0], buttonState[1]);
+                        break;
+                    case 4:
+                        await _stream.ReadExactlyAsync(joystickState, ct);
+                        short X = BitConverter.ToInt16(joystickState[1..3], 0);
+                        short Y = BitConverter.ToInt16(joystickState[3..5], 0);
+
+                        switch (joystickState[0])
+                        {
+                            case 0:
+                                _controller.SetAxisValue(Xbox360Axis.LeftThumbX, X);
+                                _controller.SetAxisValue(Xbox360Axis.LeftThumbY, Y);
+                                break;
+                            case 1:
+                                _controller.SetAxisValue(Xbox360Axis.RightThumbX, X);
+                                _controller.SetAxisValue(Xbox360Axis.RightThumbY, Y);
+                                break;
+                        }
+
+                        break;
+                    case 5:
+                        await _stream.WriteAsync(pong, ct);
+                        break;
+                }
+            }
+        }
+
+        public void ReportController()
+        {
+            if (_controllerConnected)
+                _controller.SubmitReport();
+        }
+
+        public void SetControllerAxis(Xbox360Axis axis, short value)
+        {
+            if (_controllerConnected)
+                _controller.SetAxisValue(axis, value);
+        }
+
+        public void Dispose()
+        {
+            if (_disposed)
+            {
+                GC.SuppressFinalize(this);
+                return;
+            }
+
+            _connection.Close();
+            _cts.Cancel();
+
+            _controllerConnected = false;
+            _controller.Disconnect();
+            
+            WeakReferenceMessenger.Default.Send(new ClientSelfDisposeMessage(Endpoint));
+
+            _disposed = true;
+            GC.SuppressFinalize(this);
+        }
+
+        public bool Equals(ClientHandler? other)
+        {
+            if (other is null) return false;
+            return _connectionId == other._connectionId;
+        }
+
+        public override bool Equals(object? obj) => Equals(obj as ClientHandler);
+
+        public override int GetHashCode() => _connectionId.GetHashCode();
+    }
+}
