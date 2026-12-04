@@ -16,6 +16,9 @@ namespace Desktop.Resources
         public partial ushort Port { get; set; } = 45783;
 
         [ObservableProperty]
+        public partial int PollingRate { get; set; } = 280;
+
+        [ObservableProperty]
         public partial Uri CommunityApi { get; set; } = new("http://127.0.0.1");
 
         private static readonly string FilePath = Path.Combine(
@@ -66,7 +69,7 @@ namespace Desktop.Resources
 
         public void Notify()
         {
-            messenger.Send(new ServerRestartMessage());
+            messenger.Send(new ServiceRestartMessage());
         }
     }
 }
