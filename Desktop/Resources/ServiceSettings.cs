@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
 using Desktop.Helpers;
+using Desktop.Models;
 using System.IO;
 using System.Text.Json;
 
@@ -9,13 +10,13 @@ namespace Desktop.Resources
     public partial class ServiceSettings(IMessenger messenger) : ObservableObject
     {
         [ObservableProperty]
-        private string displayName = Environment.MachineName;
+        public partial string DisplayName { get; set; } = Environment.MachineName;
 
         [ObservableProperty]
-        private ushort port = 45783;
+        public partial ushort Port { get; set; } = 45783;
 
         [ObservableProperty]
-        private Uri communityApi = new("http://127.0.0.1");
+        public partial Uri CommunityApi { get; set; } = new("http://127.0.0.1");
 
         private static readonly string FilePath = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
