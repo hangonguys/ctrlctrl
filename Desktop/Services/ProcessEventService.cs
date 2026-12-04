@@ -6,18 +6,11 @@ using System.Diagnostics;
 
 namespace Desktop.Services
 {
-    internal class ProcessEventService : IHostedService, IDisposable
+    internal class ProcessEventService(IMessenger messenger) : IHostedService, IDisposable
     {
-        private readonly Lock _messageLock = new();
         private readonly Lock _hookLock = new();
         private EventHookFactory? _eventHookFactory;
         private ApplicationWatcher? _appWatcher;
-        private IMessenger _messenger;
-
-        public ProcessEventService(IMessenger messenger)
-        {
-            _messenger = messenger;
-        }
 
         public async Task StartAsync(CancellationToken cancellationToken)
         {
@@ -44,11 +37,7 @@ namespace Desktop.Services
 
         private void PublishProcessDetails(ApplicationEventArgs e)
         {
-            lock (_messageLock)
-            {
-                _messenger.Send(new ProcessMessage(e.ApplicationData));
-                Debug.WriteLine(e.ApplicationData.AppName);
-            }
+            messenger.Send(new ProcessMessage(e.ApplicationData));
         }
 
         public void Dispose()
