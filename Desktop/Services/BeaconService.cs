@@ -8,19 +8,19 @@ using System.Net.Sockets;
 using System.Text;
 namespace Desktop.Services
 { 
-    internal class AnnouncerService : IHostedService, IRecipient<LocalIpMessage>, IRecipient<ServiceRestartMessage>, IDisposable
+    internal class BeaconService : IHostedService, IRecipient<LocalIpMessage>, IRecipient<ServiceRestartMessage>, IDisposable
     {
         private static readonly IPEndPoint Group = new(IPAddress.Parse("224.3.29.115"), 45783);
 
         private readonly SemaphoreSlim _gate = new(1, 1);
-        private UdpClient? _announcer;
+        private UdpClient? _lighthouse;
         private CancellationTokenSource? _cts;
         private Task? _loop;
         private bool _stopped;
 
         private readonly ServiceSettings _serviceSettings;
 
-        public AnnouncerService(ServiceSettings serviceSettings, IMessenger messenger)
+        public BeaconService(ServiceSettings serviceSettings, IMessenger messenger)
         {
             _serviceSettings = serviceSettings;
             messenger.RegisterAll(this);
@@ -70,34 +70,35 @@ namespace Desktop.Services
 
         private void StartCore()
         {
-            UdpClient announcer = new();
+            UdpClient lighthouse = new();
 
             try
             {
-                announcer.ExclusiveAddressUse = false;
-                announcer.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
-                announcer.Client.Bind(new IPEndPoint(IPAddress.Any, Group.Port));
+                lighthouse.ExclusiveAddressUse = false;
+                lighthouse.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
+                lighthouse.Client.Bind(new IPEndPoint(IPAddress.Any, Group.Port));
 
-                announcer.JoinMulticastGroup(Group.Address, IPAddress.Any);
+                lighthouse.JoinMulticastGroup(Group.Address, IPAddress.Any);
+                lighthouse.Connect(Group);
             }
             catch
             {
-                announcer.Dispose();
+                lighthouse.Dispose();
                 throw;
             }
 
             var cts = new CancellationTokenSource();
-            _announcer = announcer;
+            _lighthouse = lighthouse;
             _cts = cts;
-            _loop = Task.Run(() => ReceiveLoopAsync(announcer, cts.Token));
+            _loop = Task.Run(() => ReceiveLoopAsync(lighthouse, cts.Token));
         }
 
         private async Task StopCoreAsync()
         {
-            var client = _announcer;
+            var client = _lighthouse;
             var cts = _cts;
             var loop = _loop;
-            _announcer = null; _cts = null; _loop = null;
+            _lighthouse = null; _cts = null; _loop = null;
 
             cts?.Cancel();
             client?.Dispose();
@@ -108,7 +109,7 @@ namespace Desktop.Services
             cts?.Dispose();
         }
 
-        private byte[] MakeReply()
+        private byte[] MakeBeacon()
         {
             const int headerLength = 3;
             int nameLength = Encoding.UTF8.GetByteCount(_serviceSettings.DisplayName);
@@ -123,26 +124,21 @@ namespace Desktop.Services
 
         private async Task ReceiveLoopAsync(UdpClient client, CancellationToken ct)
         {
-            byte[] reply = MakeReply();
+            byte[] beacon = MakeBeacon();
 
-            while (!ct.IsCancellationRequested)
+            using var timer = new PeriodicTimer(TimeSpan.FromMilliseconds(1000));
+
+            while (await timer.WaitForNextTickAsync(ct).ConfigureAwait(false))
             {
                 try
                 {
-                    var result = await client.ReceiveAsync(ct);
-                    var data = result.Buffer;
-
-                    if (data.Length != 0 && data[0] == 0)
-                    {
-                        client.Send(reply, result.RemoteEndPoint);
-                    }
+                    await client.SendAsync(beacon, ct);
                 }
                 catch (OperationCanceledException) { break; }
                 catch (ObjectDisposedException) { break; }
                 catch (SocketException)
                 {
                     if (ct.IsCancellationRequested) break;
-                    await Task.Delay(250, CancellationToken.None);
                 }
             }
         }
