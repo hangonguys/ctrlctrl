@@ -7,8 +7,11 @@ using System.Net.Sockets;
 
 namespace Desktop.Services
 {
-    internal sealed class LocalIpService(IMessenger messenger) : IHostedService
+    public partial class LocalIpService(IMessenger messenger) : ObservableObject, IHostedService
     {
+        [ObservableProperty]
+        public partial IPAddress? LocalEndpoint { get; private set; }
+
         private IPAddress? _lastAddress;
         private bool _hasSent;
 
@@ -38,6 +41,8 @@ namespace Desktop.Services
 
             _hasSent = true;
             _lastAddress = address;
+
+            LocalEndpoint = address;
             messenger.Send(new LocalIpMessage(address));
         }
 

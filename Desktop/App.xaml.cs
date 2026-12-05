@@ -34,25 +34,34 @@ namespace Desktop
             {
                 services.AddNavigationViewPageProvider();
 
+                // Zero: Messaging.
                 services.AddSingleton<IMessenger>(WeakReferenceMessenger.Default);
 
+                // First layer: Service settings.
                 services.AddSingleton(
                     provider => ServiceSettings.Load(provider.GetRequiredService<IMessenger>())
                 );
 
-                services.AddHostedService<LocalIpService>();
+                // Second layer: Network change handler + Windows API hook.
+                services.AddSingleton<LocalIpService>();
+                services.AddHostedService(
+                    provider => provider.GetRequiredService<LocalIpService>()
+                );
+                services.AddHostedService<ProcessEventService>();
 
+                // Third layer: Controller + Clients store.
                 services.AddSingleton<ViGEmClient>();
                 services.AddSingleton<ClientsCentral>();
                 services.AddHostedService(
                     provider => provider.GetRequiredService<ClientsCentral>()
                 );
 
+                // Forth layer: Network services.
                 services.AddHostedService<TcpGatewayService>();
                 services.AddHostedService<UdpJoystickService>();
                 services.AddHostedService<BeaconService>();
-                services.AddHostedService<ProcessEventService>();
 
+                services.AddSingleton<QrGeneration>();
                 services.AddHostedService<ApplicationHostService>();
 
                 // Theme manipulation
