@@ -6,7 +6,7 @@ namespace Desktop.ViewModels.Windows
     public partial class MainWindowViewModel : ObservableObject
     {
         [ObservableProperty]
-        private string _applicationTitle = "ctrlctrl";
+        private string _applicationTitle = "Ctrlctrl";
 
         [ObservableProperty]
         private ObservableCollection<object> _menuItems = [
