@@ -3,7 +3,6 @@ using Desktop.Helpers;
 using Nefarius.ViGEm.Client;
 using Nefarius.ViGEm.Client.Targets;
 using Nefarius.ViGEm.Client.Targets.Xbox360;
-using System.Diagnostics;
 using System.Net;
 using System.Net.Sockets;
 
@@ -147,25 +146,41 @@ namespace Desktop.Models
                 _controller.SetAxisValue(axis, value);
         }
 
+        public void DisposeSilenty()
+        {
+            if (Interlocked.Exchange(ref _disposed, true)) return;
+            Cleanup();
+
+            GC.SuppressFinalize(this);
+        }
+
         public void Dispose()
         {
-            if (_disposed)
-            {
-                GC.SuppressFinalize(this);
-                return;
-            }
+            if (Interlocked.Exchange(ref _disposed, true)) return;
+            SelfBanish();
+            Cleanup();
+
+            GC.SuppressFinalize(this);
+        }
+
+        ~ClientHandler()
+        {
+            if (Interlocked.Exchange(ref _disposed, true)) return;
+            SelfBanish();
+            Cleanup();
+        }
+
+        private void Cleanup()
+        {
+            Activated = false;
 
             _connection.Close();
             _cts.Cancel();
 
-            Activated = false;
             _controller.Disconnect();
-            
-            WeakReferenceMessenger.Default.Send(new ClientSelfBanishMessage(Endpoint));
-
-            _disposed = true;
-            GC.SuppressFinalize(this);
         }
+
+        private void SelfBanish() => WeakReferenceMessenger.Default.Send(new ClientSelfBanishMessage(Endpoint));
 
         public bool Equals(ClientHandler? other)
         {
