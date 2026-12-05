@@ -5,7 +5,6 @@ using Desktop.Resources;
 using Microsoft.Extensions.Hosting;
 using System.Collections.Concurrent;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Net;
 
@@ -52,7 +51,6 @@ namespace Desktop.Services
         public async Task StopAsync(CancellationToken ct)
         {
             await _gate.WaitAsync(ct);
-            _clients.Clear();
             try
             {
                 _stopped = true;
@@ -64,7 +62,6 @@ namespace Desktop.Services
         private async Task RestartAsync()
         {
             await _gate.WaitAsync();
-            _clients.Clear();
             try
             {
                 if (_stopped) return;
@@ -93,6 +90,15 @@ namespace Desktop.Services
             {
                 try { await loop; } catch { /* cam dung vao */ }
             }
+
+            foreach (var client in _clients.Values)
+            {
+                client.DisposeSilenty();
+            }
+
+            _clients.Clear();
+            _observableClients.Clear();
+
             cts?.Dispose();
         }
 
