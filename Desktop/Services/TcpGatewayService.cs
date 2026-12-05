@@ -4,10 +4,8 @@ using Desktop.Models;
 using Desktop.Resources;
 using Microsoft.Extensions.Hosting;
 using Nefarius.ViGEm.Client;
-using System.Diagnostics;
 using System.Net;
 using System.Net.Sockets;
-using System.Security.Cryptography;
 
 namespace Desktop.Services
 {

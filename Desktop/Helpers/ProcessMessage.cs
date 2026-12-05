@@ -1,6 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.Messaging.Messages;
 using EventHook;
-using System.Net;
 
 namespace Desktop.Helpers
 {

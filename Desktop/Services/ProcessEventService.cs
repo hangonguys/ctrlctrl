@@ -2,7 +2,6 @@
 using Desktop.Helpers;
 using EventHook;
 using Microsoft.Extensions.Hosting;
-using System.Diagnostics;
 
 namespace Desktop.Services
 {

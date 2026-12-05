@@ -1,15 +1,11 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
 using Desktop.Helpers;
-using Desktop.Models;
 using Desktop.Resources;
 using Microsoft.Extensions.Hosting;
-using Nefarius.ViGEm.Client;
 using Nefarius.ViGEm.Client.Targets.Xbox360;
 using System.Buffers.Binary;
-using System.Diagnostics;
 using System.Net;
 using System.Net.Sockets;
-using System.Security.Cryptography;
 
 namespace Desktop.Services
 {
