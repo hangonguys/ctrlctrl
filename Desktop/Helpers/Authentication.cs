@@ -4,10 +4,10 @@ namespace Desktop.Helpers
 {
     public partial class Authentication : ObservableObject
     {
-        private byte[]? _code;
-
         [ObservableProperty]
-        public partial string CodeString { get; set; }
+        public partial string CodeString { get; private set; }
+
+        private byte[]? _code;
 
         public static Authentication Create()
         {

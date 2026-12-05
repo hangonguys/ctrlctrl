@@ -7,7 +7,6 @@ namespace Desktop.Helpers
     /// 
     /// This message can be sent after user updates any value on the server config.
     /// </summary>
-    /// <param name="endpoint"></param>
     public sealed class ServiceRestartMessage()
     : ValueChangedMessage<bool>(true);
 }

@@ -11,14 +11,16 @@ using System.Net;
 
 namespace Desktop.Services
 {
-    public partial class ClientsCentral : ObservableObject, IHostedService, IRecipient<ClientSelfDisposeMessage>, IRecipient<ServiceRestartMessage>, IDisposable
+    public partial class ClientsCentral : ObservableObject, IHostedService, IRecipient<ClientSelfBanishMessage>, IRecipient<ServiceRestartMessage>, IDisposable
     {
         private readonly ConcurrentDictionary<IPEndPoint, ClientHandler> _clients = new();
+
+        private readonly ObservableCollection<KeyValuePair<IPEndPoint, ClientHandler>> _observableClients = [];
 
         /// <summary>
         /// This field is only used to display on the UI.
         /// </summary>
-        public ObservableCollection<KeyValuePair<IPEndPoint, ClientHandler>> ObservableClients { get; } = [];
+        public ReadOnlyObservableCollection<KeyValuePair<IPEndPoint, ClientHandler>> ObservableClients { get; }
 
         private readonly SemaphoreSlim _gate = new(1, 1);
         private CancellationTokenSource? _cts;
@@ -29,6 +31,7 @@ namespace Desktop.Services
 
         public ClientsCentral(ServiceSettings serviceSettings, IMessenger messenger)
         {
+            ObservableClients = new(_observableClients);
             _serviceSettings = serviceSettings;
             messenger.RegisterAll(this);
         }
@@ -106,7 +109,7 @@ namespace Desktop.Services
             }
         }
 
-        public void Receive(ClientSelfDisposeMessage message)
+        public void Receive(ClientSelfBanishMessage message)
         {
             RemoveClient(message.Value);
         }
@@ -120,8 +123,8 @@ namespace Desktop.Services
                 {
                     int index = FindIndex(client.Endpoint);
                     var item = new KeyValuePair<IPEndPoint, ClientHandler>(client.Endpoint, client);
-                    if (index >= 0) ObservableClients[index] = item;
-                    else ObservableClients.Add(item);
+                    if (index >= 0) _observableClients[index] = item;
+                    else _observableClients.Add(item);
                 });
         }
 
@@ -135,7 +138,7 @@ namespace Desktop.Services
                 Application.Current.Dispatcher.InvokeAsync(() =>
                 {
                     int index = FindIndex(endpoint);
-                    if (index >= 0) ObservableClients.RemoveAt(index);
+                    if (index >= 0) _observableClients.RemoveAt(index);
                 });
         }
 

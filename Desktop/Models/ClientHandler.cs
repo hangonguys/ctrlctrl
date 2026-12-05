@@ -12,10 +12,13 @@ namespace Desktop.Models
     public partial class ClientHandler : ObservableObject, IEquatable<ClientHandler>, IDisposable
     {
         [ObservableProperty]
-        public partial Authentication Auth { get; set; } = Authentication.Create();
+        public partial Authentication Auth { get; private set; } = Authentication.Create();
 
         [ObservableProperty]
-        public partial IPEndPoint Endpoint { get; set; }
+        public partial IPEndPoint Endpoint { get; private set; }
+
+        [ObservableProperty]
+        public partial bool Activated { get; private set; } = false;
 
         private readonly Guid _connectionId = Guid.NewGuid();
         private readonly TcpClient _connection;
@@ -24,11 +27,11 @@ namespace Desktop.Models
         private readonly IXbox360Controller _controller;
 
         private bool _disposed = false;
-        private bool _controllerConnected = false;
 
         public ClientHandler(ViGEmClient vigemClient, TcpClient connection)
         {
             Endpoint = (IPEndPoint)connection.Client.RemoteEndPoint!;
+
             _connection = connection;
             _stream = _connection.GetStream();
 
@@ -58,7 +61,7 @@ namespace Desktop.Models
 
                     await _stream.WriteAsync(accept, ct);
                     _controller.Connect();
-                    _controllerConnected = true;
+                    Activated = true;
 
                     await ConnectionListener(ct);
                 } catch { }
@@ -134,13 +137,13 @@ namespace Desktop.Models
 
         public void ReportController()
         {
-            if (_controllerConnected)
+            if (Activated)
                 _controller.SubmitReport();
         }
 
         public void SetControllerAxis(Xbox360Axis axis, short value)
         {
-            if (_controllerConnected)
+            if (Activated)
                 _controller.SetAxisValue(axis, value);
         }
 
@@ -155,10 +158,10 @@ namespace Desktop.Models
             _connection.Close();
             _cts.Cancel();
 
-            _controllerConnected = false;
+            Activated = false;
             _controller.Disconnect();
             
-            WeakReferenceMessenger.Default.Send(new ClientSelfDisposeMessage(Endpoint));
+            WeakReferenceMessenger.Default.Send(new ClientSelfBanishMessage(Endpoint));
 
             _disposed = true;
             GC.SuppressFinalize(this);
