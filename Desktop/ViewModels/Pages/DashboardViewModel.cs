@@ -1,4 +1,7 @@
-﻿namespace Desktop.ViewModels.Pages
+﻿using CommunityToolkit.Mvvm.Messaging;
+using Desktop.Helpers;
+
+namespace Desktop.ViewModels.Pages
 {
     public partial class DashboardViewModel : ObservableObject
     {
@@ -8,6 +11,7 @@
         [RelayCommand]
         private void OnCounterIncrement()
         {
+            WeakReferenceMessenger.Default.Send(new ServiceRestartMessage());
             Counter++;
         }
     }
