@@ -50,7 +50,7 @@ namespace Desktop
 
                 services.AddHostedService<TcpGatewayService>();
                 services.AddHostedService<UdpJoystickService>();
-                services.AddHostedService<AnnouncerService>();
+                services.AddHostedService<BeaconService>();
                 services.AddHostedService<ProcessEventService>();
 
                 services.AddHostedService<ApplicationHostService>();
