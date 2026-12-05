@@ -135,7 +135,7 @@ namespace Desktop.Services
         }
 
         public void RemoveClient(ClientHandler client) => RemoveClient(client.Endpoint);
-        
+
         public void RemoveClient(IPEndPoint endpoint)
         {
             var result = _clients.TryRemove(endpoint, out _);

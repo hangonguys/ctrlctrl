@@ -63,7 +63,8 @@ namespace Desktop.Models
                     Activated = true;
 
                     await ConnectionListener(ct);
-                } catch { }
+                }
+                catch { }
 
                 Dispose();
             }, ct);
@@ -80,7 +81,7 @@ namespace Desktop.Models
 
             if (receives == 0 || flag[0] != 1)
                 return false;
-            
+
 
             await _stream.ReadExactlyAsync(code, ct);
 

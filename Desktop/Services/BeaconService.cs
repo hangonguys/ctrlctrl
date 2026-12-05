@@ -7,7 +7,7 @@ using System.Net;
 using System.Net.Sockets;
 using System.Text;
 namespace Desktop.Services
-{ 
+{
     internal class BeaconService : IHostedService, IRecipient<LocalIpMessage>, IRecipient<ServiceRestartMessage>, IDisposable
     {
         private static readonly IPEndPoint Group = new(IPAddress.Parse("224.3.29.115"), 45783);

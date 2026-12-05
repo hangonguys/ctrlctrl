@@ -42,7 +42,8 @@ namespace Desktop.Resources
                     return JsonSerializer.Deserialize<ServiceSettings>(json) ?? new ServiceSettings(messenger);
                 }
             }
-            catch {
+            catch
+            {
                 try { File.Move(FilePath, FilePath + ".bad", overwrite: true); } catch { }
             }
 
