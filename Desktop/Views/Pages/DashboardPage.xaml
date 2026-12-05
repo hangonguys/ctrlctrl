@@ -41,6 +41,8 @@
                             DisplayMemberBinding="{Binding Key}" />
                     <GridViewColumn Header="PIN"
                             DisplayMemberBinding="{Binding Value.Auth.CodeString}" />
+                    <GridViewColumn Header="Activated"
+                            DisplayMemberBinding="{Binding Value.Activated}" />
                 </GridView>
             </ListView.View>
         </ListView>
