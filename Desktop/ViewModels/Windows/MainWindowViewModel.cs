@@ -19,7 +19,13 @@ namespace Desktop.ViewModels.Windows
                 Content = "Home",
                 Icon = new SymbolIcon { Symbol = SymbolRegular.Home24 },
                 TargetPageType = typeof(Views.Pages.DashboardPage)
-            }
+            },
+            new NavigationViewItem()
+            {
+                Content = "List Connection",
+                Icon = new SymbolIcon { Symbol = SymbolRegular.PlugConnected20 },
+                TargetPageType = typeof(Views.Pages.Devices)
+            },
         ];
 
         [ObservableProperty]
