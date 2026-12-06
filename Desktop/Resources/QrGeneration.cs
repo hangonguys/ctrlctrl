@@ -3,6 +3,7 @@ using Desktop.Helpers;
 using Desktop.Services;
 using QRCoder;
 using System.Text;
+using System.Threading.Channels;
 
 namespace Desktop.Resources
 {
@@ -14,23 +15,36 @@ namespace Desktop.Resources
         private readonly ServiceSettings _serviceSettings;
         private readonly LocalIpService _localIpService;
 
+        private readonly Channel<bool> _regenQrRequest = Channel.CreateUnbounded<bool>(new UnboundedChannelOptions { SingleReader = true });
+
         public QrGeneration(ServiceSettings serviceSettings, LocalIpService localIpService, IMessenger messenger)
         {
             _serviceSettings = serviceSettings;
             _localIpService = localIpService;
+
             QrImage = PngByteQRCodeHelper.GetQRCode(MakeConnectionString(), QRCodeGenerator.ECCLevel.Q, 20);
+
+            Task.Run(RegenQrLoop);
 
             messenger.RegisterAll(this);
         }
 
         public void Receive(LocalIpMessage message)
         {
-            QrImage = PngByteQRCodeHelper.GetQRCode(MakeConnectionString(), QRCodeGenerator.ECCLevel.Q, 20);
+            _regenQrRequest.Writer.TryWrite(true);
         }
 
         public void Receive(ServiceRestartMessage message)
         {
-            QrImage = PngByteQRCodeHelper.GetQRCode(MakeConnectionString(), QRCodeGenerator.ECCLevel.Q, 20);
+            _regenQrRequest.Writer.TryWrite(true);
+        }
+
+        private async Task RegenQrLoop()
+        {
+            await foreach (var _ in _regenQrRequest.Reader.ReadAllAsync())
+            {
+                QrImage = PngByteQRCodeHelper.GetQRCode(MakeConnectionString(), QRCodeGenerator.ECCLevel.Q, 20);
+            }
         }
 
         private string MakeConnectionString() =>
