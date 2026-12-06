@@ -1,9 +1,13 @@
-﻿using System.Collections.ObjectModel;
+﻿using CommunityToolkit.Mvvm.Messaging;
+using Desktop.Helpers;
+using Microsoft.Extensions.DependencyInjection;
+using System.Collections.ObjectModel;
+using Wpf.Ui;
 using Wpf.Ui.Controls;
 
 namespace Desktop.ViewModels.Windows
 {
-    public partial class MainWindowViewModel : ObservableObject
+    public partial class MainWindowViewModel(IServiceProvider serviceProvider) : ObservableObject
     {
         [ObservableProperty]
         private string _applicationTitle = "Ctrlctrl";
@@ -28,9 +32,30 @@ namespace Desktop.ViewModels.Windows
             }
         ];
 
-        [ObservableProperty]
-        private ObservableCollection<MenuItem> _trayMenuItems = [
-            new MenuItem { Header = "Home", Tag = "tray_home" }
-        ];
+        [RelayCommand]
+        public static void Open() { 
+            Application.Current.MainWindow?.Show();
+        }
+
+        [RelayCommand]
+        public static void RestartServer()
+        {
+            WeakReferenceMessenger.Default.Send(new ServiceRestartMessage());
+        }
+
+        [RelayCommand]
+        public void OpenSettings()
+        {
+            var navigationWindow = (INavigationWindow)serviceProvider.GetService(typeof(INavigationWindow))!;
+            navigationWindow.Navigate(typeof(Views.Pages.SettingsPage));
+
+            Application.Current.MainWindow?.Show();
+        }
+
+        [RelayCommand]
+        public static void Exit()
+        {
+            Application.Current.Shutdown();
+        }
     }
 }
