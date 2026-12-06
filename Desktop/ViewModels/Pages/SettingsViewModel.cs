@@ -1,10 +1,18 @@
-﻿using Wpf.Ui.Abstractions.Controls;
+﻿using Desktop.Views.Pages;
+using Wpf.Ui.Abstractions.Controls;
 using Wpf.Ui.Appearance;
+using Desktop.Resources;
 
 namespace Desktop.ViewModels.Pages
 {
     public partial class SettingsViewModel : ObservableObject, INavigationAware
     {
+        private readonly ServiceSettings _serviceSettings;
+
+        public SettingsViewModel(ServiceSettings serviceSettings)
+        {
+            _serviceSettings = serviceSettings;
+        }
         private bool _isInitialized = false;
 
         [ObservableProperty]
@@ -61,5 +69,29 @@ namespace Desktop.ViewModels.Pages
                     break;
             }
         }
+
+        [ObservableProperty]
+        private string _PollingRate;
+
+        [ObservableProperty]
+        private string _Port;
+
+        [RelayCommand]
+        public void SaveSettings()
+        {
+            if (int.TryParse(_PollingRate,out int pollingRate))
+            {
+                _serviceSettings.PollingRate = pollingRate;
+                _serviceSettings.SaveAndNotify();
+            }
+
+            if (ushort.TryParse(_Port, out ushort port))
+            {
+                _serviceSettings.Port = port;
+                _serviceSettings.SaveAndNotify();
+            }
+
+        }
+
     }
 }

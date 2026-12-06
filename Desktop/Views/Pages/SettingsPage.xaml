@@ -20,6 +20,30 @@
         <helpers:EnumToBooleanConverter x:Key="EnumToBooleanConverter" />
     </Page.Resources>
     <StackPanel>
+        <ui:CardControl Grid.Column="0">
+            <ui:CardControl.Header>
+                <ui:TextBox PlaceholderText="Enter polling rate" Text="{Binding ViewModel.PollingRate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            </ui:CardControl.Header>
+            <ui:CardControl.Content>
+                <ui:Button
+                    Appearance="Primary"
+                    Command="{Binding ViewModel.SaveSettingsCommand}"
+                    Content="Apply" />
+            </ui:CardControl.Content>
+        </ui:CardControl>
+
+        <ui:CardControl Grid.Column="0">
+            <ui:CardControl.Header>
+                <ui:TextBox PlaceholderText="Enter Port" Text="{Binding ViewModel.Port, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            </ui:CardControl.Header>
+            <ui:CardControl.Content>
+                <ui:Button
+                    Appearance="Primary"
+                    Command="{Binding ViewModel.SaveSettingsCommand}"
+                    Content="Apply" />
+            </ui:CardControl.Content>
+        </ui:CardControl>
+
         <TextBlock
             FontSize="20"
             FontWeight="Medium"
