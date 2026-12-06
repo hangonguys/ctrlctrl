@@ -1,4 +1,5 @@
 ﻿using Desktop.ViewModels.Windows;
+using System.ComponentModel;
 using Wpf.Ui;
 using Wpf.Ui.Abstractions;
 using Wpf.Ui.Appearance;
@@ -60,6 +61,13 @@ namespace Desktop.Views.Windows
         public void SetServiceProvider(IServiceProvider serviceProvider)
         {
             throw new NotImplementedException();
+        }
+
+        [RelayCommand]
+        private new void Closing(CancelEventArgs e)
+        {
+            e.Cancel = true;
+            Hide();
         }
     }
 }
