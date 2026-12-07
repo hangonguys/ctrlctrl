@@ -7,42 +7,49 @@ namespace Desktop.ViewModels.Pages
 {
     public partial class SettingsViewModel : ObservableObject, INavigationAware
     {
+        [ObservableProperty]
+        public partial string PollingRate { get; set; }
+
+        [ObservableProperty]
+        public partial ushort Port { get; set; }
+
+        [ObservableProperty]
+        public partial ApplicationTheme CurrentTheme { get; set; } = ApplicationTheme.Unknown;
+
         private readonly ServiceSettings _serviceSettings;
 
         public SettingsViewModel(ServiceSettings serviceSettings)
         {
             _serviceSettings = serviceSettings;
+            PopulateViewModel();
         }
-        private bool _isInitialized = false;
-
-        [ObservableProperty]
-        private string _appVersion = String.Empty;
-
-        [ObservableProperty]
-        private ApplicationTheme _currentTheme = ApplicationTheme.Unknown;
 
         public Task OnNavigatedToAsync()
         {
-            if (!_isInitialized)
-                InitializeViewModel();
-
+            PopulateViewModel();
             return Task.CompletedTask;
+        }
+
+        private void PopulateViewModel()
+        {
+            CurrentTheme = ApplicationThemeManager.GetAppTheme();
+            PollingRate = _serviceSettings.PollingRate.ToString();
+            Port = _serviceSettings.Port;
         }
 
         public Task OnNavigatedFromAsync() => Task.CompletedTask;
 
-        private void InitializeViewModel()
+        [RelayCommand]
+        public void SaveSettings()
         {
-            CurrentTheme = ApplicationThemeManager.GetAppTheme();
-            AppVersion = $"UiDesktopApp1 - {GetAssemblyVersion()}";
+            if (int.TryParse(PollingRate, out int pollingRate))
+            {
+                _serviceSettings.PollingRate = pollingRate;
+                _serviceSettings.SaveAndNotify();
+            }
 
-            _isInitialized = true;
-        }
-
-        private string GetAssemblyVersion()
-        {
-            return System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.ToString()
-                ?? String.Empty;
+            _serviceSettings.Port = Port;
+            _serviceSettings.SaveAndNotify();
         }
 
         [RelayCommand]
@@ -69,29 +76,5 @@ namespace Desktop.ViewModels.Pages
                     break;
             }
         }
-
-        [ObservableProperty]
-        private string _PollingRate;
-
-        [ObservableProperty]
-        private string _Port;
-
-        [RelayCommand]
-        public void SaveSettings()
-        {
-            if (int.TryParse(_PollingRate,out int pollingRate))
-            {
-                _serviceSettings.PollingRate = pollingRate;
-                _serviceSettings.SaveAndNotify();
-            }
-
-            if (ushort.TryParse(_Port, out ushort port))
-            {
-                _serviceSettings.Port = port;
-                _serviceSettings.SaveAndNotify();
-            }
-
-        }
-
     }
 }

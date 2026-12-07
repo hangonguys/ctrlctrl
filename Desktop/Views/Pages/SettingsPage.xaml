@@ -20,28 +20,36 @@
         <helpers:EnumToBooleanConverter x:Key="EnumToBooleanConverter" />
     </Page.Resources>
     <StackPanel>
-        <ui:CardControl Grid.Column="0">
+        <ui:CardControl
+            Margin="4"
+            Padding="20,10,20,10"
+            Icon="{ui:SymbolIcon Symbol=PlugConnected24}">
             <ui:CardControl.Header>
-                <ui:TextBox PlaceholderText="Enter polling rate" Text="{Binding ViewModel.PollingRate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <StackPanel>
+                    <ui:TextBlock
+                        Margin="0"
+                        FontTypography="BodyStrong"
+                        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                        Text="Server Port"
+                        TextWrapping="WrapWithOverflow" />
+                    <ui:TextBlock
+                        Appearance="Secondary"
+                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                        Text="Change which port does the server to communicate to clients."
+                        TextWrapping="WrapWithOverflow" />
+                    <ui:TextBlock
+                        Appearance="Secondary"
+                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                        Text="This option can't change discovery port."
+                        TextWrapping="WrapWithOverflow" />
+                </StackPanel>
             </ui:CardControl.Header>
-            <ui:CardControl.Content>
-                <ui:Button
-                    Appearance="Primary"
-                    Command="{Binding ViewModel.SaveSettingsCommand}"
-                    Content="Apply" />
-            </ui:CardControl.Content>
-        </ui:CardControl>
-
-        <ui:CardControl Grid.Column="0">
-            <ui:CardControl.Header>
-                <ui:TextBox PlaceholderText="Enter Port" Text="{Binding ViewModel.Port, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-            </ui:CardControl.Header>
-            <ui:CardControl.Content>
-                <ui:Button
-                    Appearance="Primary"
-                    Command="{Binding ViewModel.SaveSettingsCommand}"
-                    Content="Apply" />
-            </ui:CardControl.Content>
+            <ui:NumberBox
+                Width="200"
+                Maximum="65535"
+                Minimum="1024"
+                PlaceholderText="1024 - 65535"
+                Value="{Binding ViewModel.Port, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
         </ui:CardControl>
 
         <TextBlock
