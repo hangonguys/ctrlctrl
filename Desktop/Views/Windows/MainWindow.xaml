@@ -23,17 +23,6 @@
     WindowCornerPreference="Round"
     WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
-    <ui:FluentWindow.InputBindings>
-        <KeyBinding
-            Key="F"
-            Command="{Binding ElementName=AutoSuggestBox, Path=FocusCommand}"
-            Modifiers="Control" />
-    </ui:FluentWindow.InputBindings>
-    <i:Interaction.Triggers>
-        <i:EventTrigger EventName="Closing">
-            <i:InvokeCommandAction Command="{Binding ClosingCommand}" PassEventArgsToCommand="True" />
-        </i:EventTrigger>
-    </i:Interaction.Triggers>
     <Grid>
         <tray:NotifyIcon
             Grid.Row="0"
@@ -43,30 +32,17 @@
             TooltipText="WPF UI">
             <tray:NotifyIcon.Menu>
                 <ContextMenu>
-                    <MenuItem
-                        Command="{Binding ViewModel.OpenCommand}"
-                        Header="Open ctrlctrl"
-                        Tag="tray_open" />
-                    <MenuItem
-                        Command="{Binding ViewModel.RestartServerCommand}"
-                        Header="Restart Server"
-                        Tag="tray_restart" />
-                    <MenuItem
-                        Command="{Binding ViewModel.OpenSettingsCommand}"
-                        Header="Settings"
-                        Tag="tray_settings" />
-                    <MenuItem
-                        Command="{Binding ViewModel.ExitCommand}"
-                        Header="Exit"
-                        Tag="tray_exit" />
+                    <MenuItem Command="{Binding ViewModel.OpenCommand}" Header="Open ctrlctrl" />
+                    <MenuItem Command="{Binding ViewModel.RestartServerCommand}" Header="Restart Server" />
+                    <MenuItem Command="{Binding ViewModel.OpenSettingsCommand}" Header="Settings" />
+                    <MenuItem Command="{Binding ViewModel.ExitCommand}" Header="Exit" />
                 </ContextMenu>
             </tray:NotifyIcon.Menu>
         </tray:NotifyIcon>
         <ui:TitleBar
             x:Name="TitleBar"
             Title="{Binding ViewModel.ApplicationTitle}"
-            Grid.Row="0"
-            CloseWindowByDoubleClickOnIcon="True">
+            Grid.Row="0">
             <ui:TitleBar.Icon>
                 <ui:ImageIcon Source="pack://application:,,,/Assets/wpfui-icon-256.png" />
             </ui:TitleBar.Icon>
@@ -77,24 +53,15 @@
             BreadcrumbBar="{Binding ElementName=BreadcrumbBar}"
             FooterMenuItemsSource="{Binding ViewModel.FooterMenuItems, Mode=OneWay}"
             FrameMargin="0"
-            IsBackButtonVisible="Visible"
+            IsBackButtonVisible="Collapsed"
             IsPaneToggleVisible="True"
             MenuItemsSource="{Binding ViewModel.MenuItems, Mode=OneWay}"
-            OpenPaneLength="310"
+            OpenPaneLength="240"
             PaneDisplayMode="Left"
             TitleBar="{Binding ElementName=TitleBar, Mode=OneWay}">
             <ui:NavigationView.Header>
                 <ui:BreadcrumbBar x:Name="BreadcrumbBar" Margin="42,32,42,20" />
             </ui:NavigationView.Header>
-            <ui:NavigationView.AutoSuggestBox>
-                <ui:AutoSuggestBox x:Name="AutoSuggestBox" PlaceholderText="Search">
-                    <ui:AutoSuggestBox.Icon>
-                        <ui:IconSourceElement>
-                            <ui:SymbolIconSource Symbol="Search24" />
-                        </ui:IconSourceElement>
-                    </ui:AutoSuggestBox.Icon>
-                </ui:AutoSuggestBox>
-            </ui:NavigationView.AutoSuggestBox>
             <ui:NavigationView.ContentOverlay>
                 <Grid>
                     <ui:SnackbarPresenter x:Name="SnackbarPresenter" />
