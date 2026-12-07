@@ -15,10 +15,16 @@ namespace Desktop.ViewModels.Windows
         [ObservableProperty]
         public partial ObservableCollection<object> MenuItems { get; private set; } = [
             new NavigationViewItem()
-            {
+            {   
                 Content = "Home",
                 Icon = new SymbolIcon { Symbol = SymbolRegular.Home24 },
                 TargetPageType = typeof(Views.Pages.DashboardPage)
+            },
+            new NavigationViewItem()
+            {
+                Content = "Devices",
+                Icon = new SymbolIcon { Symbol = SymbolRegular.Phone12 },
+                TargetPageType = typeof(Views.Pages.Devices)
             },
             new NavigationViewItem()
             {

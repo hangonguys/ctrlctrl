@@ -80,6 +80,9 @@ namespace Desktop
                 services.AddSingleton<DashboardPage>();
                 services.AddSingleton<DashboardViewModel>();
 
+                services.AddSingleton<Devices>();
+                services.AddSingleton<DevicesViewModel>();
+
                 services.AddSingleton<ProfilesPage>();
 
                 services.AddSingleton<SettingsPage>();
