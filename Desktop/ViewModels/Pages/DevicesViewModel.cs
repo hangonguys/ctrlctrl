@@ -1,18 +1,19 @@
-﻿using CommunityToolkit.Mvvm.Messaging;
-using Desktop.Helpers;
+﻿using Desktop.Services;
+using System.Collections.Specialized;
 
 namespace Desktop.ViewModels.Pages
 {
     public partial class DevicesViewModel : ObservableObject
     {
-        [ObservableProperty]
-        public partial int CountMembers { get; set; } = 0;
+        private readonly ClientsCentral _clientsCentral;
+        public int ClientsCount => _clientsCentral.ObservableClients.Count;
 
-        [RelayCommand]
-        private void OnMemberConnect()
+        public DevicesViewModel(ClientsCentral clientsCentral)
         {
-            WeakReferenceMessenger.Default.Send(new ServiceRestartMessage());
-            CountMembers++;
+            _clientsCentral = clientsCentral;
+
+            ((INotifyCollectionChanged)clientsCentral.ObservableClients).CollectionChanged +=
+                (_, _) => OnPropertyChanged(nameof(ClientsCount));
         }
     }
 }
