@@ -15,15 +15,15 @@ namespace Desktop.ViewModels.Windows
         [ObservableProperty]
         private ObservableCollection<object> _menuItems = [
             new NavigationViewItem()
-            {
+            {   
                 Content = "Home",
                 Icon = new SymbolIcon { Symbol = SymbolRegular.Home24 },
                 TargetPageType = typeof(Views.Pages.DashboardPage)
             },
             new NavigationViewItem()
             {
-                Content = "List Connection",
-                Icon = new SymbolIcon { Symbol = SymbolRegular.PlugConnected20 },
+                Content = "Devices",
+                Icon = new SymbolIcon { Symbol = SymbolRegular.Phone12 },
                 TargetPageType = typeof(Views.Pages.Devices)
             },
         ];
