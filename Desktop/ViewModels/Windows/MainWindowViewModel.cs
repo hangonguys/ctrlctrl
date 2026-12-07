@@ -10,10 +10,10 @@ namespace Desktop.ViewModels.Windows
     public partial class MainWindowViewModel(IServiceProvider serviceProvider) : ObservableObject
     {
         [ObservableProperty]
-        private string _applicationTitle = "Ctrlctrl";
+        public partial string ApplicationTitle { get; private set; } = "Ctrlctrl";
 
         [ObservableProperty]
-        private ObservableCollection<object> _menuItems = [
+        public partial ObservableCollection<object> MenuItems { get; private set; } = [
             new NavigationViewItem()
             {   
                 Content = "Home",
@@ -26,10 +26,16 @@ namespace Desktop.ViewModels.Windows
                 Icon = new SymbolIcon { Symbol = SymbolRegular.Phone12 },
                 TargetPageType = typeof(Views.Pages.Devices)
             },
+            new NavigationViewItem()
+            {
+                Content = "Profiles",
+                Icon = new SymbolIcon { Symbol = SymbolRegular.SlideLayout20 },
+                TargetPageType = typeof(Views.Pages.ProfilesPage)
+            },
         ];
 
         [ObservableProperty]
-        private ObservableCollection<object> _footerMenuItems = [
+        public partial ObservableCollection<object> FooterMenuItems { get; private set; } = [
             new NavigationViewItem()
             {
                 Content = "Settings",

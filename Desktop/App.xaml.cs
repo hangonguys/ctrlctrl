@@ -83,6 +83,8 @@ namespace Desktop
                 services.AddSingleton<Devices>();
                 services.AddSingleton<DevicesViewModel>();
 
+                services.AddSingleton<ProfilesPage>();
+
                 services.AddSingleton<SettingsPage>();
                 services.AddSingleton<SettingsViewModel>();
             }).Build();
