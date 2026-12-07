@@ -8,7 +8,7 @@
     xmlns:pages="clr-namespace:Desktop.ViewModels.Pages"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     Title="HomePage"
-    d:DataContext="{d:DesignInstance local:HomePage,
+    d:DataContext="{d:DesignInstance local:Devices,
                                      IsDesignTimeCreatable=False}"
     d:DesignHeight="450"
     d:DesignWidth="800"
@@ -31,6 +31,20 @@
             Margin="0,0,0,8"
             HorizontalAlignment="Left"
             Orientation="Horizontal">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock
+                    Margin="8,0"
+                    VerticalAlignment="Center"
+                    FontSize="20"
+                    Text="{Binding ViewModel.ClientsCount}" />
+                <ui:SymbolIcon FontSize="24" Symbol="PeopleCommunity16" />
+            </StackPanel>
+            <Border
+                Width="1"
+                Margin="20,8"
+                VerticalAlignment="Stretch"
+                Background="{DynamicResource TextFillColorSecondaryBrush}"
+                Opacity="0.3" />
             <ui:Button>
                 <ui:Button.Content>
                     <StackPanel Margin="6,4" Orientation="Horizontal">
@@ -49,13 +63,12 @@
                 Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                 Text="OR" />
             <StackPanel Orientation="Vertical">
-                <ui:TextBlock
-                    Appearance="Secondary"
-                    Text="Connect Manually:"
-                    TextWrapping="WrapWithOverflow" />
-                <StackPanel Orientation="Horizontal">
-                    <ui:TextBlock Text="IP: 000.000.0.0 and Port: 12345" />
-                </StackPanel>
+                <TextBlock TextWrapping="WrapWithOverflow">
+                    <Run Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="Connect Manually:" />
+                    <LineBreak />
+                    <Run Text="IP: " /><Run Text="{Binding LocalIpService.LocalEndpoint, Mode=OneWay}" />
+                    <Run Text=" and Port: " /><Run Text="{Binding ServiceSettings.Port, Mode=OneWay}" />
+                </TextBlock>
             </StackPanel>
         </StackPanel>
 
