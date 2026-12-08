@@ -3,9 +3,8 @@ using Desktop.Helpers;
 using System.IO;
 using System.Text.Json;
 
-namespace Desktop.Resources
+namespace Desktop.Models
 {
-
     public partial class ServiceSettings : ObservableObject
     {
         private readonly IMessenger? _messenger;

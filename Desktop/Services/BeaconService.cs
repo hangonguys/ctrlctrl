@@ -1,6 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
 using Desktop.Helpers;
-using Desktop.Resources;
+using Desktop.Models;
 using Microsoft.Extensions.Hosting;
 using System.Buffers.Binary;
 using System.Net;

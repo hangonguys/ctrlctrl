@@ -5,7 +5,7 @@ using QRCoder;
 using System.Text;
 using System.Threading.Channels;
 
-namespace Desktop.Resources
+namespace Desktop.Models
 {
     public partial class QrGeneration : ObservableObject, IRecipient<ServiceRestartMessage>, IRecipient<LocalIpMessage>
     {

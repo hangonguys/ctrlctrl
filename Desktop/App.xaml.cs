@@ -1,5 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
-using Desktop.Resources;
+using Desktop.Models;
 using Desktop.Services;
 using Desktop.ViewModels.Pages;
 using Desktop.ViewModels.Windows;
@@ -63,6 +63,9 @@ namespace Desktop
 
                 services.AddSingleton<QrGeneration>();
                 services.AddHostedService<ApplicationHostService>();
+
+                // Content dialog
+                services.AddSingleton<IContentDialogService, ContentDialogService>();
 
                 // Theme manipulation
                 services.AddSingleton<IThemeService, ThemeService>();

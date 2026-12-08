@@ -1,7 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
 using Desktop.Helpers;
 using Desktop.Models;
-using Desktop.Resources;
 using Microsoft.Extensions.Hosting;
 using Nefarius.ViGEm.Client;
 using System.Net;
@@ -123,9 +122,25 @@ namespace Desktop.Services
                 connection.Client.SetSocketOption(SocketOptionLevel.Tcp, SocketOptionName.TcpKeepAliveInterval, 2);
                 connection.Client.SetSocketOption(SocketOptionLevel.Tcp, SocketOptionName.TcpKeepAliveRetryCount, 3);
 
-                ClientHandler client = new(_vigemClient, connection);
+                _ = Task.Run(async () =>
+                {
+                    byte[] flag = new byte[1];
+                    byte[] rawDeviceId = new byte[16];
+                    var stream = connection.GetStream();
 
-                _clientsCentral.AddClient(client);
+                    await stream.ReadExactlyAsync(flag, ct);
+                    if (flag[0] != 7)
+                    {
+                        connection.Close();
+                        return;
+                    }
+
+                    await stream.ReadExactlyAsync(rawDeviceId, ct);
+                    var deviceId = new Guid(rawDeviceId);
+
+                    ClientHandler client = new(deviceId, connection, _vigemClient.CreateXbox360Controller());
+                    _clientsCentral.AddClient(client);
+                }, ct);
             }
         }
 
