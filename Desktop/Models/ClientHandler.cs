@@ -29,6 +29,8 @@ namespace Desktop.Models
         private readonly IXbox360Controller _controller;
 
         private bool _disposed = false;
+        private static readonly byte[] _accept = [1];
+        private static readonly byte[] _disconnect = [0];
 
         public ClientHandler(Guid deviceId, TcpClient connection, IXbox360Controller controller)
         {
@@ -48,21 +50,18 @@ namespace Desktop.Models
         {
             return Task.Run(async () =>
             {
-                byte[] accept = [1];
-                byte[] refuse = [0];
-
                 try
                 {
                     bool authResult = await AuthenticationFlow(ct);
 
                     if (!authResult)
                     {
-                        await _stream.WriteAsync(refuse, ct);
+                        await _stream.WriteAsync(_disconnect, ct);
                         Dispose();
                         return;
                     }
 
-                    await _stream.WriteAsync(accept, ct);
+                    await _stream.WriteAsync(_accept, ct);
                     _controller.Connect();
                     Activated = true;
 
@@ -175,14 +174,20 @@ namespace Desktop.Models
             Cleanup();
         }
 
-        private void Cleanup()
+        private async Task Cleanup()
         {
             Activated = false;
 
-            _connection.Close();
+            _controller.Disconnect();
             _cts.Cancel();
 
-            _controller.Disconnect();
+            try
+            {
+                await _connection.GetStream().WriteAsync(_disconnect);
+            }
+            catch { }
+
+            _connection.Close();
         }
 
         private void SelfBanish() => WeakReferenceMessenger.Default.Send(new ClientSelfBanishMessage(Endpoint));
