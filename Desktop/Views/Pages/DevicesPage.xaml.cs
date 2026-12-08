@@ -5,7 +5,7 @@ using Wpf.Ui.Abstractions.Controls;
 
 namespace Desktop.Views.Pages
 {
-    public partial class Devices : INavigableView<DevicesViewModel>
+    public partial class DevicesPage : INavigableView<DevicesViewModel>
     {
         public DevicesViewModel ViewModel { get; }
         public ClientsCentral CentralViewModel { get; } 
@@ -13,7 +13,7 @@ namespace Desktop.Views.Pages
 
         public ServiceSettings ServiceSettings { get; }
 
-        public Devices(DevicesViewModel viewModel, ClientsCentral centralViewModel, LocalIpService localIpService, ServiceSettings serviceSettings)
+        public DevicesPage(DevicesViewModel viewModel, ClientsCentral centralViewModel, LocalIpService localIpService, ServiceSettings serviceSettings)
         {
             ViewModel = viewModel;
             CentralViewModel = centralViewModel;
