@@ -39,6 +39,7 @@
             </StackPanel>
             <Separator Margin="8,0" />
             <ui:Button
+                Appearance="Primary"
                 Command="{Binding ViewModel.ShowDialogCommand}"
                 Content="QR Code"
                 Icon="{ui:SymbolIcon Symbol=QrCode20,
