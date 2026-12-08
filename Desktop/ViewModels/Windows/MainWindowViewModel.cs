@@ -24,7 +24,7 @@ namespace Desktop.ViewModels.Windows
             {
                 Content = "Devices",
                 Icon = new SymbolIcon { Symbol = SymbolRegular.Phone12 },
-                TargetPageType = typeof(Views.Pages.Devices)
+                TargetPageType = typeof(Views.Pages.DevicesPage)
             },
             new NavigationViewItem()
             {

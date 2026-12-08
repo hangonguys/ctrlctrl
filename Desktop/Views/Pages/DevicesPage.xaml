@@ -15,6 +15,7 @@
     ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
     ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    ScrollViewer.CanContentScroll="False"
     mc:Ignorable="d">
 
     <Grid>
@@ -22,9 +23,6 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
 
         <StackPanel
             Grid.Row="0"
@@ -62,6 +60,11 @@
             Margin="0,0,0,8"
             HorizontalAlignment="Right"
             Orientation="Horizontal">
+            <ui:Button
+                Margin="8,0"
+                Content="Add dummy"
+                Icon="{ui:SymbolIcon Symbol=Accessibility16,
+                                     FontSize=18}" />
             <ui:Button>
                 <StackPanel Orientation="Horizontal">
                     <TextBlock VerticalAlignment="Center" Text="Ban List" />
@@ -73,414 +76,51 @@
             </ui:Button>
         </StackPanel>
 
-        <StackPanel
-            Grid.Row="1"
-            Grid.RowSpan="2"
-            Grid.Column="0"
-            Orientation="Vertical">
-            <ItemsControl ItemsSource="{Binding CentralViewModel.ObservableClients}">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <ui:CardControl Icon="{ui:SymbolIcon XboxController20, FontSize=28}">
-                            <ui:CardControl.Header>
-                                <StackPanel>
-                                    <ui:TextBlock
-                                        Margin="0"
-                                        FontTypography="BodyStrong"
-                                        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                                        Text="{Binding Key}"
-                                        TextWrapping="WrapWithOverflow" />
-                                    <ui:TextBlock
-                                        Appearance="Secondary"
-                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                        Text="{Binding Value.Activated}"
-                                        TextWrapping="WrapWithOverflow" />
-                                </StackPanel>
-                            </ui:CardControl.Header>
-                            <ui:CardControl.Content>
-                                <StackPanel Orientation="Horizontal">
-                                    <ui:Button
-                                        Margin="0,0,8,0"
-                                        Icon="{ui:SymbolIcon Symbol=Prohibited48,
-                                                             FontSize=18}"
-                                        ToolTipService.InitialShowDelay="100"
-                                        ToolTipService.Placement="MousePoint"
-                                        ToolTipService.ToolTip="Ban device" />
-                                    <ui:Button
-                                        Margin="0,0,16,0"
-                                        Icon="{ui:SymbolIcon Symbol=SignOut20,
-                                                             FontSize=18}"
-                                        ToolTipService.InitialShowDelay="100"
-                                        ToolTipService.Placement="MousePoint"
-                                        ToolTipService.ToolTip="Kick device" />
-                                    <ui:SymbolIcon FontSize="18" Symbol="ChevronRight12" />
-                                </StackPanel>
-                            </ui:CardControl.Content>
-                        </ui:CardControl>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-
-            <ui:CardControl Icon="{ui:SymbolIcon XboxController20, FontSize=28}">
-                <ui:CardControl.Header>
-                    <StackPanel>
-                        <ui:TextBlock
-                            Margin="0"
-                            FontTypography="BodyStrong"
-                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                            Text="Device 1"
-                            TextWrapping="WrapWithOverflow" />
-                        <ui:TextBlock
-                            Appearance="Secondary"
-                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                            Text="Desciption Text"
-                            TextWrapping="WrapWithOverflow" />
-                    </StackPanel>
-                </ui:CardControl.Header>
-                <ui:CardControl.Content>
-                    <StackPanel Orientation="Horizontal">
-                        <ui:Button
-                            Margin="0,0,8,0"
-                            Icon="{ui:SymbolIcon Symbol=Prohibited48,
-                                                 FontSize=18}"
-                            ToolTipService.InitialShowDelay="100"
-                            ToolTipService.Placement="MousePoint"
-                            ToolTipService.ToolTip="Ban device" />
-                        <ui:Button
-                            Margin="0,0,16,0"
-                            Icon="{ui:SymbolIcon Symbol=SignOut20,
-                                                 FontSize=18}"
-                            ToolTipService.InitialShowDelay="100"
-                            ToolTipService.Placement="MousePoint"
-                            ToolTipService.ToolTip="Kick device" />
-                        <ui:SymbolIcon FontSize="18" Symbol="ChevronRight12" />
-                    </StackPanel>
-                </ui:CardControl.Content>
-            </ui:CardControl>
-            <ui:CardControl Icon="{ui:SymbolIcon XboxController20, FontSize=28}">
-                <ui:CardControl.Header>
-                    <StackPanel>
-                        <ui:TextBlock
-                            Margin="0"
-                            FontTypography="BodyStrong"
-                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                            Text="Device 1"
-                            TextWrapping="WrapWithOverflow" />
-                        <ui:TextBlock
-                            Appearance="Secondary"
-                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                            Text="Desciption Text"
-                            TextWrapping="WrapWithOverflow" />
-                    </StackPanel>
-                </ui:CardControl.Header>
-                <ui:CardControl.Content>
-                    <StackPanel Orientation="Horizontal">
-                        <ui:Button
-                            Margin="0,0,8,0"
-                            Icon="{ui:SymbolIcon Symbol=Prohibited48,
-                                                 FontSize=18}"
-                            ToolTipService.InitialShowDelay="100"
-                            ToolTipService.Placement="MousePoint"
-                            ToolTipService.ToolTip="Ban device" />
-                        <ui:Button
-                            Margin="0,0,16,0"
-                            Icon="{ui:SymbolIcon Symbol=SignOut20,
-                                                 FontSize=18}"
-                            ToolTipService.InitialShowDelay="100"
-                            ToolTipService.Placement="MousePoint"
-                            ToolTipService.ToolTip="Kick device" />
-                        <ui:SymbolIcon FontSize="18" Symbol="ChevronRight12" />
-                    </StackPanel>
-                </ui:CardControl.Content>
-            </ui:CardControl>
-            <ui:CardControl Icon="{ui:SymbolIcon XboxController20, FontSize=28}">
-                <ui:CardControl.Header>
-                    <StackPanel>
-                        <ui:TextBlock
-                            Margin="0"
-                            FontTypography="BodyStrong"
-                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                            Text="Device 1"
-                            TextWrapping="WrapWithOverflow" />
-                        <ui:TextBlock
-                            Appearance="Secondary"
-                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                            Text="Desciption Text"
-                            TextWrapping="WrapWithOverflow" />
-                    </StackPanel>
-                </ui:CardControl.Header>
-                <ui:CardControl.Content>
-                    <StackPanel Orientation="Horizontal">
-                        <ui:Button
-                            Margin="0,0,8,0"
-                            Icon="{ui:SymbolIcon Symbol=Prohibited48,
-                                                 FontSize=18}"
-                            ToolTipService.InitialShowDelay="100"
-                            ToolTipService.Placement="MousePoint"
-                            ToolTipService.ToolTip="Ban device" />
-                        <ui:Button
-                            Margin="0,0,16,0"
-                            Icon="{ui:SymbolIcon Symbol=SignOut20,
-                                                 FontSize=18}"
-                            ToolTipService.InitialShowDelay="100"
-                            ToolTipService.Placement="MousePoint"
-                            ToolTipService.ToolTip="Kick device" />
-                        <ui:SymbolIcon FontSize="18" Symbol="ChevronRight12" />
-                    </StackPanel>
-                </ui:CardControl.Content>
-            </ui:CardControl>
-            <ui:CardControl Icon="{ui:SymbolIcon XboxController20, FontSize=28}">
-                <ui:CardControl.Header>
-                    <StackPanel>
-                        <ui:TextBlock
-                            Margin="0"
-                            FontTypography="BodyStrong"
-                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                            Text="Device 1"
-                            TextWrapping="WrapWithOverflow" />
-                        <ui:TextBlock
-                            Appearance="Secondary"
-                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                            Text="Desciption Text"
-                            TextWrapping="WrapWithOverflow" />
-                    </StackPanel>
-                </ui:CardControl.Header>
-                <ui:CardControl.Content>
-                    <StackPanel Orientation="Horizontal">
-                        <ui:Button
-                            Margin="0,0,8,0"
-                            Icon="{ui:SymbolIcon Symbol=Prohibited48,
-                                                 FontSize=18}"
-                            ToolTipService.InitialShowDelay="100"
-                            ToolTipService.Placement="MousePoint"
-                            ToolTipService.ToolTip="Ban device" />
-                        <ui:Button
-                            Margin="0,0,16,0"
-                            Icon="{ui:SymbolIcon Symbol=SignOut20,
-                                                 FontSize=18}"
-                            ToolTipService.InitialShowDelay="100"
-                            ToolTipService.Placement="MousePoint"
-                            ToolTipService.ToolTip="Kick device" />
-                        <ui:SymbolIcon FontSize="18" Symbol="ChevronRight12" />
-                    </StackPanel>
-                </ui:CardControl.Content>
-            </ui:CardControl>
-            <ui:CardControl Icon="{ui:SymbolIcon XboxController20, FontSize=28}">
-                <ui:CardControl.Header>
-                    <StackPanel>
-                        <ui:TextBlock
-                            Margin="0"
-                            FontTypography="BodyStrong"
-                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                            Text="Device 1"
-                            TextWrapping="WrapWithOverflow" />
-                        <ui:TextBlock
-                            Appearance="Secondary"
-                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                            Text="Desciption Text"
-                            TextWrapping="WrapWithOverflow" />
-                    </StackPanel>
-                </ui:CardControl.Header>
-                <ui:CardControl.Content>
-                    <StackPanel Orientation="Horizontal">
-                        <ui:Button
-                            Margin="0,0,8,0"
-                            Icon="{ui:SymbolIcon Symbol=Prohibited48,
-                                                 FontSize=18}"
-                            ToolTipService.InitialShowDelay="100"
-                            ToolTipService.Placement="MousePoint"
-                            ToolTipService.ToolTip="Ban device" />
-                        <ui:Button
-                            Margin="0,0,16,0"
-                            Icon="{ui:SymbolIcon Symbol=SignOut20,
-                                                 FontSize=18}"
-                            ToolTipService.InitialShowDelay="100"
-                            ToolTipService.Placement="MousePoint"
-                            ToolTipService.ToolTip="Kick device" />
-                        <ui:SymbolIcon FontSize="18" Symbol="ChevronRight12" />
-                    </StackPanel>
-                </ui:CardControl.Content>
-            </ui:CardControl>
-            <ui:CardControl Icon="{ui:SymbolIcon XboxController20, FontSize=28}">
-                <ui:CardControl.Header>
-                    <StackPanel>
-                        <ui:TextBlock
-                            Margin="0"
-                            FontTypography="BodyStrong"
-                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                            Text="Device 1"
-                            TextWrapping="WrapWithOverflow" />
-                        <ui:TextBlock
-                            Appearance="Secondary"
-                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                            Text="Desciption Text"
-                            TextWrapping="WrapWithOverflow" />
-                    </StackPanel>
-                </ui:CardControl.Header>
-                <ui:CardControl.Content>
-                    <StackPanel Orientation="Horizontal">
-                        <ui:Button
-                            Margin="0,0,8,0"
-                            Icon="{ui:SymbolIcon Symbol=Prohibited48,
-                                                 FontSize=18}"
-                            ToolTipService.InitialShowDelay="100"
-                            ToolTipService.Placement="MousePoint"
-                            ToolTipService.ToolTip="Ban device" />
-                        <ui:Button
-                            Margin="0,0,16,0"
-                            Icon="{ui:SymbolIcon Symbol=SignOut20,
-                                                 FontSize=18}"
-                            ToolTipService.InitialShowDelay="100"
-                            ToolTipService.Placement="MousePoint"
-                            ToolTipService.ToolTip="Kick device" />
-                        <ui:SymbolIcon FontSize="18" Symbol="ChevronRight12" />
-                    </StackPanel>
-                </ui:CardControl.Content>
-            </ui:CardControl>
-            <ui:CardControl Icon="{ui:SymbolIcon XboxController20, FontSize=28}">
-                <ui:CardControl.Header>
-                    <StackPanel>
-                        <ui:TextBlock
-                            Margin="0"
-                            FontTypography="BodyStrong"
-                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                            Text="Device 1"
-                            TextWrapping="WrapWithOverflow" />
-                        <ui:TextBlock
-                            Appearance="Secondary"
-                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                            Text="Desciption Text"
-                            TextWrapping="WrapWithOverflow" />
-                    </StackPanel>
-                </ui:CardControl.Header>
-                <ui:CardControl.Content>
-                    <StackPanel Orientation="Horizontal">
-                        <ui:Button
-                            Margin="0,0,8,0"
-                            Icon="{ui:SymbolIcon Symbol=Prohibited48,
-                                                 FontSize=18}"
-                            ToolTipService.InitialShowDelay="100"
-                            ToolTipService.Placement="MousePoint"
-                            ToolTipService.ToolTip="Ban device" />
-                        <ui:Button
-                            Margin="0,0,16,0"
-                            Icon="{ui:SymbolIcon Symbol=SignOut20,
-                                                 FontSize=18}"
-                            ToolTipService.InitialShowDelay="100"
-                            ToolTipService.Placement="MousePoint"
-                            ToolTipService.ToolTip="Kick device" />
-                        <ui:SymbolIcon FontSize="18" Symbol="ChevronRight12" />
-                    </StackPanel>
-                </ui:CardControl.Content>
-            </ui:CardControl>
-            <ui:CardControl Icon="{ui:SymbolIcon XboxController20, FontSize=28}">
-                <ui:CardControl.Header>
-                    <StackPanel>
-                        <ui:TextBlock
-                            Margin="0"
-                            FontTypography="BodyStrong"
-                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                            Text="Device 1"
-                            TextWrapping="WrapWithOverflow" />
-                        <ui:TextBlock
-                            Appearance="Secondary"
-                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                            Text="Desciption Text"
-                            TextWrapping="WrapWithOverflow" />
-                    </StackPanel>
-                </ui:CardControl.Header>
-                <ui:CardControl.Content>
-                    <StackPanel Orientation="Horizontal">
-                        <ui:Button
-                            Margin="0,0,8,0"
-                            Icon="{ui:SymbolIcon Symbol=Prohibited48,
-                                                 FontSize=18}"
-                            ToolTipService.InitialShowDelay="100"
-                            ToolTipService.Placement="MousePoint"
-                            ToolTipService.ToolTip="Ban device" />
-                        <ui:Button
-                            Margin="0,0,16,0"
-                            Icon="{ui:SymbolIcon Symbol=SignOut20,
-                                                 FontSize=18}"
-                            ToolTipService.InitialShowDelay="100"
-                            ToolTipService.Placement="MousePoint"
-                            ToolTipService.ToolTip="Kick device" />
-                        <ui:SymbolIcon FontSize="18" Symbol="ChevronRight12" />
-                    </StackPanel>
-                </ui:CardControl.Content>
-            </ui:CardControl>
-            <ui:CardControl Icon="{ui:SymbolIcon XboxController20, FontSize=28}">
-                <ui:CardControl.Header>
-                    <StackPanel>
-                        <ui:TextBlock
-                            Margin="0"
-                            FontTypography="BodyStrong"
-                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                            Text="Device 1"
-                            TextWrapping="WrapWithOverflow" />
-                        <ui:TextBlock
-                            Appearance="Secondary"
-                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                            Text="Desciption Text"
-                            TextWrapping="WrapWithOverflow" />
-                    </StackPanel>
-                </ui:CardControl.Header>
-                <ui:CardControl.Content>
-                    <StackPanel Orientation="Horizontal">
-                        <ui:Button
-                            Margin="0,0,8,0"
-                            Icon="{ui:SymbolIcon Symbol=Prohibited48,
-                                                 FontSize=18}"
-                            ToolTipService.InitialShowDelay="100"
-                            ToolTipService.Placement="MousePoint"
-                            ToolTipService.ToolTip="Ban device" />
-                        <ui:Button
-                            Margin="0,0,16,0"
-                            Icon="{ui:SymbolIcon Symbol=SignOut20,
-                                                 FontSize=18}"
-                            ToolTipService.InitialShowDelay="100"
-                            ToolTipService.Placement="MousePoint"
-                            ToolTipService.ToolTip="Kick device" />
-                        <ui:SymbolIcon FontSize="18" Symbol="ChevronRight12" />
-                    </StackPanel>
-                </ui:CardControl.Content>
-            </ui:CardControl>
-            <ui:CardControl Icon="{ui:SymbolIcon XboxController20, FontSize=28}">
-                <ui:CardControl.Header>
-                    <StackPanel>
-                        <ui:TextBlock
-                            Margin="0"
-                            FontTypography="BodyStrong"
-                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                            Text="Device 1"
-                            TextWrapping="WrapWithOverflow" />
-                        <ui:TextBlock
-                            Appearance="Secondary"
-                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                            Text="Desciption Text"
-                            TextWrapping="WrapWithOverflow" />
-                    </StackPanel>
-                </ui:CardControl.Header>
-                <ui:CardControl.Content>
-                    <StackPanel Orientation="Horizontal">
-                        <ui:Button
-                            Margin="0,0,8,0"
-                            Icon="{ui:SymbolIcon Symbol=Prohibited48,
-                                                 FontSize=18}"
-                            ToolTipService.InitialShowDelay="100"
-                            ToolTipService.Placement="MousePoint"
-                            ToolTipService.ToolTip="Ban device" />
-                        <ui:Button
-                            Margin="0,0,16,0"
-                            Icon="{ui:SymbolIcon Symbol=SignOut20,
-                                                 FontSize=18}"
-                            ToolTipService.InitialShowDelay="100"
-                            ToolTipService.Placement="MousePoint"
-                            ToolTipService.ToolTip="Kick device" />
-                        <ui:SymbolIcon FontSize="18" Symbol="ChevronRight12" />
-                    </StackPanel>
-                </ui:CardControl.Content>
-            </ui:CardControl>
-        </StackPanel>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical">
+                <ItemsControl ItemsSource="{Binding CentralViewModel.ObservableClients}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <ui:CardControl Icon="{ui:SymbolIcon XboxController20, FontSize=28}">
+                                <ui:CardControl.Header>
+                                    <StackPanel>
+                                        <ui:TextBlock
+                                            Margin="0"
+                                            FontTypography="BodyStrong"
+                                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                            Text="{Binding Key}"
+                                            TextWrapping="WrapWithOverflow" />
+                                        <ui:TextBlock
+                                            Appearance="Secondary"
+                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                            Text="{Binding Value.Activated}"
+                                            TextWrapping="WrapWithOverflow" />
+                                    </StackPanel>
+                                </ui:CardControl.Header>
+                                <ui:CardControl.Content>
+                                    <StackPanel Orientation="Horizontal">
+                                        <ui:Button
+                                            Margin="0,0,8,0"
+                                            Icon="{ui:SymbolIcon Symbol=Prohibited48,
+                                                                 FontSize=18}"
+                                            ToolTipService.InitialShowDelay="100"
+                                            ToolTipService.Placement="MousePoint"
+                                            ToolTipService.ToolTip="Ban device" />
+                                        <ui:Button
+                                            Margin="0,0,16,0"
+                                            Icon="{ui:SymbolIcon Symbol=SignOut20,
+                                                                 FontSize=18}"
+                                            ToolTipService.InitialShowDelay="100"
+                                            ToolTipService.Placement="MousePoint"
+                                            ToolTipService.ToolTip="Kick device" />
+                                        <ui:SymbolIcon FontSize="18" Symbol="ChevronRight12" />
+                                    </StackPanel>
+                                </ui:CardControl.Content>
+                            </ui:CardControl>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
     </Grid>
 </Page>
