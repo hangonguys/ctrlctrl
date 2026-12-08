@@ -1,7 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
 using Desktop.Helpers;
 using Desktop.Models;
-using Desktop.Resources;
 using Microsoft.Extensions.Hosting;
 using System.Collections.Concurrent;
 using System.Collections.ObjectModel;
@@ -25,7 +24,6 @@ namespace Desktop.Services
         private CancellationTokenSource? _cts;
         private Task? _loop;
         private bool _stopped;
-
         private readonly ServiceSettings _serviceSettings;
 
         public ClientsCentral(ServiceSettings serviceSettings, IMessenger messenger)
@@ -115,10 +113,7 @@ namespace Desktop.Services
             }
         }
 
-        public void Receive(ClientSelfBanishMessage message)
-        {
-            RemoveClient(message.Value);
-        }
+        public void Receive(ClientSelfBanishMessage message) => RemoveClient(message.Value);
 
         public void AddClient(ClientHandler client)
         {
@@ -138,14 +133,17 @@ namespace Desktop.Services
 
         public void RemoveClient(IPEndPoint endpoint)
         {
-            var result = _clients.TryRemove(endpoint, out _);
+            var result = _clients.TryRemove(endpoint, out ClientHandler? client);
 
-            if (result)
-                Application.Current.Dispatcher.InvokeAsync(() =>
-                {
-                    int index = FindIndex(endpoint);
-                    if (index >= 0) _observableClients.RemoveAt(index);
-                });
+            if (!result || client == null) return;
+
+            client.Dispose();
+
+            Application.Current.Dispatcher.InvokeAsync(() =>
+            {
+                int index = FindIndex(endpoint);
+                if (index >= 0) _observableClients.RemoveAt(index);
+            });
         }
 
         private int FindIndex(IPEndPoint endpoint)

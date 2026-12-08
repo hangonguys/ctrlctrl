@@ -11,6 +11,9 @@ namespace Desktop.Models
     public partial class ClientHandler : ObservableObject, IEquatable<ClientHandler>, IDisposable
     {
         [ObservableProperty]
+        public partial Guid DeviceId { get; private set; }
+
+        [ObservableProperty]
         public partial Authentication Auth { get; private set; } = Authentication.Create();
 
         [ObservableProperty]
@@ -27,14 +30,15 @@ namespace Desktop.Models
 
         private bool _disposed = false;
 
-        public ClientHandler(ViGEmClient vigemClient, TcpClient connection)
+        public ClientHandler(Guid deviceId, TcpClient connection, IXbox360Controller controller)
         {
+            DeviceId = deviceId;
             Endpoint = (IPEndPoint)connection.Client.RemoteEndPoint!;
 
             _connection = connection;
             _stream = _connection.GetStream();
 
-            _controller = vigemClient.CreateXbox360Controller();
+            _controller = controller;
             _controller.AutoSubmitReport = false;
 
             BootstrapConnection(_cts.Token);

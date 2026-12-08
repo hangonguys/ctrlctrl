@@ -38,7 +38,11 @@
                 <ui:SymbolIcon FontSize="24" Symbol="PeopleCommunity16" />
             </StackPanel>
             <Separator Margin="8,0" />
-            <ui:Button Content="QR Code" Icon="{ui:SymbolIcon Symbol=QrCode20, FontSize=20}" />
+            <ui:Button
+                Command="{Binding ViewModel.ShowDialogCommand}"
+                Content="QR Code"
+                Icon="{ui:SymbolIcon Symbol=QrCode20,
+                                     FontSize=20}" />
             <TextBlock
                 Grid.Column="1"
                 Margin="16,0"
@@ -60,11 +64,6 @@
             Margin="0,0,0,8"
             HorizontalAlignment="Right"
             Orientation="Horizontal">
-            <ui:Button
-                Margin="8,0"
-                Content="Add dummy"
-                Icon="{ui:SymbolIcon Symbol=Accessibility16,
-                                     FontSize=18}" />
             <ui:Button>
                 <StackPanel Orientation="Horizontal">
                     <TextBlock VerticalAlignment="Center" Text="Ban List" />
@@ -88,12 +87,12 @@
                                             Margin="0"
                                             FontTypography="BodyStrong"
                                             Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                                            Text="{Binding Key}"
+                                            Text="{Binding Value.DeviceId}"
                                             TextWrapping="WrapWithOverflow" />
                                         <ui:TextBlock
                                             Appearance="Secondary"
                                             Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                            Text="{Binding Value.Activated}"
+                                            Text="{Binding Value.Endpoint}"
                                             TextWrapping="WrapWithOverflow" />
                                     </StackPanel>
                                 </ui:CardControl.Header>
@@ -108,6 +107,8 @@
                                             ToolTipService.ToolTip="Ban device" />
                                         <ui:Button
                                             Margin="0,0,16,0"
+                                            Command="{Binding ViewModel.KickDeviceCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                            CommandParameter="{Binding Value.Endpoint}"
                                             Icon="{ui:SymbolIcon Symbol=SignOut20,
                                                                  FontSize=18}"
                                             ToolTipService.InitialShowDelay="100"
