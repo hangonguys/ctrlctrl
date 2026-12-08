@@ -22,6 +22,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <StackPanel
@@ -60,22 +61,6 @@
             </StackPanel>
         </StackPanel>
 
-        <StackPanel
-            Grid.Row="0"
-            Margin="0,0,0,8"
-            HorizontalAlignment="Right"
-            Orientation="Horizontal">
-            <ui:Button>
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock VerticalAlignment="Center" Text="Ban List" />
-                    <ui:SymbolIcon
-                        Margin="8,2,0,2"
-                        FontSize="16"
-                        Symbol="ChevronRight12" />
-                </StackPanel>
-            </ui:Button>
-        </StackPanel>
-
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <StackPanel Orientation="Vertical">
                 <ItemsControl ItemsSource="{Binding CentralViewModel.ObservableClients}">
@@ -99,15 +84,18 @@
                                 </ui:CardControl.Header>
                                 <ui:CardControl.Content>
                                     <StackPanel Orientation="Horizontal">
-                                        <ui:Button
+                                        <ui:PasswordBox
+                                            Width="84"
                                             Margin="0,0,8,0"
-                                            Icon="{ui:SymbolIcon Symbol=Prohibited48,
-                                                                 FontSize=18}"
-                                            ToolTipService.InitialShowDelay="100"
-                                            ToolTipService.Placement="MousePoint"
-                                            ToolTipService.ToolTip="Ban device" />
+                                            ClearButtonEnabled="False"
+                                            FontSize="12"
+                                            Icon="Password24"
+                                            IsReadOnly="True"
+                                            Text="{Binding Value.Auth.CodeString, Mode=OneWay}"
+                                            Visibility="{Binding Value.Activated}" />
                                         <ui:Button
                                             Margin="0,0,16,0"
+                                            Appearance="Light"
                                             Command="{Binding ViewModel.KickDeviceCommand, RelativeSource={RelativeSource AncestorType=Page}}"
                                             CommandParameter="{Binding Value.Endpoint}"
                                             Icon="{ui:SymbolIcon Symbol=SignOut20,
@@ -124,5 +112,18 @@
                 </ItemsControl>
             </StackPanel>
         </ScrollViewer>
+        <StackPanel
+            Grid.Row="2"
+            Height="32"
+            Margin="0,16"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Center"
+            Orientation="Horizontal">
+            <ui:ToggleSwitch Margin="0,0,8,0" IsChecked="{Binding ServicesActivation.ClientsJoinable, Mode=TwoWay}" />
+            <TextBlock VerticalAlignment="Center">Joinable</TextBlock>
+            <Separator Margin="12,0" />
+            <ui:ToggleSwitch Margin="0,0,8,0" IsChecked="{Binding ServicesActivation.BeaconDiscoverable, Mode=TwoWay}" />
+            <TextBlock VerticalAlignment="Center">Discoverable</TextBlock>
+        </StackPanel>
     </Grid>
 </Page>

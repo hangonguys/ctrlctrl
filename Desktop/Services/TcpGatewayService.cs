@@ -10,19 +10,26 @@ namespace Desktop.Services
 {
     internal class TcpGatewayService : IHostedService, IRecipient<LocalIpMessage>, IRecipient<ServiceRestartMessage>, IDisposable
     {
+        private readonly ServiceSettings _serviceSettings;
+        private readonly ServicesActivation _servicesActivation;
+        private readonly ViGEmClient _vigemClient;
+        private readonly ClientsCentral _clientsCentral;
+
         private TcpListener? _listener;
         private readonly SemaphoreSlim _gate = new(1, 1);
         private CancellationTokenSource? _cts;
         private Task? _loop;
         private bool _stopped;
 
-        private readonly ServiceSettings _serviceSettings;
-        private readonly ViGEmClient _vigemClient;
-        private readonly ClientsCentral _clientsCentral;
-
-        public TcpGatewayService(ServiceSettings serviceSettings, ViGEmClient vigemClient, ClientsCentral clientsCentral, IMessenger messenger)
+        public TcpGatewayService(
+            ServiceSettings serviceSettings,
+            ServicesActivation servicesActivation,
+            ViGEmClient vigemClient,
+            ClientsCentral clientsCentral,
+            IMessenger messenger)
         {
             _serviceSettings = serviceSettings;
+            _servicesActivation = servicesActivation;
             _vigemClient = vigemClient;
             _clientsCentral = clientsCentral;
 
@@ -115,6 +122,13 @@ namespace Desktop.Services
             while (!ct.IsCancellationRequested)
             {
                 var connection = await listener.AcceptTcpClientAsync(ct);
+
+                if (!_servicesActivation.ClientsJoinable)
+                {
+                    connection.Close();
+                    continue;
+                }
+
                 connection.Client.NoDelay = true;
                 connection.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.KeepAlive, true);
 

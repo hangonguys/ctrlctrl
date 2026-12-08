@@ -41,6 +41,7 @@ namespace Desktop
                 services.AddSingleton(
                     provider => ServiceSettings.Load(provider.GetRequiredService<IMessenger>())
                 );
+                services.AddSingleton<ServicesActivation>();
 
                 // Second layer: Network change handler + Windows API hook.
                 services.AddSingleton<LocalIpService>();

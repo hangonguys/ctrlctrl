@@ -12,19 +12,37 @@ namespace Desktop.ViewModels.Pages
     {
         public int ClientsCount => _clientsCentral.ObservableClients.Count;
 
+        private readonly ServicesActivation _servicesActivation;
         private readonly ClientsCentral _clientsCentral;
-        private readonly IContentDialogService _contentDialogService;
-
         private readonly QrGeneration _qrGeneration;
 
-        public DevicesViewModel(ClientsCentral clientsCentral, QrGeneration qrGeneration, IContentDialogService contentDialogService)
+        private readonly IContentDialogService _contentDialogService;
+
+        public DevicesViewModel(
+            ServicesActivation servicesActivation,
+            ClientsCentral clientsCentral,
+            QrGeneration qrGeneration,
+            IContentDialogService contentDialogService)
         {
+            _servicesActivation = servicesActivation;
             _clientsCentral = clientsCentral;
             _qrGeneration = qrGeneration;
             _contentDialogService = contentDialogService;
 
             ((INotifyCollectionChanged)clientsCentral.ObservableClients).CollectionChanged +=
                 (_, _) => OnPropertyChanged(nameof(ClientsCount));
+        }
+
+        [RelayCommand]
+        private async Task OnJoinableToggle(bool value)
+        {
+            _servicesActivation.ClientsJoinable = value;
+        }
+
+        [RelayCommand]
+        private async Task OnDiscoverableToggle(bool value)
+        {
+            _servicesActivation.BeaconDiscoverable = value;
         }
 
         [RelayCommand]
