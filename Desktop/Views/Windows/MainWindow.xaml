@@ -3,6 +3,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:helpers="clr-namespace:Desktop.Helpers"
     xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
     xmlns:local="clr-namespace:Desktop.Views.Windows"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -32,7 +33,7 @@
             TooltipText="WPF UI">
             <tray:NotifyIcon.Menu>
                 <ContextMenu>
-                    <MenuItem Command="{Binding ViewModel.OpenCommand}" Header="Open ctrlctrl" />
+                    <MenuItem Command="{Binding ViewModel.OpenCommand}" Header="Open Ctrlctrl" />
                     <MenuItem Command="{Binding ViewModel.RestartServerCommand}" Header="Restart Server" />
                     <MenuItem Command="{Binding ViewModel.OpenSettingsCommand}" Header="Settings" />
                     <MenuItem Command="{Binding ViewModel.ExitCommand}" Header="Exit" />
@@ -50,6 +51,9 @@
         <ui:NavigationView
             x:Name="RootNavigation"
             Padding="42,0,42,0"
+            helpers:SmoothScrollBehavior.Duration="250"
+            helpers:SmoothScrollBehavior.IsEnabled="True"
+            helpers:SmoothScrollBehavior.Multiplier="1.2"
             BreadcrumbBar="{Binding ElementName=BreadcrumbBar}"
             FooterMenuItemsSource="{Binding ViewModel.FooterMenuItems, Mode=OneWay}"
             FrameMargin="0"
