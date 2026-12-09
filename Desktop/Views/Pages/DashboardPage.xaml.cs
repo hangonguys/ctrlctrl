@@ -1,4 +1,4 @@
-﻿using Desktop.Resources;
+﻿using Desktop.Models;
 using Desktop.Services;
 using Desktop.ViewModels.Pages;
 using Wpf.Ui.Abstractions.Controls;

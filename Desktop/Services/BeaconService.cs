@@ -1,6 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
 using Desktop.Helpers;
-using Desktop.Resources;
+using Desktop.Models;
 using Microsoft.Extensions.Hosting;
 using System.Buffers.Binary;
 using System.Net;
@@ -19,27 +19,20 @@ namespace Desktop.Services
         private bool _stopped;
 
         private readonly ServiceSettings _serviceSettings;
+        private readonly ServicesActivation _servicesActivation;
 
-        public BeaconService(ServiceSettings serviceSettings, IMessenger messenger)
+        public BeaconService(ServiceSettings serviceSettings, ServicesActivation servicesActivation, IMessenger messenger)
         {
             _serviceSettings = serviceSettings;
+            _servicesActivation = servicesActivation;
             messenger.RegisterAll(this);
         }
 
-        public void Receive(LocalIpMessage message)
-        {
-            _ = RestartAsync();
-        }
+        public void Receive(LocalIpMessage message) => Task.Run(RestartAsync);
 
-        public void Receive(ServiceRestartMessage message)
-        {
-            _ = RestartAsync();
-        }
+        public void Receive(ServiceRestartMessage message) => Task.Run(RestartAsync);
 
-        public async Task StartAsync(CancellationToken ct)
-        {
-            await RestartAsync();
-        }
+        public async Task StartAsync(CancellationToken ct) => await RestartAsync();
 
         public async Task StopAsync(CancellationToken ct)
         {
@@ -130,6 +123,8 @@ namespace Desktop.Services
 
             while (await timer.WaitForNextTickAsync(ct).ConfigureAwait(false))
             {
+                if (!_servicesActivation.BeaconDiscoverable)
+                    continue;
                 try
                 {
                     await client.SendAsync(beacon, ct);

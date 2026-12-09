@@ -5,7 +5,7 @@ using QRCoder;
 using System.Text;
 using System.Threading.Channels;
 
-namespace Desktop.Resources
+namespace Desktop.Models
 {
     public partial class QrGeneration : ObservableObject, IRecipient<ServiceRestartMessage>, IRecipient<LocalIpMessage>
     {
@@ -29,15 +29,9 @@ namespace Desktop.Resources
             messenger.RegisterAll(this);
         }
 
-        public void Receive(LocalIpMessage message)
-        {
-            _regenQrRequest.Writer.TryWrite(true);
-        }
+        public void Receive(LocalIpMessage message) => _regenQrRequest.Writer.TryWrite(true);
 
-        public void Receive(ServiceRestartMessage message)
-        {
-            _regenQrRequest.Writer.TryWrite(true);
-        }
+        public void Receive(ServiceRestartMessage message) => _regenQrRequest.Writer.TryWrite(true);
 
         private async Task RegenQrLoop()
         {

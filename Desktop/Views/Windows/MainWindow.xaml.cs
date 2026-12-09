@@ -14,7 +14,8 @@ namespace Desktop.Views.Windows
         public MainWindow(
             MainWindowViewModel viewModel,
             INavigationViewPageProvider navigationViewPageProvider,
-            INavigationService navigationService
+            INavigationService navigationService,
+            IContentDialogService contentDialogService
         )
         {
             ViewModel = viewModel;
@@ -24,6 +25,8 @@ namespace Desktop.Views.Windows
 
             InitializeComponent();
             SetPageService(navigationViewPageProvider);
+
+            contentDialogService.SetDialogHost(RootContentDialogHost);
 
             navigationService.SetNavigationControl(RootNavigation);
         }

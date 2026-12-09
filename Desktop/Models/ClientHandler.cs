@@ -11,6 +11,12 @@ namespace Desktop.Models
     public partial class ClientHandler : ObservableObject, IEquatable<ClientHandler>, IDisposable
     {
         [ObservableProperty]
+        public partial Guid DeviceId { get; private set; }
+
+        [ObservableProperty]
+        public partial string DeviceName { get; private set; }
+
+        [ObservableProperty]
         public partial Authentication Auth { get; private set; } = Authentication.Create();
 
         [ObservableProperty]
@@ -26,15 +32,20 @@ namespace Desktop.Models
         private readonly IXbox360Controller _controller;
 
         private bool _disposed = false;
+        private static readonly byte[] _accept = [1];
+        private static readonly byte[] _disconnect = [0];
 
-        public ClientHandler(ViGEmClient vigemClient, TcpClient connection)
+        public ClientHandler(Guid deviceId, string deviceName, TcpClient connection, IXbox360Controller controller)
         {
+            DeviceId = deviceId;
+            DeviceName = deviceName;
+
             Endpoint = (IPEndPoint)connection.Client.RemoteEndPoint!;
 
             _connection = connection;
             _stream = _connection.GetStream();
 
-            _controller = vigemClient.CreateXbox360Controller();
+            _controller = controller;
             _controller.AutoSubmitReport = false;
 
             BootstrapConnection(_cts.Token);
@@ -44,21 +55,18 @@ namespace Desktop.Models
         {
             return Task.Run(async () =>
             {
-                byte[] accept = [1];
-                byte[] refuse = [0];
-
                 try
                 {
                     bool authResult = await AuthenticationFlow(ct);
 
                     if (!authResult)
                     {
-                        await _stream.WriteAsync(refuse, ct);
+                        await _stream.WriteAsync(_disconnect, ct);
                         Dispose();
                         return;
                     }
 
-                    await _stream.WriteAsync(accept, ct);
+                    await _stream.WriteAsync(_accept, ct);
                     _controller.Connect();
                     Activated = true;
 
@@ -150,7 +158,7 @@ namespace Desktop.Models
         public void DisposeSilenty()
         {
             if (Interlocked.Exchange(ref _disposed, true)) return;
-            Cleanup();
+            _ = Cleanup();
 
             GC.SuppressFinalize(this);
         }
@@ -159,7 +167,7 @@ namespace Desktop.Models
         {
             if (Interlocked.Exchange(ref _disposed, true)) return;
             SelfBanish();
-            Cleanup();
+            _ = Cleanup();
 
             GC.SuppressFinalize(this);
         }
@@ -168,17 +176,23 @@ namespace Desktop.Models
         {
             if (Interlocked.Exchange(ref _disposed, true)) return;
             SelfBanish();
-            Cleanup();
+            _ = Cleanup();
         }
 
-        private void Cleanup()
+        private async Task Cleanup()
         {
             Activated = false;
 
-            _connection.Close();
+            _controller.Disconnect();
             _cts.Cancel();
 
-            _controller.Disconnect();
+            try
+            {
+                await _connection.GetStream().WriteAsync(_disconnect);
+            }
+            catch { }
+
+            _connection.Close();
         }
 
         private void SelfBanish() => WeakReferenceMessenger.Default.Send(new ClientSelfBanishMessage(Endpoint));
