@@ -14,41 +14,4 @@
     ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
     ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-    mc:Ignorable="d">
-    <Grid VerticalAlignment="Top">
-        <Grid.RowDefinitions>
-            <RowDefinition />
-            <RowDefinition />
-        </Grid.RowDefinitions>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
-        <ui:Button
-            Grid.Column="0"
-            Command="{Binding ViewModel.CounterIncrementCommand, Mode=OneWay}"
-            Content="Click me!"
-            Icon="Fluent24" />
-        <TextBlock
-            Grid.Column="1"
-            Margin="12,0,0,0"
-            VerticalAlignment="Center"
-            Text="{Binding ViewModel.Counter, Mode=OneWay}" />
-        <ListView Grid.Column="2" ItemsSource="{Binding CentralViewModel.ObservableClients, Mode=OneWay}">
-            <ListView.View>
-                <GridView>
-                    <GridViewColumn DisplayMemberBinding="{Binding Key, Mode=OneWay}" Header="Endpoint" />
-                    <GridViewColumn DisplayMemberBinding="{Binding Value.Auth.CodeString, Mode=OneWay}" Header="PIN" />
-                    <GridViewColumn DisplayMemberBinding="{Binding Value.Activated, Mode=OneWay}" Header="Activated" />
-                </GridView>
-            </ListView.View>
-        </ListView>
-        <Image
-            Grid.Row="1"
-            Width="256"
-            Height="256"
-            Source="{Binding QrGenerationViewModel.QrImage}"
-            Stretch="Uniform" />
-    </Grid>
-</Page>
+    mc:Ignorable="d" />
