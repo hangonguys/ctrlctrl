@@ -20,6 +20,51 @@
         <helpers:EnumToBooleanConverter x:Key="EnumToBooleanConverter" />
     </Page.Resources>
     <StackPanel>
+        <TextBlock
+            FontSize="20"
+            FontWeight="Medium"
+            Text="Personalization" />
+        <ui:CardControl
+            Margin="4"
+            Padding="20,10,20,10"
+            Icon="{ui:SymbolIcon Symbol=DarkTheme24}">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <ui:TextBlock
+                        Margin="0"
+                        FontTypography="BodyStrong"
+                        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                        Text="Choose your mode"
+                        TextWrapping="WrapWithOverflow" />
+                    <ui:TextBlock
+                        Appearance="Secondary"
+                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                        Text="Change the colors that appear in Window"
+                        TextWrapping="WrapWithOverflow" />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <ui:DropDownButton Width="100" Content="{Binding ViewModel.CurrentTheme}">
+
+                <ui:DropDownButton.Flyout>
+                    <ContextMenu>
+                        <MenuItem
+                            Command="{Binding ViewModel.ChangeThemeCommand}"
+                            CommandParameter="theme_light"
+                            Header="Light" />
+
+                        <MenuItem
+                            Command="{Binding ViewModel.ChangeThemeCommand}"
+                            CommandParameter="theme_dark"
+                            Header="Dark" />
+                    </ContextMenu>
+                </ui:DropDownButton.Flyout>
+
+            </ui:DropDownButton>
+        </ui:CardControl>
+        <TextBlock
+            FontSize="20"
+            FontWeight="Medium"
+            Text="General" />
         <ui:CardControl
             Margin="4"
             Padding="20,10,20,10"
@@ -52,30 +97,112 @@
                 Value="{Binding ViewModel.Port, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
         </ui:CardControl>
 
-        <TextBlock
-            FontSize="20"
-            FontWeight="Medium"
-            Text="Personalization" />
-        <TextBlock Margin="0,12,0,0" Text="Theme" />
-        <RadioButton
-            Margin="0,12,0,0"
-            Command="{Binding ViewModel.ChangeThemeCommand, Mode=OneWay}"
-            CommandParameter="theme_light"
-            Content="Light"
-            GroupName="themeSelect"
-            IsChecked="{Binding ViewModel.CurrentTheme, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=Light, Mode=OneWay}" />
-        <RadioButton
-            Margin="0,8,0,0"
-            Command="{Binding ViewModel.ChangeThemeCommand, Mode=OneWay}"
-            CommandParameter="theme_dark"
-            Content="Dark"
-            GroupName="themeSelect"
-            IsChecked="{Binding ViewModel.CurrentTheme, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=Dark, Mode=OneWay}" />
-        <TextBlock
-            Margin="0,24,0,0"
-            FontSize="20"
-            FontWeight="Medium"
-            Text="About Desktop" />
-        <TextBlock Margin="0,12,0,0" Text="{Binding ViewModel.AppVersion, Mode=OneWay}" />
+
+        <ui:CardControl
+            Margin="4"
+            Padding="20,10,20,10"
+            Click="CardControl_Click"
+            Icon="{ui:SymbolIcon Symbol=Joystick20}">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <ui:TextBlock
+                        Margin="0"
+                        FontTypography="BodyStrong"
+                        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                        Text="Polling Rate"
+                        TextWrapping="WrapWithOverflow" />
+                    <ui:TextBlock
+                        Appearance="Secondary"
+                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                        Text="Adjust how frequent does Ctrlctrl updates the controller.                        Extremely high polling rate may use more CPU with little to no improvement."
+                        TextWrapping="WrapWithOverflow" />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <ui:NumberBox
+                Width="200"
+                Maximum="250"
+                Minimum="125"
+                PlaceholderText="125 - 250"
+                TextChanged="NumberBox_TextChanged"
+                Value="{Binding ViewModel.PollingRate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        </ui:CardControl>
+
+        <ui:CardControl
+            Margin="4"
+            Padding="20,10,20,10"
+            Icon="{ui:SymbolIcon Symbol=DesktopSignal24}">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <ui:TextBlock
+                        Margin="0"
+                        FontTypography="BodyStrong"
+                        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                        Text="Community Api"
+                        TextWrapping="WrapWithOverflow" />
+                    <ui:TextBlock
+                        Appearance="Secondary"
+                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                        Text="Customize server for accessing community-built profiles."
+                        TextWrapping="WrapWithOverflow" />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <ui:TextBox
+                Width="200"
+                PlaceholderText="Type something ..."
+                Text="{Binding ViewModel.CommunityApi, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                TextChanged="NumberBox_TextChanged" />
+        </ui:CardControl>
+
+        <ui:CardControl
+            Margin="4"
+            Padding="20,10,20,10"
+            Click="CardControl_Click"
+            Icon="{ui:SymbolIcon Symbol=Desktop24}">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <ui:TextBlock
+                        Margin="0"
+                        FontTypography="BodyStrong"
+                        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                        Text="Display Name"
+                        TextWrapping="WrapWithOverflow" />
+                    <ui:TextBlock
+                        Appearance="Secondary"
+                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                        Text="Set what does the client sees this machine as."
+                        TextWrapping="WrapWithOverflow" />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <ui:TextBox
+                Width="200"
+                PlaceholderText="Type something ..."
+                Text="{Binding ViewModel.DisplayName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                TextChanged="NumberBox_TextChanged" />
+        </ui:CardControl>
+
+        <Grid Height="40">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <ui:Button
+                Grid.Column="4"
+                Margin="0,0,10,0"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                Appearance="Primary"
+                Background="{DynamicResource AccentFillColorDefaultBrush}"
+                ClickMode="Press"
+                Command="{Binding ViewModel.SaveSettingsCommand}"
+                Content="Apply"
+                Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+
+        </Grid>
+
+
+
+
     </StackPanel>
 </Page>

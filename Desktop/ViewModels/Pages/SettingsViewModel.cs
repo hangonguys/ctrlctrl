@@ -8,10 +8,16 @@ namespace Desktop.ViewModels.Pages
     public partial class SettingsViewModel : ObservableObject, INavigationAware
     {
         [ObservableProperty]
-        public partial string PollingRate { get; set; }
+        public partial int PollingRate { get; set; }
 
         [ObservableProperty]
         public partial ushort Port { get; set; }
+
+        [ObservableProperty]
+        public partial string DisplayName { get; set; }
+
+        [ObservableProperty]
+        public partial string CommunityApi { get; set; }
 
         [ObservableProperty]
         public partial ApplicationTheme CurrentTheme { get; set; } = ApplicationTheme.Unknown;
@@ -33,8 +39,10 @@ namespace Desktop.ViewModels.Pages
         private void PopulateViewModel()
         {
             CurrentTheme = ApplicationThemeManager.GetAppTheme();
-            PollingRate = _serviceSettings.PollingRate.ToString();
+            PollingRate = _serviceSettings.PollingRate;
             Port = _serviceSettings.Port;
+            DisplayName =  Environment.MachineName;
+            CommunityApi = _serviceSettings.CommunityApi?.ToString() ?? "";
         }
 
         public Task OnNavigatedFromAsync() => Task.CompletedTask;
@@ -42,15 +50,16 @@ namespace Desktop.ViewModels.Pages
         [RelayCommand]
         public void SaveSettings()
         {
-            if (int.TryParse(PollingRate, out int pollingRate))
-            {
-                _serviceSettings.PollingRate = pollingRate;
-                _serviceSettings.SaveAndNotify();
-            }
+            _serviceSettings.DisplayName = string.IsNullOrWhiteSpace(DisplayName) ? Environment.MachineName : DisplayName;
 
+            if (Uri.TryCreate(CommunityApi,UriKind.Absolute,out Uri? uri))
+                _serviceSettings.CommunityApi = uri;
+            _serviceSettings.PollingRate = PollingRate;
             _serviceSettings.Port = Port;
             _serviceSettings.SaveAndNotify();
         }
+
+
 
         [RelayCommand]
         private void OnChangeTheme(string parameter)
