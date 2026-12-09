@@ -7,13 +7,6 @@ namespace Desktop.Models
 {
     public partial class ServiceSettings : ObservableObject
     {
-        private readonly IMessenger? _messenger;
-
-        private static readonly JsonSerializerOptions _serializeOptions = new() { WriteIndented = true };
-
-        public ServiceSettings() { }
-        public ServiceSettings(IMessenger messenger) => _messenger = messenger;
-
         [ObservableProperty]
         public partial string DisplayName { get; set; } = Environment.MachineName;
 
@@ -25,6 +18,13 @@ namespace Desktop.Models
 
         [ObservableProperty]
         public partial Uri CommunityApi { get; set; } = new("http://127.0.0.1");
+
+        private readonly IMessenger? _messenger;
+
+        private static readonly JsonSerializerOptions _serializeOptions = new() { WriteIndented = true };
+
+        public ServiceSettings() { }
+        public ServiceSettings(IMessenger messenger) => _messenger = messenger;
 
         private static readonly string FilePath = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
