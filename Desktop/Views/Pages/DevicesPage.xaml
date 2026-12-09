@@ -73,7 +73,7 @@
                                             Margin="0"
                                             FontTypography="BodyStrong"
                                             Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                                            Text="{Binding Value.DeviceId}"
+                                            Text="{Binding Value.DeviceName}"
                                             TextWrapping="WrapWithOverflow" />
                                         <ui:TextBlock
                                             Appearance="Secondary"
