@@ -13,7 +13,6 @@ namespace Desktop.Services
 
         public async Task StartAsync(CancellationToken ct)
         {
-
             await Task.Run(() =>
             {
                 lock (_hookLock)

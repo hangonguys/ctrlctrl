@@ -29,15 +29,9 @@ namespace Desktop.Models
             messenger.RegisterAll(this);
         }
 
-        public void Receive(LocalIpMessage message)
-        {
-            _regenQrRequest.Writer.TryWrite(true);
-        }
+        public void Receive(LocalIpMessage message) => _regenQrRequest.Writer.TryWrite(true);
 
-        public void Receive(ServiceRestartMessage message)
-        {
-            _regenQrRequest.Writer.TryWrite(true);
-        }
+        public void Receive(ServiceRestartMessage message) => _regenQrRequest.Writer.TryWrite(true);
 
         private async Task RegenQrLoop()
         {

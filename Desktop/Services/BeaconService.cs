@@ -28,20 +28,11 @@ namespace Desktop.Services
             messenger.RegisterAll(this);
         }
 
-        public void Receive(LocalIpMessage message)
-        {
-            _ = RestartAsync();
-        }
+        public void Receive(LocalIpMessage message) => Task.Run(RestartAsync);
 
-        public void Receive(ServiceRestartMessage message)
-        {
-            _ = RestartAsync();
-        }
+        public void Receive(ServiceRestartMessage message) => Task.Run(RestartAsync);
 
-        public async Task StartAsync(CancellationToken ct)
-        {
-            await RestartAsync();
-        }
+        public async Task StartAsync(CancellationToken ct) => await RestartAsync();
 
         public async Task StopAsync(CancellationToken ct)
         {

@@ -33,18 +33,9 @@ namespace Desktop.Services
             messenger.RegisterAll(this);
         }
 
-        public bool TryGetClientHandler(IPEndPoint endpoint, [MaybeNullWhen(false)] out ClientHandler clientHandler) =>
-            _clients.TryGetValue(endpoint, out clientHandler);
+        public void Receive(ServiceRestartMessage message) => Task.Run(RestartAsync);
 
-        public void Receive(ServiceRestartMessage message)
-        {
-            _ = RestartAsync();
-        }
-
-        public async Task StartAsync(CancellationToken ct)
-        {
-            await RestartAsync();
-        }
+        public async Task StartAsync(CancellationToken ct) => await RestartAsync();
 
         public async Task StopAsync(CancellationToken ct)
         {
@@ -113,7 +104,8 @@ namespace Desktop.Services
             }
         }
 
-        public void Receive(ClientSelfBanishMessage message) => RemoveClient(message.Value);
+        public bool TryGetClientHandler(IPEndPoint endpoint, [MaybeNullWhen(false)] out ClientHandler clientHandler) =>
+            _clients.TryGetValue(endpoint, out clientHandler);
 
         public void AddClient(ClientHandler client)
         {
@@ -128,6 +120,8 @@ namespace Desktop.Services
                     else _observableClients.Add(item);
                 });
         }
+
+        public void Receive(ClientSelfBanishMessage message) => RemoveClient(message.Value);
 
         public void RemoveClient(ClientHandler client) => RemoveClient(client.Endpoint);
 
