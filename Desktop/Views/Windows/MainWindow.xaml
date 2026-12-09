@@ -24,6 +24,11 @@
     WindowCornerPreference="Round"
     WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Closing">
+            <i:InvokeCommandAction Command="{Binding ClosingCommand}" PassEventArgsToCommand="True" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
     <Grid>
         <tray:NotifyIcon
             Grid.Row="0"
@@ -34,6 +39,7 @@
             <tray:NotifyIcon.Menu>
                 <ContextMenu>
                     <MenuItem Command="{Binding ViewModel.OpenCommand}" Header="Open Ctrlctrl" />
+                    <MenuItem Command="{Binding ViewModel.OpenDevicesCommand}" Header="Devices" />
                     <MenuItem Command="{Binding ViewModel.RestartServerCommand}" Header="Restart Server" />
                     <MenuItem Command="{Binding ViewModel.OpenSettingsCommand}" Header="Settings" />
                     <MenuItem Command="{Binding ViewModel.ExitCommand}" Header="Exit" />

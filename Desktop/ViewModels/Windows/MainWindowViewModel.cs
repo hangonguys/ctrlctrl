@@ -45,18 +45,27 @@ namespace Desktop.ViewModels.Windows
         ];
 
         [RelayCommand]
-        public static void Open() { 
+        public static void OnOpen() { 
             Application.Current.MainWindow?.Show();
         }
 
         [RelayCommand]
-        public static void RestartServer()
+        public void OnOpenDevices()
+        {
+            var navigationWindow = (INavigationWindow)serviceProvider.GetService(typeof(INavigationWindow))!;
+            navigationWindow.Navigate(typeof(Views.Pages.DevicesPage));
+
+            Application.Current.MainWindow?.Show();
+        }
+
+        [RelayCommand]
+        public static void OnRestartServer()
         {
             WeakReferenceMessenger.Default.Send(new ServiceRestartMessage());
         }
 
         [RelayCommand]
-        public void OpenSettings()
+        public void OnOpenSettings()
         {
             var navigationWindow = (INavigationWindow)serviceProvider.GetService(typeof(INavigationWindow))!;
             navigationWindow.Navigate(typeof(Views.Pages.SettingsPage));
@@ -65,7 +74,7 @@ namespace Desktop.ViewModels.Windows
         }
 
         [RelayCommand]
-        public static void Exit()
+        public static void OnExit()
         {
             Application.Current.Shutdown();
         }
