@@ -5,6 +5,7 @@ using Microsoft.Extensions.Hosting;
 using Nefarius.ViGEm.Client;
 using System.Net;
 using System.Net.Sockets;
+using System.Text;
 
 namespace Desktop.Services
 {
@@ -136,26 +137,40 @@ namespace Desktop.Services
                 connection.Client.SetSocketOption(SocketOptionLevel.Tcp, SocketOptionName.TcpKeepAliveInterval, 2);
                 connection.Client.SetSocketOption(SocketOptionLevel.Tcp, SocketOptionName.TcpKeepAliveRetryCount, 3);
 
-                _ = Task.Run(async () =>
-                {
-                    byte[] flag = new byte[1];
-                    byte[] rawDeviceId = new byte[16];
-                    var stream = connection.GetStream();
-
-                    await stream.ReadExactlyAsync(flag, ct);
-                    if (flag[0] != 7)
-                    {
-                        connection.Close();
-                        return;
-                    }
-
-                    await stream.ReadExactlyAsync(rawDeviceId, ct);
-                    var deviceId = new Guid(rawDeviceId);
-
-                    ClientHandler client = new(deviceId, connection, _vigemClient.CreateXbox360Controller());
-                    _clientsCentral.AddClient(client);
-                }, ct);
+                _ = Task.Run(() => ClientPreflight(connection, ct), ct);
             }
+        }
+
+        private async Task ClientPreflight(TcpClient connection, CancellationToken ct)
+        {
+            var stream = connection.GetStream();
+
+            byte[] flags = new byte[2];
+
+            await stream.ReadExactlyAsync(flags, ct);
+            if (flags[0] != 7 || flags[1] > 148)
+            {
+                connection.Close();
+                return;
+            }
+
+            byte[] rawDeviceId = new byte[16];
+
+            await stream.ReadExactlyAsync(rawDeviceId, ct);
+            var deviceId = new Guid(rawDeviceId);
+
+            var deviceName = "Unnamed Device";
+
+            if (flags[1] != 0)
+            {
+                byte[] rawDeviceName = new byte[flags[1]];
+
+                await stream.ReadExactlyAsync(rawDeviceName, ct);
+                deviceName = Encoding.UTF8.GetString(rawDeviceName);
+            }
+
+            ClientHandler client = new(deviceId, deviceName, connection, _vigemClient.CreateXbox360Controller());
+            _clientsCentral.AddClient(client);
         }
 
         public void Dispose() => _gate.Dispose();

@@ -14,6 +14,9 @@ namespace Desktop.Models
         public partial Guid DeviceId { get; private set; }
 
         [ObservableProperty]
+        public partial string DeviceName { get; private set; }
+
+        [ObservableProperty]
         public partial Authentication Auth { get; private set; } = Authentication.Create();
 
         [ObservableProperty]
@@ -32,9 +35,11 @@ namespace Desktop.Models
         private static readonly byte[] _accept = [1];
         private static readonly byte[] _disconnect = [0];
 
-        public ClientHandler(Guid deviceId, TcpClient connection, IXbox360Controller controller)
+        public ClientHandler(Guid deviceId, string deviceName, TcpClient connection, IXbox360Controller controller)
         {
             DeviceId = deviceId;
+            DeviceName = deviceName;
+
             Endpoint = (IPEndPoint)connection.Client.RemoteEndPoint!;
 
             _connection = connection;
@@ -153,7 +158,7 @@ namespace Desktop.Models
         public void DisposeSilenty()
         {
             if (Interlocked.Exchange(ref _disposed, true)) return;
-            Cleanup();
+            _ = Cleanup();
 
             GC.SuppressFinalize(this);
         }
@@ -162,7 +167,7 @@ namespace Desktop.Models
         {
             if (Interlocked.Exchange(ref _disposed, true)) return;
             SelfBanish();
-            Cleanup();
+            _ = Cleanup();
 
             GC.SuppressFinalize(this);
         }
@@ -171,7 +176,7 @@ namespace Desktop.Models
         {
             if (Interlocked.Exchange(ref _disposed, true)) return;
             SelfBanish();
-            Cleanup();
+            _ = Cleanup();
         }
 
         private async Task Cleanup()
