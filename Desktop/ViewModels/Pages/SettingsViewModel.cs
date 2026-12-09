@@ -1,7 +1,7 @@
 ﻿using Desktop.Views.Pages;
 using Wpf.Ui.Abstractions.Controls;
 using Wpf.Ui.Appearance;
-using Desktop.Resources;
+using Desktop.Models;
 
 namespace Desktop.ViewModels.Pages
 {
