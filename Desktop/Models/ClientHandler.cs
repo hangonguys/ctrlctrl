@@ -1,6 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
 using Desktop.Helpers;
-using Nefarius.ViGEm.Client;
 using Nefarius.ViGEm.Client.Targets;
 using Nefarius.ViGEm.Client.Targets.Xbox360;
 using System.Net;
@@ -33,7 +32,10 @@ namespace Desktop.Models
 
         private bool _disposed = false;
         private static readonly byte[] _accept = [1];
+        private static readonly byte[] _vibration = [2];
+        private static readonly byte[] _pong = [5];
         private static readonly byte[] _disconnect = [0];
+
 
         public ClientHandler(Guid deviceId, string deviceName, TcpClient connection, IXbox360Controller controller)
         {
@@ -47,6 +49,8 @@ namespace Desktop.Models
 
             _controller = controller;
             _controller.AutoSubmitReport = false;
+
+            _controller.FeedbackReceived += SendVibration;
 
             BootstrapConnection(_cts.Token);
         }
@@ -100,7 +104,6 @@ namespace Desktop.Models
         {
             byte[] flag = new byte[1];
 
-            byte[] pong = [5];
             byte[] buttonState = new byte[2];
             byte[] joystickState = new byte[5];
 
@@ -137,10 +140,21 @@ namespace Desktop.Models
 
                         break;
                     case 5:
-                        await _stream.WriteAsync(pong, ct);
+                        await _stream.WriteAsync(_pong, ct);
                         break;
                 }
             }
+        }
+
+        private void SendVibration(object sender, Xbox360FeedbackReceivedEventArgs ev)
+        {
+            Task.Run(async () =>
+            {
+                if (!Activated) return;
+
+                byte[] vibrate = [_vibration[0], (byte)((ev.LargeMotor * 2 + ev.SmallMotor) / 3)];
+                await _stream.WriteAsync(vibrate);
+            });
         }
 
         public void ReportController()
@@ -183,6 +197,7 @@ namespace Desktop.Models
         {
             Activated = false;
 
+            _controller.FeedbackReceived -= SendVibration;
             _controller.Disconnect();
             _cts.Cancel();
 

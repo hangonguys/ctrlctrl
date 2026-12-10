@@ -13,6 +13,9 @@ namespace Desktop.ViewModels.Windows
         public partial string ApplicationTitle { get; private set; } = "Ctrlctrl";
 
         [ObservableProperty]
+        public partial bool IsPaneOpen { get; private set; } = true;
+
+        [ObservableProperty]
         public partial ObservableCollection<object> MenuItems { get; private set; } = [
             new NavigationViewItem()
             {   
@@ -45,18 +48,35 @@ namespace Desktop.ViewModels.Windows
         ];
 
         [RelayCommand]
-        public static void Open() { 
+        public void OnSizeChanged(SizeChangedEventArgs ev)
+        {
+            if (!ev.WidthChanged) return;
+            if ((ev.NewSize.Width >= 1024) != IsPaneOpen)
+                IsPaneOpen = ev.NewSize.Width >= 1024;
+        }
+
+        [RelayCommand]
+        public static void OnOpen() { 
             Application.Current.MainWindow?.Show();
         }
 
         [RelayCommand]
-        public static void RestartServer()
+        public void OnOpenDevices()
+        {
+            var navigationWindow = (INavigationWindow)serviceProvider.GetService(typeof(INavigationWindow))!;
+            navigationWindow.Navigate(typeof(Views.Pages.DevicesPage));
+
+            Application.Current.MainWindow?.Show();
+        }
+
+        [RelayCommand]
+        public static void OnRestartServer()
         {
             WeakReferenceMessenger.Default.Send(new ServiceRestartMessage());
         }
 
         [RelayCommand]
-        public void OpenSettings()
+        public void OnOpenSettings()
         {
             var navigationWindow = (INavigationWindow)serviceProvider.GetService(typeof(INavigationWindow))!;
             navigationWindow.Navigate(typeof(Views.Pages.SettingsPage));
@@ -65,7 +85,7 @@ namespace Desktop.ViewModels.Windows
         }
 
         [RelayCommand]
-        public static void Exit()
+        public static void OnExit()
         {
             Application.Current.Shutdown();
         }
