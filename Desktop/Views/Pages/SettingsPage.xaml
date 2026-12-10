@@ -120,9 +120,9 @@
             </ui:CardControl.Header>
             <ui:NumberBox
                 Width="200"
-                Maximum="250"
+                Maximum="1000"
                 Minimum="125"
-                PlaceholderText="125 - 250"
+                PlaceholderText="125 - 1000"
                 TextChanged="NumberBox_TextChanged"
                 Value="{Binding ViewModel.PollingRate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
         </ui:CardControl>
