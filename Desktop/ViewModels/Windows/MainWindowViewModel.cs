@@ -13,6 +13,9 @@ namespace Desktop.ViewModels.Windows
         public partial string ApplicationTitle { get; private set; } = "Ctrlctrl";
 
         [ObservableProperty]
+        public partial bool IsPaneOpen { get; private set; } = true;
+
+        [ObservableProperty]
         public partial ObservableCollection<object> MenuItems { get; private set; } = [
             new NavigationViewItem()
             {   
@@ -43,6 +46,14 @@ namespace Desktop.ViewModels.Windows
                 TargetPageType = typeof(Views.Pages.SettingsPage)
             }
         ];
+
+        [RelayCommand]
+        public void OnSizeChanged(SizeChangedEventArgs ev)
+        {
+            if (!ev.WidthChanged) return;
+            if ((ev.NewSize.Width >= 1024) != IsPaneOpen)
+                IsPaneOpen = ev.NewSize.Width >= 1024;
+        }
 
         [RelayCommand]
         public static void OnOpen() { 
