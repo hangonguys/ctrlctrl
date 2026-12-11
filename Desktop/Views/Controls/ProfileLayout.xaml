@@ -6,6 +6,7 @@
     xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
     xmlns:local="clr-namespace:Desktop.Views.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:res="clr-namespace:Desktop.Resources"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     x:Name="profileLayout"
     d:DataContext="{d:DesignInstance local:ProfileLayout,
@@ -24,9 +25,27 @@
         Background="{ui:ThemeResource SolidBackgroundFillColorTertiaryBrush}"
         BorderBrush="{ui:ThemeResource CardStrokeColorDefaultBrush}"
         BorderThickness="1"
-        CornerRadius="4">
-        <Grid>
-            <StackPanel VerticalAlignment="Center" />
-        </Grid>
+        CornerRadius="12">
+        <Border.ContextMenu>
+            <ContextMenu>
+                <ui:MenuItem
+                    Header="Cut"
+                    Icon="{res:XboxIconMarkup Symbol=ControllerXbox360,
+                                              FontSize=28}"
+                    InputGestureText="Ctrl+X" />
+                <ui:MenuItem
+                    Header="Copy"
+                    Icon="{ui:SymbolIcon Copy20}"
+                    InputGestureText="Ctrl+C" />
+                <Separator />
+                <ui:MenuItem Header="More Options" Icon="{ui:SymbolIcon MoreHorizontal20}">
+                    <ui:MenuItem
+                        Header="Pin Item"
+                        IsCheckable="True"
+                        IsChecked="True" />
+                    <ui:MenuItem Header="Delete" Icon="{ui:SymbolIcon Delete20}" />
+                </ui:MenuItem>
+            </ContextMenu>
+        </Border.ContextMenu>
     </Border>
 </UserControl>
