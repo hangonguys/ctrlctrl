@@ -17,36 +17,39 @@
             <i:InvokeCommandAction Command="{Binding ControlLoadedCommand, ElementName=profileLayout}" />
         </i:EventTrigger>
         <i:EventTrigger EventName="SizeChanged">
-            <i:InvokeCommandAction Command="{Binding RatioSyncCommand, ElementName=profileLayout}" PassEventArgsToCommand="True" />
+            <i:InvokeCommandAction Command="{Binding BorderSyncCommand, ElementName=profileLayout}" PassEventArgsToCommand="True" />
         </i:EventTrigger>
     </i:Interaction.Triggers>
-    <Border
-        Width="{Binding ProfileWidth, Mode=TwoWay, ElementName=profileLayout}"
-        Height="{Binding ProfileHeight, Mode=TwoWay, ElementName=profileLayout}"
-        Background="{ui:ThemeResource SolidBackgroundFillColorTertiaryBrush}"
-        BorderBrush="{ui:ThemeResource CardStrokeColorDefaultBrush}"
-        BorderThickness="1"
-        CornerRadius="12">
-        <Border.ContextMenu>
-            <ContextMenu>
-                <ui:MenuItem
-                    Header="Cut"
-                    Icon="{res:XboxIconMarkup Symbol=ControllerXbox360,
-                                              FontSize=28}"
-                    InputGestureText="Ctrl+X" />
-                <ui:MenuItem
-                    Header="Copy"
-                    Icon="{ui:SymbolIcon Copy20}"
-                    InputGestureText="Ctrl+C" />
-                <Separator />
-                <ui:MenuItem Header="More Options" Icon="{ui:SymbolIcon MoreHorizontal20}">
+    <Viewbox Stretch="Uniform" StretchDirection="Both">
+        <Border
+            Width="{Binding ProfileWidth, ElementName=profileLayout}"
+            Height="{Binding ProfileHeight, ElementName=profileLayout}"
+            Background="{ui:ThemeResource SolidBackgroundFillColorTertiaryBrush}"
+            BorderBrush="{ui:ThemeResource CardStrokeColorDefaultBrush}"
+            BorderThickness="{Binding BorderThickness, ElementName=profileLayout}"
+            CornerRadius="{Binding CornerRadius, ElementName=profileLayout}">
+            <Border.ContextMenu>
+                <ContextMenu>
                     <ui:MenuItem
-                        Header="Pin Item"
-                        IsCheckable="True"
-                        IsChecked="True" />
-                    <ui:MenuItem Header="Delete" Icon="{ui:SymbolIcon Delete20}" />
-                </ui:MenuItem>
-            </ContextMenu>
-        </Border.ContextMenu>
-    </Border>
+                        Header="Cut"
+                        Icon="{res:XboxIconMarkup Symbol=ControllerXbox360,
+                                                  FontSize=28}"
+                        InputGestureText="Ctrl+X" />
+                    <ui:MenuItem
+                        Header="Copy"
+                        Icon="{ui:SymbolIcon Copy20}"
+                        InputGestureText="Ctrl+C" />
+                    <Separator />
+                    <ui:MenuItem Header="More Options" Icon="{ui:SymbolIcon MoreHorizontal20}">
+                        <ui:MenuItem
+                            Header="Pin Item"
+                            IsCheckable="True"
+                            IsChecked="True" />
+                        <ui:MenuItem Header="Delete" Icon="{ui:SymbolIcon Delete20}" />
+                    </ui:MenuItem>
+                </ContextMenu>
+            </Border.ContextMenu>
+        </Border>
+    </Viewbox>
+
 </UserControl>
