@@ -20,36 +20,114 @@
             <i:InvokeCommandAction Command="{Binding BorderSyncCommand, ElementName=profileLayout}" PassEventArgsToCommand="True" />
         </i:EventTrigger>
     </i:Interaction.Triggers>
-    <Viewbox Stretch="Uniform" StretchDirection="Both">
-        <Border
-            Width="{Binding ProfileWidth, ElementName=profileLayout}"
-            Height="{Binding ProfileHeight, ElementName=profileLayout}"
-            Background="{ui:ThemeResource SolidBackgroundFillColorTertiaryBrush}"
-            BorderBrush="{ui:ThemeResource CardStrokeColorDefaultBrush}"
-            BorderThickness="{Binding BorderThickness, ElementName=profileLayout}"
-            CornerRadius="{Binding CornerRadius, ElementName=profileLayout}">
-            <Border.ContextMenu>
-                <ContextMenu>
-                    <ui:MenuItem
-                        Header="Cut"
-                        Icon="{res:XboxIconMarkup Symbol=ControllerXbox360,
-                                                  FontSize=28}"
-                        InputGestureText="Ctrl+X" />
-                    <ui:MenuItem
-                        Header="Copy"
-                        Icon="{ui:SymbolIcon Copy20}"
-                        InputGestureText="Ctrl+C" />
-                    <Separator />
-                    <ui:MenuItem Header="More Options" Icon="{ui:SymbolIcon MoreHorizontal20}">
-                        <ui:MenuItem
-                            Header="Pin Item"
-                            IsCheckable="True"
-                            IsChecked="True" />
-                        <ui:MenuItem Header="Delete" Icon="{ui:SymbolIcon Delete20}" />
-                    </ui:MenuItem>
-                </ContextMenu>
-            </Border.ContextMenu>
-        </Border>
-    </Viewbox>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
 
+        <Menu Grid.Row="0">
+            <MenuItem Header="File" />
+            <MenuItem Header="Edit" />
+            <ui:MenuItem Icon="{ui:SymbolIcon Symbol=Fluent24, FontSize=20}" />
+        </Menu>
+
+        <Viewbox
+            Grid.Row="1"
+            Stretch="Uniform"
+            StretchDirection="Both">
+            <Border
+                Width="{Binding ProfileWidth, ElementName=profileLayout}"
+                Height="{Binding ProfileHeight, ElementName=profileLayout}"
+                Background="{ui:ThemeResource SolidBackgroundFillColorTertiaryBrush}"
+                BorderBrush="{ui:ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="{Binding BorderThickness, ElementName=profileLayout}"
+                CornerRadius="{Binding CornerRadius, ElementName=profileLayout}">
+                <Border.ContextMenu>
+                    <ContextMenu
+                        MinWidth="240"
+                        MaxHeight="320"
+                        Tag="Add a new button">
+                        <ContextMenu.Template>
+                            <ControlTemplate TargetType="ContextMenu">
+                                <Border
+                                    Padding="2"
+                                    Background="{DynamicResource ApplicationBackgroundBrush}"
+                                    BorderBrush="{DynamicResource ControlElevationBorderBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="8">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="*" />
+                                        </Grid.RowDefinitions>
+
+                                        <StackPanel Grid.Row="0">
+                                            <TextBlock
+                                                Margin="8,4,8,4"
+                                                FontSize="13"
+                                                Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                                Text="{TemplateBinding Tag}" />
+                                            <Separator Margin="0,2,0,2" />
+                                        </StackPanel>
+                                        <ScrollViewer
+                                            Grid.Row="1"
+                                            CanContentScroll="False"
+                                            VerticalScrollBarVisibility="Visible">
+                                            <StackPanel IsItemsHost="True" />
+                                        </ScrollViewer>
+                                    </Grid>
+                                </Border>
+                            </ControlTemplate>
+                        </ContextMenu.Template>
+
+                        <!--  Face buttons  -->
+                        <ui:MenuItem Header="A" Icon="{res:XboxIconMarkup Symbol=XboxButtonA, FontSize=32}" />
+                        <ui:MenuItem Header="B" Icon="{res:XboxIconMarkup Symbol=XboxButtonB, FontSize=32}" />
+                        <ui:MenuItem Header="X" Icon="{res:XboxIconMarkup Symbol=XboxButtonX, FontSize=32}" />
+                        <ui:MenuItem Header="Y" Icon="{res:XboxIconMarkup Symbol=XboxButtonY, FontSize=32}" />
+
+                        <Separator />
+
+                        <!--  System buttons  -->
+                        <ui:MenuItem Header="Start" Icon="{res:XboxIconMarkup Symbol=XboxButtonStart, FontSize=32}" />
+                        <ui:MenuItem Header="Back" Icon="{res:XboxIconMarkup Symbol=XboxButtonBack, FontSize=32}" />
+                        <ui:MenuItem Header="Guide" Icon="{res:XboxIconMarkup Symbol=XboxGuide, FontSize=32}" />
+
+                        <Separator />
+
+                        <!--  Shoulders  -->
+                        <ui:MenuItem Header="Left Shoulder" Icon="{res:XboxIconMarkup Symbol=XboxLb, FontSize=32}" />
+                        <ui:MenuItem Header="Right Shoulder" Icon="{res:XboxIconMarkup Symbol=XboxRb, FontSize=32}" />
+
+                        <Separator />
+
+                        <!--  Triggers  -->
+                        <ui:MenuItem Header="Left Trigger" Icon="{res:XboxIconMarkup Symbol=XboxLt, FontSize=32}" />
+                        <ui:MenuItem Header="Right Trigger" Icon="{res:XboxIconMarkup Symbol=XboxRt, FontSize=32}" />
+
+                        <Separator />
+
+                        <!--  D Pads  -->
+                        <ui:MenuItem Header="D-Pad Up" Icon="{res:XboxIconMarkup Symbol=XboxDpadUpOutline, FontSize=32}" />
+                        <ui:MenuItem Header="D-Pad Down" Icon="{res:XboxIconMarkup Symbol=XboxDpadDownOutline, FontSize=32}" />
+                        <ui:MenuItem Header="D-Pad Left" Icon="{res:XboxIconMarkup Symbol=XboxDpadLeftOutline, FontSize=32}" />
+                        <ui:MenuItem Header="D-Pad Right" Icon="{res:XboxIconMarkup Symbol=XboxDpadRightOutline, FontSize=32}" />
+
+                        <Separator />
+
+                        <!--  Joysticks  -->
+                        <ui:MenuItem Header="Left Joystick" Icon="{res:XboxIconMarkup Symbol=XboxStickL, FontSize=32}" />
+                        <ui:MenuItem Header="Right Joystick" Icon="{res:XboxIconMarkup Symbol=XboxStickR, FontSize=32}" />
+
+                        <Separator />
+
+                        <!--  Thumbstick clicks  -->
+                        <ui:MenuItem Header="Left Thumb" Icon="{res:XboxIconMarkup Symbol=XboxStickLPress, FontSize=32}" />
+                        <ui:MenuItem Header="Right Thumb" Icon="{res:XboxIconMarkup Symbol=XboxStickRPress, FontSize=32}" />
+                    </ContextMenu>
+                </Border.ContextMenu>
+            </Border>
+        </Viewbox>
+    </Grid>
 </UserControl>
