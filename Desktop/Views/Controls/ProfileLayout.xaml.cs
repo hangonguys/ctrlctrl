@@ -6,6 +6,7 @@ using System.Windows.Controls;
 namespace Desktop.Views.Controls
 {
     [DependencyProperty<double>("ProfileHeight", DefaultValue = 0)]
+    [DependencyProperty<double>("ProfileWidth", DefaultValue = 0)]
     public partial class ProfileLayout : UserControl
     {
         public ProfileLayout()
@@ -16,13 +17,24 @@ namespace Desktop.Views.Controls
         [RelayCommand]
         public void OnControlLoaded()
         {
-            HeightSyncRatio();
+            RatioSync();
         }
 
         [RelayCommand]
-        public void HeightSyncRatio()
+        public void RatioSync()
         {
-            ProfileHeight = ActualWidth / (16 / 9.0);
+            const double ratio = 16 / 9.0;
+
+            if (ActualHeight > 0 && (ActualWidth <= 0 || ActualWidth / ActualHeight >= ratio))
+            {
+                ProfileWidth = ActualHeight * ratio;
+                ProfileHeight = ActualHeight;
+            }
+            else if (ActualWidth > 0)
+            {
+                ProfileHeight = ActualWidth / ratio;
+                ProfileWidth = ActualWidth;
+            }
         }
     }
 }

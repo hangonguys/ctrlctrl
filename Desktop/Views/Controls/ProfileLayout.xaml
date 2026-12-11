@@ -17,10 +17,11 @@
             <i:InvokeCommandAction Command="{Binding ControlLoadedCommand, ElementName=profileLayout}" />
         </i:EventTrigger>
         <i:EventTrigger EventName="SizeChanged">
-            <i:InvokeCommandAction Command="{Binding HeightSyncRatioCommand, ElementName=profileLayout}" PassEventArgsToCommand="True" />
+            <i:InvokeCommandAction Command="{Binding RatioSyncCommand, ElementName=profileLayout}" PassEventArgsToCommand="True" />
         </i:EventTrigger>
     </i:Interaction.Triggers>
     <Border
+        Width="{Binding ProfileWidth, Mode=TwoWay, ElementName=profileLayout}"
         Height="{Binding ProfileHeight, Mode=TwoWay, ElementName=profileLayout}"
         Background="{ui:ThemeResource SolidBackgroundFillColorTertiaryBrush}"
         BorderBrush="{ui:ThemeResource CardStrokeColorDefaultBrush}"
