@@ -1,12 +1,10 @@
-﻿using Microsoft.VisualBasic.ApplicationServices;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Text;
+﻿using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json;
 
 namespace Desktop.Models
 {
+    [Table("Profiles")]
     public partial class ProfileDefinition(string profileName, double aspectWidth, double aspectHeight) : ObservableObject
     {
         [ObservableProperty]

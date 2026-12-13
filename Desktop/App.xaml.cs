@@ -39,10 +39,9 @@ namespace Desktop
                 services.AddSingleton<IMessenger>(WeakReferenceMessenger.Default);
 
                 // Database.
-                services.AddDbContextFactory<DbContext>(options =>
+                services.AddDbContextFactory<StoreContext>(options =>
                     options.UseSqlite("Data Source=ctrlctrl.db")
                 );
-                services.AddHostedService<StoreService>();
 
                 // Service settings.
                 services.AddSingleton(
