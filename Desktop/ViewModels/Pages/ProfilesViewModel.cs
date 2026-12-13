@@ -1,10 +1,7 @@
 ﻿using Desktop.Models;
 using Desktop.Services;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Text;
 
 namespace Desktop.ViewModels.Pages
 {

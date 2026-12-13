@@ -1,6 +1,5 @@
 ﻿using DependencyPropertyGenerator;
 using Desktop.Models;
-using System.Collections.ObjectModel;
 using System.Windows.Controls;
 
 namespace Desktop.Views.Controls
@@ -9,8 +8,6 @@ namespace Desktop.Views.Controls
     [DependencyProperty<bool>("IsEditorMode", DefaultValue = true)]
     [DependencyProperty<ProfileDefinition>("ProfileDefinition")]
 
-    [DependencyProperty<double>("RatioWidth", DefaultValue = 19.5)]
-    [DependencyProperty<double>("RatioHeight", DefaultValue = 9)]
     [DependencyProperty<double>("ProjectedHeight", DefaultValue = 0, IsReadOnly = true)]
     [DependencyProperty<double>("ProjectedWidth", DefaultValue = 0, IsReadOnly = true)]
 
@@ -23,7 +20,6 @@ namespace Desktop.Views.Controls
     {
         public ProfileLayout()
         {
-            ProfileDefinition = new();
             InitializeComponent();
         }
 
@@ -34,8 +30,7 @@ namespace Desktop.Views.Controls
             BorderSync();
         }
 
-        partial void OnRatioWidthChanged() => RatioSync();
-        partial void OnRatioHeightChanged() => RatioSync();
+        partial void OnProfileDefinitionChanged() => RatioSync();
 
         partial void OnBorderThicknessChanged() => BorderSync();
         partial void OnCornerRadiusChanged() => BorderSync();
@@ -43,8 +38,8 @@ namespace Desktop.Views.Controls
         [RelayCommand]
         public void RatioSync()
         {
-            ProjectedWidth = RatioWidth * 100.0;
-            ProjectedHeight = RatioHeight * 100.0;
+            ProjectedWidth = ProfileDefinition!.AspectWidth * 100.0;
+            ProjectedHeight = ProfileDefinition!.AspectHeight * 100.0;
         }
 
         [RelayCommand]

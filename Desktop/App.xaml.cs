@@ -39,9 +39,7 @@ namespace Desktop
                 services.AddSingleton<IMessenger>(WeakReferenceMessenger.Default);
 
                 // Database.
-                services.AddDbContextFactory<StoreContext>(options =>
-                    options.UseSqlite("Data Source=ctrlctrl.db")
-                );
+                services.AddDbContextFactory<StoreContext>();
 
                 // Service settings.
                 services.AddSingleton(
@@ -93,6 +91,7 @@ namespace Desktop
                 services.AddSingleton<DevicesPage>();
                 services.AddSingleton<DevicesViewModel>();
 
+                services.AddSingleton<ProfilesViewModel>();
                 services.AddSingleton<ProfilesPage>();
 
                 services.AddSingleton<SettingsPage>();
@@ -123,6 +122,15 @@ namespace Desktop
                 return;
             }
 
+            var contextFactory = Services.GetRequiredService<IDbContextFactory<StoreContext>>();
+            using (var context = await contextFactory.CreateDbContextAsync())
+            {
+                #if DEBUG
+                await context.Database.EnsureDeletedAsync();
+                #endif
+                await context.Database.EnsureCreatedAsync();
+            }
+
             await _host.StartAsync();
         }
 
@@ -132,6 +140,12 @@ namespace Desktop
         private async void OnExit(object sender, ExitEventArgs e)
         {
             await _host.StopAsync();
+
+            var contextFactory = Services.GetRequiredService<IDbContextFactory<StoreContext>>();
+            using (var context = await contextFactory.CreateDbContextAsync())
+            {
+                await context.SaveChangesAsync();
+            }
 
             _host.Dispose();
         }

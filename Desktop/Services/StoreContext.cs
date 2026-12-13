@@ -1,11 +1,22 @@
 ﻿using Desktop.Models;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Hosting;
+using System.IO;
 
 namespace Desktop.Services
 {
-    public class StoreContext(DbContextOptions<StoreContext> options) : DbContext(options)
+    public class StoreContext() : DbContext
     {
         public DbSet<ProfileDefinition> Profiles { get; set; }
+
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            string dbPath = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                "ctrlctrl", "store.db"
+            );
+            optionsBuilder.UseSqlite(
+                $"Data Source={dbPath}"
+            );
+        }
     }
 }
