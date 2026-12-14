@@ -65,7 +65,7 @@ namespace Desktop.Services
         private void StartCore()
         {
             var cts = new CancellationTokenSource();
-            _cts = new();
+            _cts = cts;
             _loop = new(async () => await PollControllers(cts.Token))
             {
                 Priority = ThreadPriority.Highest,
