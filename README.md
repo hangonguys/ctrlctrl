@@ -141,6 +141,7 @@ The TCP connection supports this message flag because it can serve purposes, lik
 ### Frontend
 
 - [WPF UI](https://wpfui.lepo.co/): Fluent UI components library.
+- [SmoothScrollBehavior](https://github.com/maihcx/wpfui/tree/%231546): Smooth scrolling PR for WPF UI, integrated in `Helpers`.
 - [Kenney](https://kenney.nl/): Xbox Series input icons.
 
 ## License
