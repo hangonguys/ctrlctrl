@@ -161,11 +161,8 @@ namespace Desktop.Models
 
         public void ReportController()
         {
-            if (_dirty && Activated)
-            {
+            if (Interlocked.CompareExchange(ref _dirty, false, true) && Activated)
                 _controller.SubmitReport();
-                Interlocked.Exchange(ref _dirty, false);
-            }
         }
 
         public void SetControllerAxis(Xbox360Axis axis, short value)
