@@ -16,10 +16,23 @@ namespace Desktop.ViewModels.Pages
             {
                 var smth = await store.CreateDbContextAsync();
 
-                foreach (var profile in smth.Profiles.AsNoTracking().Take(10))
+                await smth.Profiles.AddAsync(new("Hello", 19.5, 9));
+                await smth.Profiles.AddAsync(new("Hello", 16, 9));
+                await smth.Profiles.AddAsync(new("Hello", 15, 9));
+                await smth.Profiles.AddAsync(new("Hello", 20, 10));
+                await smth.Profiles.AddAsync(new("Hello", 19.5, 9));
+                await smth.Profiles.AddAsync(new("Hello", 19.5, 9));
+                await smth.Profiles.AddAsync(new("Hello", 19.5, 9));
+
+                await smth.SaveChangesAsync();
+
+                await Application.Current.Dispatcher.InvokeAsync(() =>
                 {
-                    ObservableProfiles.Add(profile);
-                }
+                    foreach (var profile in smth.Profiles.AsNoTracking().Take(10))
+                    {
+                        ObservableProfiles.Add(profile);
+                    }
+                });
             });
         }
     }

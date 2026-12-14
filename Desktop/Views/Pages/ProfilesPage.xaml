@@ -25,7 +25,7 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <ScrollViewer>
-            <ItemsControl ItemsSource="{Binding ViewModel.ObservableProfiles}" ScrollViewer.CanContentScroll="True">
+            <ItemsControl ItemsSource="{Binding ViewModel.ObservableProfiles}">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
                         <UniformGrid VerticalAlignment="Top" Columns="3" />
