@@ -118,12 +118,10 @@ namespace Desktop.Models
                     case 2:
                         await _stream.ReadExactlyAsync(buttonState, ct);
                         _controller.SetButtonState(buttonState[0], buttonState[1] == 1);
-                        Interlocked.Exchange(ref _dirty, true);
                         break;
                     case 3:
                         await _stream.ReadExactlyAsync(buttonState, ct);
                         _controller.SetSliderValue(buttonState[0], buttonState[1]);
-                        Interlocked.Exchange(ref _dirty, true);
                         break;
                     case 4:
                         await _stream.ReadExactlyAsync(joystickState, ct);
@@ -141,12 +139,12 @@ namespace Desktop.Models
                                 _controller.SetAxisValue(Xbox360Axis.RightThumbY, Y);
                                 break;
                         }
-                        Interlocked.Exchange(ref _dirty, true);
                         break;
                     case 5:
                         await _stream.WriteAsync(_pong, ct);
-                        break;
+                        continue;
                 }
+                Interlocked.Exchange(ref _dirty, true);
             }
         }
 
