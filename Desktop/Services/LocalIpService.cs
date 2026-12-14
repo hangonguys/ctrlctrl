@@ -48,16 +48,43 @@ namespace Desktop.Services
 
         private static IPAddress? GetLocalIp()
         {
+            IPAddress? address;
             try
             {
                 using Socket socket = new(AddressFamily.InterNetwork, SocketType.Dgram, 0);
                 socket.Connect("1.1.1.1", 65530);
-                return (socket.LocalEndPoint as IPEndPoint)?.Address;
+                address = (socket.LocalEndPoint as IPEndPoint)?.Address;
             }
             catch (SocketException)
             {
-                return null;
+                address = FallbackGetLocalIp();
             }
+
+            return address;
+        }
+
+        public static IPAddress? FallbackGetLocalIp()
+        {
+            foreach (var ni in NetworkInterface.GetAllNetworkInterfaces())
+            {
+                if (ni.OperationalStatus != OperationalStatus.Up ||
+                    ni.NetworkInterfaceType == NetworkInterfaceType.Loopback ||
+                    ni.NetworkInterfaceType == NetworkInterfaceType.Tunnel) continue;
+
+                var props = ni.GetIPProperties();
+
+                bool hasGateway = props.GatewayAddresses
+                    .Any(g => g.Address.AddressFamily == AddressFamily.InterNetwork &&
+                              !g.Address.Equals(IPAddress.Any));
+
+                if (!hasGateway) continue;
+
+                var ip = props.UnicastAddresses
+                    .FirstOrDefault(u => u.Address.AddressFamily == AddressFamily.InterNetwork);
+
+                if (ip != null) return ip.Address;
+            }
+            return null;
         }
     }
 }
