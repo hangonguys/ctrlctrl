@@ -65,20 +65,18 @@ namespace Desktop.Services
         private void StartCore()
         {
             var cts = new CancellationTokenSource();
-            _cts = cts;
+            _cts = new();
             _loop = new(async () => await PollControllers(cts.Token))
             {
-                Priority = ThreadPriority.Highest
+                Priority = ThreadPriority.Highest,
+                IsBackground = true,
             };
             _loop.Start();
         }
 
         private async Task StopCoreAsync()
         {
-            var cts = _cts;
-            _cts = null; _loop = null;
-
-            cts?.Cancel();
+            _cts?.Cancel();
 
             foreach (var client in _clients.Values)
             {
@@ -88,7 +86,8 @@ namespace Desktop.Services
             _clients.Clear();
             Application.Current.Dispatcher.Invoke(_observableClients.Clear);
 
-            cts?.Dispose();
+            _cts?.Dispose();
+            _cts = null;
         }
 
         [LibraryImport("winmm.dll", EntryPoint = "timeBeginPeriod")]
