@@ -52,7 +52,7 @@ namespace Desktop
                 services.AddHostedService(
                     provider => provider.GetRequiredService<LocalIpService>()
                 );
-                services.AddHostedService<ProcessEventService>();
+                services.AddHostedService<WindowEventService>();
 
                 // Controller + Clients store.
                 services.AddSingleton<ViGEmClient>();
