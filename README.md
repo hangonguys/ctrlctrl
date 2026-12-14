@@ -129,16 +129,16 @@ This service only listens for joysticks event on UDP, and call into `ClientHandl
 Since on mobile, moving the joystick will rapidly sends data that overwrites the previous state, it's not a good idea to use TCP.
 The TCP connection supports this message flag because it can serve purposes, like a static button guided as joystick input.
 
-## Credits & Attributions
+# Credits & Attributions
 
-### Technologies
+## Technologies
 
 - [viGEm](https://github.com/nefarius/vigembus): Virtual controller emulation, the soul of this project.
 - [WinEventHook](https://github.com/OpenByteDev/WinEventHook): Active window hook.
 - [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet): .NET MVVM library with helpers.
 - [QRCoder](https://github.com/Shane32/QRCoder): QR code generation.
 
-### Frontend
+## Frontend
 
 - [WPF UI](https://wpfui.lepo.co/): Fluent UI components library.
 - [SmoothScrollBehavior](https://github.com/maihcx/wpfui/tree/%231546): Smooth scrolling PR for WPF UI, integrated in `Helpers`.
