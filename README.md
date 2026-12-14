@@ -106,6 +106,8 @@ At this stage, the UI will display the newly connected client for user to manage
 
 ## 5. `ClientsCentral`
 
+**Listens to `ServiceRestartMessage` to recover/rebuild itself.**
+
 `ClientsCentral` tracks connected clients (keyed by `IPEndPoint`) and continuously polls them to report controller state. Also exposes an observable list for the UI.
 
 Controller submit polling requires high timer resolution and compute intensive if the polling rate is high, which is why this service is the only service that uses
@@ -115,6 +117,8 @@ The service holds a full collection of all clients. But when client fails inside
 the service listens for `ClientSelfBanishMessage`, the message happens any time the client trying to remove itself from the collection from any unrecoverable errors.
 
 ## 6. `UdpJoystickService`
+
+**Listens to `ServiceRestartMessage` & `LocalIpMessage` to recover/rebuild itself.**
 
 This service only listens for joysticks event on UDP, and call into `ClientHandler` via `ClientsCentral` to set the joysticks state.
 
