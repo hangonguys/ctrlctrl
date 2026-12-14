@@ -33,11 +33,8 @@
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <controls:ProfileLayout
+                        <controls:ProfileEditable
                             Margin="12"
-                            BorderThickness="2"
-                            CornerRadius="12"
-                            IsEditorMode="False"
                             ProfileDefinition="{Binding}" />
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
