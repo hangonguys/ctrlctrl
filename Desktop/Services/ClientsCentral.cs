@@ -98,8 +98,8 @@ namespace Desktop.Services
 
         public async Task PollControllers(CancellationToken ct)
         {
-            uint timing = (uint)(1000 / _serviceSettings.PollingRate);
-            _ = TimeBeginPeriod(timing);
+            int rate = 1000 / _serviceSettings.PollingRate;
+            _ = TimeBeginPeriod((uint)rate);
 
             try
             {
@@ -107,11 +107,11 @@ namespace Desktop.Services
                 {
                     foreach (var client in _clients)
                         client.Value.ReportController();
-                    Thread.Sleep(1);
+                    Thread.Sleep(rate);
                 }
             } finally
             {
-                _ = TimeEndPeriod(timing);
+                _ = TimeEndPeriod((uint)rate);
             }
         }
 
