@@ -29,13 +29,13 @@ namespace Desktop.Models
         private readonly NetworkStream _stream;
         private readonly CancellationTokenSource _cts = new();
         private readonly IXbox360Controller _controller;
+        private bool _dirty = false;
 
         private bool _disposed = false;
         private static readonly byte[] _accept = [1];
         private static readonly byte[] _vibration = [2];
         private static readonly byte[] _pong = [5];
         private static readonly byte[] _disconnect = [0];
-
 
         public ClientHandler(Guid deviceId, string deviceName, TcpClient connection, IXbox360Controller controller)
         {
@@ -116,10 +116,12 @@ namespace Desktop.Models
                     case 2:
                         await _stream.ReadExactlyAsync(buttonState, ct);
                         _controller.SetButtonState(buttonState[0], buttonState[1] == 1);
+                        Interlocked.Exchange(ref _dirty, true);
                         break;
                     case 3:
                         await _stream.ReadExactlyAsync(buttonState, ct);
                         _controller.SetSliderValue(buttonState[0], buttonState[1]);
+                        Interlocked.Exchange(ref _dirty, true);
                         break;
                     case 4:
                         await _stream.ReadExactlyAsync(joystickState, ct);
@@ -137,7 +139,7 @@ namespace Desktop.Models
                                 _controller.SetAxisValue(Xbox360Axis.RightThumbY, Y);
                                 break;
                         }
-
+                        Interlocked.Exchange(ref _dirty, true);
                         break;
                     case 5:
                         await _stream.WriteAsync(_pong, ct);
@@ -159,14 +161,20 @@ namespace Desktop.Models
 
         public void ReportController()
         {
-            if (Activated)
+            if (_dirty && Activated)
+            {
                 _controller.SubmitReport();
+                Interlocked.Exchange(ref _dirty, false);
+            }
         }
 
         public void SetControllerAxis(Xbox360Axis axis, short value)
         {
             if (Activated)
+            {
                 _controller.SetAxisValue(axis, value);
+                Interlocked.Exchange(ref _dirty, true);
+            }
         }
 
         public void DisposeSilenty()
