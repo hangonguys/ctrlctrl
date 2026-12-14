@@ -146,6 +146,8 @@ namespace Desktop.Models
                 }
                 Interlocked.Exchange(ref _dirty, true);
             }
+
+            Dispose();
         }
 
         private void SendVibration(object sender, Xbox360FeedbackReceivedEventArgs ev)
