@@ -33,9 +33,11 @@ namespace Desktop.Models
 
         private bool _disposed = false;
         private static readonly byte[] _accept = [1];
-        private static readonly byte[] _vibration = [2];
         private static readonly byte[] _pong = [5];
         private static readonly byte[] _disconnect = [0];
+
+        private readonly SemaphoreSlim _vibrationGate = new(1, 1);
+        private byte[] _vibration = [2, 0];
 
         public ClientHandler(Guid deviceId, string deviceName, TcpClient connection, IXbox360Controller controller)
         {
@@ -154,8 +156,13 @@ namespace Desktop.Models
             {
                 if (!Activated) return;
 
-                byte[] vibrate = [_vibration[0], (byte)((ev.LargeMotor * 2 + ev.SmallMotor) / 3)];
-                await _stream.WriteAsync(vibrate);
+                await _vibrationGate.WaitAsync();
+                try
+                {
+                    _vibration[1] = (byte)((ev.LargeMotor * 2 + ev.SmallMotor) / 3);
+                    await _stream.WriteAsync(_vibration);
+                }
+                finally { _vibrationGate.Release(); }
             });
         }
 
