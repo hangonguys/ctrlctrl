@@ -9,6 +9,7 @@
     Startup="OnStartup">
     <Application.Resources>
         <ResourceDictionary>
+            <FontFamily x:Key="IconFont">pack://application:,,,/Assets/Fonts/kenney_input_xbox_series.ttf</FontFamily>
             <ResourceDictionary.MergedDictionaries>
                 <ui:ThemesDictionary Theme="Light" />
                 <ui:ControlsDictionary />

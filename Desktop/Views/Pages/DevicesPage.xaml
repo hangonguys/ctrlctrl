@@ -91,8 +91,7 @@
                                             FontSize="12"
                                             Icon="Password24"
                                             IsReadOnly="True"
-                                            Text="{Binding Value.Auth.CodeString, Mode=OneWay}"
-                                            Visibility="{Binding Value.Activated}" />
+                                            Text="{Binding Value.Auth.CodeString, Mode=OneWay}" />
                                         <ui:Button
                                             Margin="0,0,16,0"
                                             Appearance="Light"

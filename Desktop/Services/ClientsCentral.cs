@@ -6,6 +6,7 @@ using System.Collections.Concurrent;
 using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Net;
+using System.Runtime.InteropServices;
 
 namespace Desktop.Services
 {
@@ -22,7 +23,7 @@ namespace Desktop.Services
 
         private readonly SemaphoreSlim _gate = new(1, 1);
         private CancellationTokenSource? _cts;
-        private Task? _loop;
+        private Thread? _loop;
         private bool _stopped;
         private readonly ServiceSettings _serviceSettings;
 
@@ -65,20 +66,17 @@ namespace Desktop.Services
         {
             var cts = new CancellationTokenSource();
             _cts = cts;
-            _loop = Task.Run(() => PollControllers(cts.Token));
+            _loop = new(async () => await PollControllers(cts.Token))
+            {
+                Priority = ThreadPriority.Highest,
+                IsBackground = true,
+            };
+            _loop.Start();
         }
 
         private async Task StopCoreAsync()
         {
-            var cts = _cts;
-            var loop = _loop;
-            _cts = null; _loop = null;
-
-            cts?.Cancel();
-            if (loop != null)
-            {
-                try { await loop; } catch { /* cam dung vao */ }
-            }
+            _cts?.Cancel();
 
             foreach (var client in _clients.Values)
             {
@@ -86,21 +84,34 @@ namespace Desktop.Services
             }
 
             _clients.Clear();
-            _observableClients.Clear();
+            Application.Current.Dispatcher.Invoke(_observableClients.Clear);
 
-            cts?.Dispose();
+            _cts?.Dispose();
+            _cts = null;
         }
+
+        [LibraryImport("winmm.dll", EntryPoint = "timeBeginPeriod")]
+        private static partial uint TimeBeginPeriod(uint ms);
+
+        [LibraryImport("winmm.dll", EntryPoint = "timeEndPeriod")]
+        private static partial uint TimeEndPeriod(uint ms);
 
         public async Task PollControllers(CancellationToken ct)
         {
-            using var timer = new PeriodicTimer(TimeSpan.FromMilliseconds(1000.0 / _serviceSettings.PollingRate));
+            int rate = 1000 / _serviceSettings.PollingRate;
+            _ = TimeBeginPeriod((uint)rate);
 
-            while (await timer.WaitForNextTickAsync(ct).ConfigureAwait(false))
+            try
             {
-                foreach (var client in _clients.Values)
+                while (!ct.IsCancellationRequested)
                 {
-                    client.ReportController();
+                    foreach (var client in _clients)
+                        client.Value.ReportController();
+                    Thread.Sleep(rate);
                 }
+            } finally
+            {
+                _ = TimeEndPeriod((uint)rate);
             }
         }
 

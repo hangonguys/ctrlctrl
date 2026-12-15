@@ -1,25 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+﻿using Desktop.ViewModels.Pages;
+using Wpf.Ui.Abstractions.Controls;
 
 namespace Desktop.Views.Pages
 {
     /// <summary>
     /// Interaction logic for ProfilesPage.xaml
     /// </summary>
-    public partial class ProfilesPage : Page
+    public partial class ProfilesPage : INavigableView<ProfilesViewModel>
     {
-        public ProfilesPage()
+        public ProfilesViewModel ViewModel { get; }
+
+        public ProfilesPage(ProfilesViewModel viewModel)
         {
+            ViewModel = viewModel;
+
+            DataContext = this;
             InitializeComponent();
         }
     }

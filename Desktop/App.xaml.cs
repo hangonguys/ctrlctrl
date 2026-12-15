@@ -5,6 +5,7 @@ using Desktop.ViewModels.Pages;
 using Desktop.ViewModels.Windows;
 using Desktop.Views.Pages;
 using Desktop.Views.Windows;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -34,30 +35,33 @@ namespace Desktop
             {
                 services.AddNavigationViewPageProvider();
 
-                // Zero: Messaging.
+                // Messaging.
                 services.AddSingleton<IMessenger>(WeakReferenceMessenger.Default);
 
-                // First layer: Service settings.
+                // Database.
+                services.AddDbContextFactory<StoreContext>();
+
+                // Service settings.
                 services.AddSingleton(
                     provider => ServiceSettings.Load(provider.GetRequiredService<IMessenger>())
                 );
                 services.AddSingleton<ServicesActivation>();
 
-                // Second layer: Network change handler + Windows API hook.
+                // Network change handler + Windows API hook.
                 services.AddSingleton<LocalIpService>();
                 services.AddHostedService(
                     provider => provider.GetRequiredService<LocalIpService>()
                 );
-                services.AddHostedService<ProcessEventService>();
+                services.AddHostedService<WindowEventService>();
 
-                // Third layer: Controller + Clients store.
+                // Controller + Clients store.
                 services.AddSingleton<ViGEmClient>();
                 services.AddSingleton<ClientsCentral>();
                 services.AddHostedService(
                     provider => provider.GetRequiredService<ClientsCentral>()
                 );
 
-                // Forth layer: Network services.
+                // Network services.
                 services.AddHostedService<TcpGatewayService>();
                 services.AddHostedService<UdpJoystickService>();
                 services.AddHostedService<BeaconService>();
@@ -87,6 +91,7 @@ namespace Desktop
                 services.AddSingleton<DevicesPage>();
                 services.AddSingleton<DevicesViewModel>();
 
+                services.AddSingleton<ProfilesViewModel>();
                 services.AddSingleton<ProfilesPage>();
 
                 services.AddSingleton<SettingsPage>();
@@ -117,6 +122,15 @@ namespace Desktop
                 return;
             }
 
+            var contextFactory = Services.GetRequiredService<IDbContextFactory<StoreContext>>();
+            using (var context = await contextFactory.CreateDbContextAsync())
+            {
+                #if DEBUG
+                await context.Database.EnsureDeletedAsync();
+                #endif
+                await context.Database.EnsureCreatedAsync();
+            }
+
             await _host.StartAsync();
         }
 
@@ -126,6 +140,12 @@ namespace Desktop
         private async void OnExit(object sender, ExitEventArgs e)
         {
             await _host.StopAsync();
+
+            var contextFactory = Services.GetRequiredService<IDbContextFactory<StoreContext>>();
+            using (var context = await contextFactory.CreateDbContextAsync())
+            {
+                await context.SaveChangesAsync();
+            }
 
             _host.Dispose();
         }

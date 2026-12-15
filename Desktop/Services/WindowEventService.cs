@@ -5,7 +5,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Desktop.Services
 {
-    internal class ProcessEventService(IMessenger messenger) : IHostedService, IDisposable
+    internal class WindowEventService(IMessenger messenger) : IHostedService, IDisposable
     {
         private readonly Lock _hookLock = new();
         private EventHookFactory? _eventHookFactory;
@@ -35,7 +35,7 @@ namespace Desktop.Services
 
         private void PublishProcessDetails(ApplicationEventArgs e)
         {
-            messenger.Send(new ProcessMessage(e.ApplicationData));
+            messenger.Send(new WindowMessage(e.ApplicationData));
         }
 
         public void Dispose()

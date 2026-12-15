@@ -136,7 +136,6 @@ namespace Desktop.Services
                 catch (SocketException)
                 {
                     if (ct.IsCancellationRequested) break;
-                    await Task.Delay(250, CancellationToken.None);
                 }
             }
         }

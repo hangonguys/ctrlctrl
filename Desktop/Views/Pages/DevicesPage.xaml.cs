@@ -11,7 +11,6 @@ namespace Desktop.Views.Pages
         public ServicesActivation ServicesActivation { get; }
         public ClientsCentral CentralViewModel { get; } 
         public LocalIpService LocalIpService { get; }
-
         public ServiceSettings ServiceSettings { get; }
 
         public DevicesPage(
