@@ -1,25 +1,24 @@
 ﻿using Desktop.Helpers;
 using Nefarius.ViGEm.Client.Targets.Xbox360;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Drawing;
 
 namespace Desktop.Models
 {
-    public partial class TriggerDefinition(
-        Xbox360Slider keyCode,
-        KeyTransform keyTransform,
-        TriggerProperties properties
-    ) : ObservableObject, IKeyDefinition<Xbox360Slider, TriggerProperties>
+    [ComplexType]
+    public partial class TriggerDefinition : ObservableObject, IKeyDefinition<Xbox360Slider, TriggerProperties>
     {
         [ObservableProperty]
-        public partial Xbox360Slider KeyCode { get; set; } = keyCode;
+        public partial Xbox360Slider KeyCode { get; set; }
 
         [ObservableProperty]
-        public partial KeyTransform Transform { get; set; } = keyTransform;
+        public partial Transform Transform { get; set; }
 
         [ObservableProperty]
-        public partial TriggerProperties Properties { get; set; } = properties;
+        public partial TriggerProperties Properties { get; set; }
     }
 
+    [ComplexType]
     public partial class TriggerProperties : ObservableObject
     {
         [ObservableProperty]

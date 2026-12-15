@@ -1,25 +1,24 @@
 ﻿using Desktop.Helpers;
 using Nefarius.ViGEm.Client.Targets.Xbox360;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Drawing;
 
 namespace Desktop.Models
 {
-    public partial class ButtonDefinition(
-        Xbox360Button keyCode,
-        KeyTransform keyTransform,
-        ButtonProperties properties
-    ) : ObservableObject, IKeyDefinition<Xbox360Button, ButtonProperties>
+    [ComplexType]
+    public partial class ButtonDefinition : ObservableObject, IKeyDefinition<Xbox360Button, ButtonProperties>
     {
         [ObservableProperty]
-        public partial Xbox360Button KeyCode { get; set; } = keyCode;
+        public partial Xbox360Button KeyCode { get; set; }
 
         [ObservableProperty]
-        public partial KeyTransform Transform { get; set; } = keyTransform;
+        public partial Transform Transform { get; set; }
 
         [ObservableProperty]
-        public partial ButtonProperties Properties { get; set; } = properties;
+        public partial ButtonProperties Properties { get; set; }
     }
 
+    [ComplexType]
     public partial class ButtonProperties : ObservableObject
     {
         [ObservableProperty]
@@ -29,10 +28,10 @@ namespace Desktop.Models
         public partial bool Filled { get; set; } = false;
 
         [ObservableProperty]
-        public partial double BorderRadius { get; set; } = 12;
+        public partial double CornerRadius { get; set; } = 12;
 
         [ObservableProperty]
-        public partial double BorderStroke { get; set; } = 2;
+        public partial double BorderThickness { get; set; } = 2;
 
         [ObservableProperty]
         public partial Color BorderColor { get; set; }
