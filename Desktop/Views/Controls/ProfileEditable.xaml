@@ -25,13 +25,13 @@
             <ui:MenuItem Icon="{ui:SymbolIcon Symbol=Fluent24, FontSize=20}" />
         </Menu>
 
-        <local:ProfileFrame
+        <local:ProfileViewer
             Grid.Row="1"
-            AspectHeight="{Binding ProfileDefinition.AspectHeight, RelativeSource={RelativeSource AncestorType=UserControl}}"
-            AspectWidth="{Binding ProfileDefinition.AspectWidth, RelativeSource={RelativeSource AncestorType=UserControl}}"
+            VerticalAlignment="Top"
             BorderThickness="2"
-            CornerRadius="24">
-            <local:ProfileFrame.ContextMenu>
+            CornerRadius="8"
+            ProfileDefinition="{Binding ProfileDefinition, RelativeSource={RelativeSource AncestorType=UserControl}}">
+            <local:ProfileViewer.ContextMenu>
                 <ContextMenu
                     MinWidth="240"
                     MaxHeight="320"
@@ -95,7 +95,7 @@
                     <ui:MenuItem Header="Left Thumb" Icon="{res:XboxIconMarkup Symbol=XboxStickLPress, FontSize=32}" />
                     <ui:MenuItem Header="Right Thumb" Icon="{res:XboxIconMarkup Symbol=XboxStickRPress, FontSize=32}" />
                 </ContextMenu>
-            </local:ProfileFrame.ContextMenu>
-        </local:ProfileFrame>
+            </local:ProfileViewer.ContextMenu>
+        </local:ProfileViewer>
     </Grid>
 </UserControl>
