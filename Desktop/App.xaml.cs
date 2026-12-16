@@ -122,6 +122,12 @@ namespace Desktop
                 return;
             }
 
+            // Create the application data folder if it doesn't exist
+            Directory.CreateDirectory(
+                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "ctrlctrl")
+            );
+
+            // Ensure database is available
             var contextFactory = Services.GetRequiredService<IDbContextFactory<StoreContext>>();
             using (var context = await contextFactory.CreateDbContextAsync())
             {
