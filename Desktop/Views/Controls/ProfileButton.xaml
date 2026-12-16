@@ -11,14 +11,6 @@
     d:DataContext="{d:DesignInstance local:ProfileButton,
                                      IsDesignTimeCreatable=False}"
     mc:Ignorable="d">
-    <i:Interaction.Triggers>
-        <i:EventTrigger EventName="Loaded">
-            <i:InvokeCommandAction Command="{Binding ControlLoadedCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" />
-        </i:EventTrigger>
-        <i:EventTrigger EventName="SizeChanged">
-            <i:InvokeCommandAction Command="{Binding BorderSyncCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" PassEventArgsToCommand="True" />
-        </i:EventTrigger>
-    </i:Interaction.Triggers>
     <Border
         Width="{Binding ButtonDefinition.Transform.Width, RelativeSource={RelativeSource AncestorType=UserControl}}"
         Height="{Binding ButtonDefinition.Transform.Height, RelativeSource={RelativeSource AncestorType=UserControl}}"
