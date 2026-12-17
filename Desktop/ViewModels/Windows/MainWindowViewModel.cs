@@ -1,6 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
-using Desktop.Helpers;
-using Microsoft.Extensions.DependencyInjection;
+using Desktop.Helpers.Messages;
 using System.Collections.ObjectModel;
 using Wpf.Ui;
 using Wpf.Ui.Controls;

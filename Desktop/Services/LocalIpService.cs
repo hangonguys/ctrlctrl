@@ -1,5 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
-using Desktop.Helpers;
+using Desktop.Helpers.Messages;
 using Microsoft.Extensions.Hosting;
 using System.Net;
 using System.Net.NetworkInformation;

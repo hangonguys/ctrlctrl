@@ -1,10 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Nefarius.ViGEm.Client.Targets.Xbox360;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace Desktop.Helpers
+namespace Desktop.Helpers.Converters
 {
     public class Xbox360AxisToIntConverter : ValueConverter<Xbox360Axis, int>
     {

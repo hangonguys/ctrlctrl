@@ -1,5 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
-using Desktop.Helpers;
+using Desktop.Helpers.Messages;
 using Desktop.Models;
 using Microsoft.Extensions.Hosting;
 using Nefarius.ViGEm.Client.Targets.Xbox360;

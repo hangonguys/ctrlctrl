@@ -1,6 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.Messaging.Messages;
 
-namespace Desktop.Helpers
+namespace Desktop.Helpers.Messages
 {
     /// <summary>
     /// An empty message signaling that the server needs a restart.

@@ -2,7 +2,7 @@
 using System.Windows.Data;
 using Wpf.Ui.Appearance;
 
-namespace Desktop.Helpers
+namespace Desktop.Helpers.Converters
 {
     internal class EnumToBooleanConverter : IValueConverter
     {
