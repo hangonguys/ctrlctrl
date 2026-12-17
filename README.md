@@ -26,8 +26,8 @@ Before any UI shows up on screen, the program deploy 6 services that cover the w
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" width="100%" alt="services-dark" srcset="https://github.com/user-attachments/assets/62baa6c2-e3c5-44ed-85b6-0986b1051d02" />
-    <source media="(prefers-color-scheme: light)" width="100%" alt="services-light" srcset="https://github.com/user-attachments/assets/6f4e9536-93e5-4d0b-af5e-0098e09e6076">
+    <source media="(prefers-color-scheme: dark)" width="90%" alt="services-dark" srcset="https://github.com/user-attachments/assets/62baa6c2-e3c5-44ed-85b6-0986b1051d02" />
+    <source media="(prefers-color-scheme: light)" width="90%" alt="services-light" srcset="https://github.com/user-attachments/assets/6f4e9536-93e5-4d0b-af5e-0098e09e6076">
     <img alt="services-light" src="https://github.com/user-attachments/assets/98f04213-c99c-4ac5-b89c-99aca2cfcc3f">
   </picture>
   <br>
