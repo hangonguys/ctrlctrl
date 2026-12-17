@@ -1,7 +1,7 @@
 ﻿using Desktop.Helpers;
 using Nefarius.ViGEm.Client.Targets.Xbox360;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Drawing;
+using System.Windows.Media;
 
 namespace Desktop.Models
 {
@@ -12,7 +12,7 @@ namespace Desktop.Models
         public partial Xbox360Slider KeyCode { get; set; }
 
         [ObservableProperty]
-        public partial Transform Transform { get; set; }
+        public partial Helpers.Transform Transform { get; set; }
 
         [ObservableProperty]
         public partial TriggerProperties Properties { get; set; }
@@ -34,10 +34,10 @@ namespace Desktop.Models
         public partial double BorderStroke { get; set; } = 2;
 
         [ObservableProperty]
-        public partial Color BorderColor { get; set; }
+        public partial Brush BorderColor { get; set; }
 
         [ObservableProperty]
-        public partial Color FilledColor { get; set; }
+        public partial Brush FilledColor { get; set; }
 
         [ObservableProperty]
         public partial bool ToggleFillOnDown { get; set; } = false;

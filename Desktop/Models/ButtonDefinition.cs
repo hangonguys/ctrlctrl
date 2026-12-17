@@ -1,7 +1,7 @@
 ﻿using Desktop.Helpers;
 using Nefarius.ViGEm.Client.Targets.Xbox360;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Drawing;
+using System.Windows.Media;
 
 namespace Desktop.Models
 {
@@ -12,7 +12,7 @@ namespace Desktop.Models
         public partial Xbox360Button KeyCode { get; set; }
 
         [ObservableProperty]
-        public partial Transform Transform { get; set; }
+        public partial Helpers.Transform Transform { get; set; }
 
         [ObservableProperty]
         public partial ButtonProperties Properties { get; set; }

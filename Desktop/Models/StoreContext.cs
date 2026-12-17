@@ -24,9 +24,8 @@ namespace Desktop.Models
 
         protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
         {
-            configurationBuilder.Properties<Color>().HaveConversion<ColorToIntConverter>();
+            configurationBuilder.Properties<Color>().HaveConversion<ColorToCodeConverter>();
 
-            
             configurationBuilder.Properties<Xbox360Button>().HaveConversion<Xbox360ButtonToIntConverter>();
             configurationBuilder.Properties<Xbox360Slider>().HaveConversion<Xbox360SliderToIntConverter>();
             configurationBuilder.Properties<Xbox360Axis>().HaveConversion<Xbox360AxisToIntConverter>();

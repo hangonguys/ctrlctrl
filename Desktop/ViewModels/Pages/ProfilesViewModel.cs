@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Nefarius.ViGEm.Client.Targets.Xbox360;
 using System.Collections.ObjectModel;
-using System.Drawing;
+using System.Windows.Media;
 
 namespace Desktop.ViewModels.Pages
 {
@@ -22,15 +22,9 @@ namespace Desktop.ViewModels.Pages
                     Buttons = [ new() {
                         KeyCode = Xbox360Button.A,
                         Transform = new() { Height = 100, Width = 100, X = 0, Y = 0, Rotation = 0},
-                        Properties = new() { BorderColor = Color.Red, FilledColor = Color.Red },
+                        Properties = new() { BorderColor = Color.FromRgb(255, 0, 0), FilledColor = Color.FromRgb(0, 255, 0) },
                     } ]
                 });
-                await smth.Profiles.AddAsync(new("Hello", 16, 9));
-                await smth.Profiles.AddAsync(new("Hello", 15, 9));
-                await smth.Profiles.AddAsync(new("Hello", 20, 10));
-                await smth.Profiles.AddAsync(new("Hello", 19.5, 9));
-                await smth.Profiles.AddAsync(new("Hello", 19.5, 9));
-                await smth.Profiles.AddAsync(new("Hello", 19.5, 9));
 
                 await smth.SaveChangesAsync();
 
