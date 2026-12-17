@@ -129,6 +129,17 @@ This service only listens for joysticks event on UDP, and call into `ClientHandl
 Since on mobile, moving the joystick will rapidly sends data that overwrites the previous state, it's not a good idea to use TCP.
 The TCP connection supports this message flag because it can serve purposes, like a static button guided as joystick input.
 
+# LLM Disclosure
+
+LLM usage is heavily controlled in this project, we carefully read through the generated code before implementing into our project. We never gave it the full context of the project,
+only small pieces, just enough to guide/fix our issues.
+
+- Generate examples of dependencies usage when there's no/clear documentation available.
+- Make boilerplate code, repeated code setup; allowing us to have more mental thinking room about the project itself.
+- Guide through MVVM/XAML quirks, fixing binding issues.
+
+Apart from these stated usage, everything else is thought out and implemented by us (services, protocol, logic, UI, flow,...)!
+
 # Credits & Attributions
 
 ## Technologies
