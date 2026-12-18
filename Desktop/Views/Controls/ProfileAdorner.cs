@@ -1,5 +1,4 @@
-﻿using System.Diagnostics;
-using System.Windows.Controls;
+﻿using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Documents;
 using System.Windows.Input;
@@ -14,21 +13,29 @@ namespace Desktop.Views.Controls
         private readonly VisualCollection _visuals;
         private readonly Thumb _moveThumb, _topLeft, _topRight, _bottomLeft, _bottomRight;
 
-        private readonly Helpers.Transform _transformViewModel;
+        private readonly Canvas _parentCanvas;
 
-        public ProfileAdorner(UIElement adornedElement, Helpers.Transform transformViewModel) : base(adornedElement)
+        private readonly Helpers.Transform _transform;
+
+        public ProfileAdorner(UIElement adornedElement, Helpers.Transform transform) : base(adornedElement)
         {
-            _transformViewModel = transformViewModel;
+            var element = adornedElement;
+            while (VisualTreeHelper.GetParent(element) is not Canvas)
+                element = (FrameworkElement)VisualTreeHelper.GetParent(element);
+
+            _parentCanvas = (Canvas)VisualTreeHelper.GetParent(element);
+
+            _transform = transform;
             _visuals = new VisualCollection(this);
 
             _moveThumb = new Thumb { Opacity = 0 };
             _moveThumb.DragDelta += OnMoveDragDelta;
             _visuals.Add(_moveThumb);
 
-            _topLeft = CreateHandle(Cursors.SizeNWSE, (dx, dy) => Resize(-dx, -dy, dx, dy));
-            _topRight = CreateHandle(Cursors.SizeNESW, (dx, dy) => Resize(dx, -dy, 0, dy));
-            _bottomLeft = CreateHandle(Cursors.SizeNESW, (dx, dy) => Resize(-dx, dy, dx, 0));
-            _bottomRight = CreateHandle(Cursors.SizeNWSE, (dx, dy) => Resize(dx, dy, 0, 0));
+            _topLeft = CreateHandle(Cursors.SizeNWSE, (dx, dy) => OnResize(-dx, -dy, dx, dy));
+            _topRight = CreateHandle(Cursors.SizeNESW, (dx, dy) => OnResize(dx, -dy, 0, dy));
+            _bottomLeft = CreateHandle(Cursors.SizeNESW, (dx, dy) => OnResize(-dx, dy, dx, 0));
+            _bottomRight = CreateHandle(Cursors.SizeNWSE, (dx, dy) => OnResize(dx, dy, 0, 0));
         }
 
         private Thumb CreateHandle(Cursor cursor, Action<double, double> onDrag)
@@ -50,35 +57,53 @@ namespace Desktop.Views.Controls
 
         private void OnMoveDragDelta(object sender, DragDeltaEventArgs e)
         {
-            _transformViewModel.X += e.HorizontalChange;
-            _transformViewModel.Y += e.VerticalChange;
+            double changeX = _transform.X + e.HorizontalChange;
+            double changeY = _transform.Y + e.VerticalChange;
+
+            _transform.X = Math.Clamp(changeX, 0, _parentCanvas.ActualWidth - _transform.Width);
+            _transform.Y = Math.Clamp(changeY, 0, _parentCanvas.ActualHeight - _transform.Height);
         }
 
-        private void Resize(double dWidth, double dHeight, double dLeft, double dTop)
+        private void OnResize(double dWidth, double dHeight, double dLeft, double dTop)
         {
-            if (AdornedElement is not FrameworkElement element)
-                return;
+            double x = _transform.X, w = _transform.Width;
+            ResizeAxis(_parentCanvas.ActualWidth, ref x, ref w, dWidth, dLeft, 64);
+            _transform.X = x;
+            _transform.Width = w;
 
-            double x = _transformViewModel.X, w = _transformViewModel.Width;
-            ResizeAxis(ref x, ref w, dWidth, dLeft);
-            _transformViewModel.X = x;
-            _transformViewModel.Width = w;
-
-            double y = _transformViewModel.Y, h = _transformViewModel.Height;
-            ResizeAxis(ref y, ref h, dHeight, dTop);
-            _transformViewModel.Y = y;
-            _transformViewModel.Height = h;
+            double y = _transform.Y, h = _transform.Height;
+            ResizeAxis(_parentCanvas.ActualHeight, ref y, ref h, dHeight, dTop, 64);
+            _transform.Y = y;
+            _transform.Height = h;
         }
 
-        static void ResizeAxis(ref double pos, ref double size, double dSize, double dPos, double min = 64)
+        private static void ResizeAxis(double parent, ref double pos, ref double size,
+                               double dSize, double dPos, double min)
         {
-            double newSize = Math.Max(size + dSize, min);
-            double applied = newSize - size;
+            const double Step = 0.5;
+            if (dSize == 0) return;
 
-            if (dSize != 0)
-                pos += Math.Round(dPos * (applied / dSize) * 2.0) / 2.0;
+            double k = dPos / dSize;
 
-            size = Math.Round(newSize * 2.0) / 2.0;
+            double lower = min - size;
+            double upper = double.PositiveInfinity;
+
+            if (k < 0)
+                upper = Math.Min(upper, pos / -k);
+
+            if (k > -1)
+                upper = Math.Min(upper, (parent - pos - size) / (k + 1));
+
+            double applied = Math.Min(Math.Max(dSize, lower), upper);
+
+            double newPos = Math.Round((pos + k * applied) / Step) * Step;
+            double newSize = Math.Round((size + applied) / Step) * Step;
+
+            newPos = Math.Clamp(newPos, 0, Math.Max(0, parent));
+            newSize = Math.Min(newSize, parent - newPos);
+
+            pos = newPos;
+            size = newSize;
         }
 
         protected override void OnRender(DrawingContext drawingContext)
