@@ -1,5 +1,4 @@
-﻿using Desktop.Helpers;
-using Desktop.Helpers.Converters;
+﻿using Desktop.Helpers.Converters;
 using Microsoft.EntityFrameworkCore;
 using Nefarius.ViGEm.Client.Targets.Xbox360;
 using System.Drawing;

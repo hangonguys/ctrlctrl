@@ -131,9 +131,9 @@ namespace Desktop
             var contextFactory = Services.GetRequiredService<IDbContextFactory<StoreContext>>();
             using (var context = await contextFactory.CreateDbContextAsync())
             {
-                #if DEBUG
+#if DEBUG
                 await context.Database.EnsureDeletedAsync();
-                #endif
+#endif
                 await context.Database.EnsureCreatedAsync();
             }
 

@@ -109,7 +109,8 @@ namespace Desktop.Services
                         client.Value.ReportController();
                     Thread.Sleep(rate);
                 }
-            } finally
+            }
+            finally
             {
                 _ = TimeEndPeriod((uint)rate);
             }

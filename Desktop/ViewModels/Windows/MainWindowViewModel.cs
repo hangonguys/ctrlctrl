@@ -17,7 +17,7 @@ namespace Desktop.ViewModels.Windows
         [ObservableProperty]
         public partial ObservableCollection<object> MenuItems { get; private set; } = [
             new NavigationViewItem()
-            {   
+            {
                 Content = "Home",
                 Icon = new SymbolIcon { Symbol = SymbolRegular.Home24 },
                 TargetPageType = typeof(Views.Pages.DashboardPage)
@@ -55,7 +55,8 @@ namespace Desktop.ViewModels.Windows
         }
 
         [RelayCommand]
-        public static void OnOpen() { 
+        public static void OnOpen()
+        {
             Application.Current.MainWindow?.Show();
         }
 
