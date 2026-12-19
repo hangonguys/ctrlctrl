@@ -5,14 +5,15 @@ using System.Windows.Controls;
 namespace Desktop.Views.Controls
 {
     [DependencyProperty<ProfileDefinition>("ProfileDefinition")]
+    [DependencyProperty<bool>("IsEditable", DefaultValue = false)]
 
     [DependencyProperty<double>("BorderThickness", DefaultValue = 2)]
     [DependencyProperty<double>("CornerRadius", DefaultValue = 12)]
     [DependencyProperty<double>("InternalBorderThickness", DefaultValue = 0, IsReadOnly = true)]
     [DependencyProperty<double>("InternalCornerRadius", DefaultValue = 0, IsReadOnly = true)]
-    public partial class ProfileViewer : UserControl
+    public partial class ProfileViewport : UserControl
     {
-        public ProfileViewer()
+        public ProfileViewport()
         {
             InitializeComponent();
         }

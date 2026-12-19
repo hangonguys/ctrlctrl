@@ -1,5 +1,5 @@
 ﻿<UserControl
-    x:Class="Desktop.Views.Controls.ProfileViewer"
+    x:Class="Desktop.Views.Controls.ProfileViewport"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -8,7 +8,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:res="clr-namespace:Desktop.Resources"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
-    d:DataContext="{d:DesignInstance local:ProfileViewer,
+    d:DataContext="{d:DesignInstance local:ProfileViewport,
                                      IsDesignTimeCreatable=False}"
     mc:Ignorable="d">
     <Viewbox Stretch="Uniform" StretchDirection="Both">
@@ -27,7 +27,7 @@
             BorderBrush="{ui:ThemeResource CardStrokeColorDefaultBrush}"
             BorderThickness="{Binding InternalBorderThickness, RelativeSource={RelativeSource AncestorType=UserControl}}"
             CornerRadius="{Binding InternalCornerRadius, RelativeSource={RelativeSource AncestorType=UserControl}}">
-            <local:ProfileLayout ProfileDefinition="{Binding ProfileDefinition, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+            <local:ProfileLayout IsEditable="{Binding IsEditable, RelativeSource={RelativeSource AncestorType=UserControl}}" ProfileDefinition="{Binding ProfileDefinition, RelativeSource={RelativeSource AncestorType=UserControl}}" />
         </Border>
     </Viewbox>
 </UserControl>
