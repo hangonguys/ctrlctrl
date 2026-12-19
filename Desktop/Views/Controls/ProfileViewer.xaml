@@ -27,7 +27,7 @@
             BorderBrush="{ui:ThemeResource CardStrokeColorDefaultBrush}"
             BorderThickness="{Binding InternalBorderThickness, RelativeSource={RelativeSource AncestorType=UserControl}}"
             CornerRadius="{Binding InternalCornerRadius, RelativeSource={RelativeSource AncestorType=UserControl}}">
-            <local:ProfileLayout ProfileDefinition="{Binding}" />
+            <local:ProfileLayout ProfileDefinition="{Binding ProfileDefinition, RelativeSource={RelativeSource AncestorType=UserControl}}" />
         </Border>
     </Viewbox>
 </UserControl>
