@@ -19,6 +19,27 @@ namespace Desktop.Helpers
 
         [ObservableProperty]
         public partial double Rotation { get; set; }
+
+        public TransformSnapshot Snapshot()
+        {
+            return new()
+            {
+                X = X,
+                Y = Y,
+                Width = Width,
+                Height = Height,
+                Rotation = Rotation,
+            };
+        }
+    }
+
+    public class TransformSnapshot
+    {
+        public double X;
+        public double Y;
+        public double Width;
+        public double Height;
+        public double Rotation;
     }
 
     public interface IKeyDefinition<T, P>
