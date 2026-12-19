@@ -11,20 +11,23 @@ namespace Desktop.ViewModels.Pages
         [ObservableProperty]
         public partial ObservableCollection<ProfileDefinition> ObservableProfiles { get; private set; } = [];
 
+        [ObservableProperty]
+        public partial ProfileDefinition TestProfile { get; set; } = new("Hello", 1920, 1080)
+        {
+            Buttons = [ new() {
+                        KeyCode = Xbox360Button.A,
+                        Transform = new() { Height = 100, Width = 100, X = 0, Y = 0, Rotation = 0},
+                        Properties = new() { BorderColor = Color.FromRgb(255, 0, 0), FilledColor = Color.FromRgb(0, 255, 0) },
+                    } ]
+        };
+
         public ProfilesViewModel(IDbContextFactory<StoreContext> store)
         {
             Task.Run(async () =>
             {
                 var smth = await store.CreateDbContextAsync();
 
-                await smth.Profiles.AddAsync(new("Hello", 1920, 1080)
-                {
-                    Buttons = [ new() {
-                        KeyCode = Xbox360Button.A,
-                        Transform = new() { Height = 100, Width = 100, X = 0, Y = 0, Rotation = 0},
-                        Properties = new() { BorderColor = Color.FromRgb(255, 0, 0), FilledColor = Color.FromRgb(0, 255, 0) },
-                    } ]
-                });
+                await smth.Profiles.AddAsync(TestProfile);
 
                 await smth.SaveChangesAsync();
 
