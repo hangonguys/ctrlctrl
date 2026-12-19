@@ -49,22 +49,23 @@
                 </i:EventTrigger>
             </i:Interaction.Triggers>
 
-            <local:ProfileViewer
+            <local:ProfileViewport
                 BorderThickness="2"
                 CornerRadius="8"
+                IsEditable="True"
                 ProfileDefinition="{Binding ProfileDefinition, RelativeSource={RelativeSource AncestorType=UserControl}}">
-                <local:ProfileViewer.RenderTransform>
+                <local:ProfileViewport.RenderTransform>
                     <TransformGroup>
                         <ScaleTransform ScaleX="{Binding Scale, RelativeSource={RelativeSource AncestorType={x:Type local:ProfileEditable}}}" ScaleY="{Binding Scale, RelativeSource={RelativeSource AncestorType={x:Type local:ProfileEditable}}}" />
                         <TranslateTransform X="{Binding OffsetX, RelativeSource={RelativeSource AncestorType={x:Type local:ProfileEditable}}}" Y="{Binding OffsetY, RelativeSource={RelativeSource AncestorType={x:Type local:ProfileEditable}}}" />
                     </TransformGroup>
-                </local:ProfileViewer.RenderTransform>
-            </local:ProfileViewer>
+                </local:ProfileViewport.RenderTransform>
+            </local:ProfileViewport>
         </Grid>
     </Grid>
 </UserControl>
 
-<!-- <local:ProfileViewer.ContextMenu>
+<!-- <local:ProfileViewport.ContextMenu>
     <ContextMenu
         MinWidth="240"
         MaxHeight="320"
@@ -128,4 +129,4 @@
         <ui:MenuItem Header="Left Thumb" Icon="{res:XboxIconMarkup Symbol=XboxStickLPress, FontSize=32}" />
         <ui:MenuItem Header="Right Thumb" Icon="{res:XboxIconMarkup Symbol=XboxStickRPress, FontSize=32}" />
     </ContextMenu>
-</local:ProfileViewer.ContextMenu>-->
+</local:ProfileViewport.ContextMenu>-->
