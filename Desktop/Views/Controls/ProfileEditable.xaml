@@ -25,77 +25,107 @@
             <ui:MenuItem Icon="{ui:SymbolIcon Symbol=Fluent24, FontSize=20}" />
         </Menu>
 
-        <local:ProfileViewer
+        <Grid
+            x:Name="EditorGrid"
             Grid.Row="1"
-            VerticalAlignment="Top"
-            BorderThickness="2"
-            CornerRadius="8"
-            ProfileDefinition="{Binding ProfileDefinition, RelativeSource={RelativeSource AncestorType=UserControl}}">
-            <local:ProfileViewer.ContextMenu>
-                <ContextMenu
-                    MinWidth="240"
-                    MaxHeight="320"
-                    Tag="Add a new button">
-                    <ContextMenu.Template>
-                        <ControlTemplate TargetType="ContextMenu">
-                            <Border
-                                Padding="2"
-                                Background="{DynamicResource ApplicationBackgroundBrush}"
-                                BorderBrush="{DynamicResource ControlElevationBorderBrush}"
-                                BorderThickness="1"
-                                CornerRadius="8">
-                                <Grid>
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="*" />
-                                    </Grid.RowDefinitions>
+            Background="Transparent"
+            ClipToBounds="True"
+            Cursor="{Binding EditorCursor, RelativeSource={RelativeSource AncestorType=UserControl}}">
+            <i:Interaction.Triggers>
+                <i:EventTrigger EventName="Loaded">
+                    <i:InvokeCommandAction Command="{Binding LoadedActionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+                </i:EventTrigger>
+                <i:EventTrigger EventName="MouseWheel">
+                    <i:InvokeCommandAction Command="{Binding ScrollWheelActionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" PassEventArgsToCommand="True" />
+                </i:EventTrigger>
+                <i:EventTrigger EventName="MouseDown">
+                    <i:InvokeCommandAction Command="{Binding MouseDownActionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" PassEventArgsToCommand="True" />
+                </i:EventTrigger>
+                <i:EventTrigger EventName="MouseMove">
+                    <i:InvokeCommandAction Command="{Binding MouseMoveActionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" PassEventArgsToCommand="True" />
+                </i:EventTrigger>
+                <i:EventTrigger EventName="MouseUp">
+                    <i:InvokeCommandAction Command="{Binding MouseUpActionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" PassEventArgsToCommand="True" />
+                </i:EventTrigger>
+            </i:Interaction.Triggers>
 
-                                    <StackPanel Grid.Row="0">
-                                        <TextBlock
-                                            Margin="8,4,8,4"
-                                            FontSize="13"
-                                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                                            Text="{TemplateBinding Tag}" />
-                                        <Separator Margin="0,2,0,2" />
-                                    </StackPanel>
-                                    <ScrollViewer
-                                        Grid.Row="1"
-                                        helpers:SmoothScrollBehavior.IsEnabled="True"
-                                        CanContentScroll="False"
-                                        VerticalScrollBarVisibility="Visible">
-                                        <StackPanel IsItemsHost="True" />
-                                    </ScrollViewer>
-                                </Grid>
-                            </Border>
-                        </ControlTemplate>
-                    </ContextMenu.Template>
-                    <ui:MenuItem Header="A" Icon="{res:XboxIconMarkup Symbol=XboxButtonA, FontSize=32}" />
-                    <ui:MenuItem Header="B" Icon="{res:XboxIconMarkup Symbol=XboxButtonB, FontSize=32}" />
-                    <ui:MenuItem Header="X" Icon="{res:XboxIconMarkup Symbol=XboxButtonX, FontSize=32}" />
-                    <ui:MenuItem Header="Y" Icon="{res:XboxIconMarkup Symbol=XboxButtonY, FontSize=32}" />
-                    <Separator />
-                    <ui:MenuItem Header="Start" Icon="{res:XboxIconMarkup Symbol=XboxButtonStart, FontSize=32}" />
-                    <ui:MenuItem Header="Back" Icon="{res:XboxIconMarkup Symbol=XboxButtonBack, FontSize=32}" />
-                    <ui:MenuItem Header="Guide" Icon="{res:XboxIconMarkup Symbol=XboxGuide, FontSize=32}" />
-                    <Separator />
-                    <ui:MenuItem Header="Left Shoulder" Icon="{res:XboxIconMarkup Symbol=XboxLb, FontSize=32}" />
-                    <ui:MenuItem Header="Right Shoulder" Icon="{res:XboxIconMarkup Symbol=XboxRb, FontSize=32}" />
-                    <Separator />
-                    <ui:MenuItem Header="Left Trigger" Icon="{res:XboxIconMarkup Symbol=XboxLt, FontSize=32}" />
-                    <ui:MenuItem Header="Right Trigger" Icon="{res:XboxIconMarkup Symbol=XboxRt, FontSize=32}" />
-                    <Separator />
-                    <ui:MenuItem Header="D-Pad Up" Icon="{res:XboxIconMarkup Symbol=XboxDpadUpOutline, FontSize=32}" />
-                    <ui:MenuItem Header="D-Pad Down" Icon="{res:XboxIconMarkup Symbol=XboxDpadDownOutline, FontSize=32}" />
-                    <ui:MenuItem Header="D-Pad Left" Icon="{res:XboxIconMarkup Symbol=XboxDpadLeftOutline, FontSize=32}" />
-                    <ui:MenuItem Header="D-Pad Right" Icon="{res:XboxIconMarkup Symbol=XboxDpadRightOutline, FontSize=32}" />
-                    <Separator />
-                    <ui:MenuItem Header="Left Joystick" Icon="{res:XboxIconMarkup Symbol=XboxStickL, FontSize=32}" />
-                    <ui:MenuItem Header="Right Joystick" Icon="{res:XboxIconMarkup Symbol=XboxStickR, FontSize=32}" />
-                    <Separator />
-                    <ui:MenuItem Header="Left Thumb" Icon="{res:XboxIconMarkup Symbol=XboxStickLPress, FontSize=32}" />
-                    <ui:MenuItem Header="Right Thumb" Icon="{res:XboxIconMarkup Symbol=XboxStickRPress, FontSize=32}" />
-                </ContextMenu>
-            </local:ProfileViewer.ContextMenu>
-        </local:ProfileViewer>
+            <local:ProfileViewer
+                BorderThickness="2"
+                CornerRadius="8"
+                ProfileDefinition="{Binding ProfileDefinition, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                <local:ProfileViewer.RenderTransform>
+                    <TransformGroup>
+                        <ScaleTransform ScaleX="{Binding Scale, RelativeSource={RelativeSource AncestorType={x:Type local:ProfileEditable}}}" ScaleY="{Binding Scale, RelativeSource={RelativeSource AncestorType={x:Type local:ProfileEditable}}}" />
+                        <TranslateTransform X="{Binding OffsetX, RelativeSource={RelativeSource AncestorType={x:Type local:ProfileEditable}}}" Y="{Binding OffsetY, RelativeSource={RelativeSource AncestorType={x:Type local:ProfileEditable}}}" />
+                    </TransformGroup>
+                </local:ProfileViewer.RenderTransform>
+            </local:ProfileViewer>
+        </Grid>
     </Grid>
 </UserControl>
+
+<!-- <local:ProfileViewer.ContextMenu>
+    <ContextMenu
+        MinWidth="240"
+        MaxHeight="320"
+        Tag="Add a new button">
+        <ContextMenu.Template>
+            <ControlTemplate TargetType="ContextMenu">
+                <Border
+                    Padding="2"
+                    Background="{DynamicResource ApplicationBackgroundBrush}"
+                    BorderBrush="{DynamicResource ControlElevationBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0">
+                            <TextBlock
+                                Margin="8,4,8,4"
+                                FontSize="13"
+                                Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                Text="{TemplateBinding Tag}" />
+                            <Separator Margin="0,2,0,2" />
+                        </StackPanel>
+                        <ScrollViewer
+                            Grid.Row="1"
+                            helpers:SmoothScrollBehavior.IsEnabled="True"
+                            CanContentScroll="False"
+                            VerticalScrollBarVisibility="Visible">
+                            <StackPanel IsItemsHost="True" />
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </ContextMenu.Template>
+        <ui:MenuItem Header="A" Icon="{res:XboxIconMarkup Symbol=XboxButtonA, FontSize=32}" />
+        <ui:MenuItem Header="B" Icon="{res:XboxIconMarkup Symbol=XboxButtonB, FontSize=32}" />
+        <ui:MenuItem Header="X" Icon="{res:XboxIconMarkup Symbol=XboxButtonX, FontSize=32}" />
+        <ui:MenuItem Header="Y" Icon="{res:XboxIconMarkup Symbol=XboxButtonY, FontSize=32}" />
+        <Separator />
+        <ui:MenuItem Header="Start" Icon="{res:XboxIconMarkup Symbol=XboxButtonStart, FontSize=32}" />
+        <ui:MenuItem Header="Back" Icon="{res:XboxIconMarkup Symbol=XboxButtonBack, FontSize=32}" />
+        <ui:MenuItem Header="Guide" Icon="{res:XboxIconMarkup Symbol=XboxGuide, FontSize=32}" />
+        <Separator />
+        <ui:MenuItem Header="Left Shoulder" Icon="{res:XboxIconMarkup Symbol=XboxLb, FontSize=32}" />
+        <ui:MenuItem Header="Right Shoulder" Icon="{res:XboxIconMarkup Symbol=XboxRb, FontSize=32}" />
+        <Separator />
+        <ui:MenuItem Header="Left Trigger" Icon="{res:XboxIconMarkup Symbol=XboxLt, FontSize=32}" />
+        <ui:MenuItem Header="Right Trigger" Icon="{res:XboxIconMarkup Symbol=XboxRt, FontSize=32}" />
+        <Separator />
+        <ui:MenuItem Header="D-Pad Up" Icon="{res:XboxIconMarkup Symbol=XboxDpadUpOutline, FontSize=32}" />
+        <ui:MenuItem Header="D-Pad Down" Icon="{res:XboxIconMarkup Symbol=XboxDpadDownOutline, FontSize=32}" />
+        <ui:MenuItem Header="D-Pad Left" Icon="{res:XboxIconMarkup Symbol=XboxDpadLeftOutline, FontSize=32}" />
+        <ui:MenuItem Header="D-Pad Right" Icon="{res:XboxIconMarkup Symbol=XboxDpadRightOutline, FontSize=32}" />
+        <Separator />
+        <ui:MenuItem Header="Left Joystick" Icon="{res:XboxIconMarkup Symbol=XboxStickL, FontSize=32}" />
+        <ui:MenuItem Header="Right Joystick" Icon="{res:XboxIconMarkup Symbol=XboxStickR, FontSize=32}" />
+        <Separator />
+        <ui:MenuItem Header="Left Thumb" Icon="{res:XboxIconMarkup Symbol=XboxStickLPress, FontSize=32}" />
+        <ui:MenuItem Header="Right Thumb" Icon="{res:XboxIconMarkup Symbol=XboxStickRPress, FontSize=32}" />
+    </ContextMenu>
+</local:ProfileViewer.ContextMenu>-->
