@@ -17,8 +17,18 @@ namespace Desktop.Views.Controls
 
         private readonly Helpers.Transform _transform;
 
-        public ProfileAdorner(UIElement adornedElement, Helpers.Transform transform) : base(adornedElement)
+        private Helpers.TransformSnapshot _snapTransform;
+        private double _passDWidth, _passDHeight, _anchorX, _anchorY;
+        private int _dirX = 1, _dirY = 1;
+        private bool _keepRatio = false;
+        private Point _startMouse;
+
+        private readonly Window _hostWindow = Application.Current.Windows[0];
+
+        public ProfileAdorner(FrameworkElement adornedElement, Helpers.Transform transform) : base(adornedElement)
         {
+            IsClipEnabled = true;
+
             var element = adornedElement;
             while (VisualTreeHelper.GetParent(element) is not Canvas)
                 element = (FrameworkElement)VisualTreeHelper.GetParent(element);
@@ -26,16 +36,18 @@ namespace Desktop.Views.Controls
             _parentCanvas = (Canvas)VisualTreeHelper.GetParent(element);
 
             _transform = transform;
+            _snapTransform = _transform.Snapshot();
             _visuals = new VisualCollection(this);
 
             _moveThumb = new Thumb { Opacity = 0 };
             _moveThumb.DragDelta += OnMoveDragDelta;
+            EditorMouseIgnoreHook(_moveThumb);
             _visuals.Add(_moveThumb);
 
-            _topLeft = CreateHandle(Cursors.SizeNWSE, (dx, dy) => OnResize(-dx, -dy, dx, dy));
-            _topRight = CreateHandle(Cursors.SizeNESW, (dx, dy) => OnResize(dx, -dy, 0, dy));
-            _bottomLeft = CreateHandle(Cursors.SizeNESW, (dx, dy) => OnResize(-dx, dy, dx, 0));
-            _bottomRight = CreateHandle(Cursors.SizeNWSE, (dx, dy) => OnResize(dx, dy, 0, 0));
+            _topLeft = CreateHandle(Cursors.SizeNWSE, (dx, dy) => OnResize(-dx, -dy));
+            _topRight = CreateHandle(Cursors.SizeNESW, (dx, dy) => OnResize(dx, -dy));
+            _bottomLeft = CreateHandle(Cursors.SizeNESW, (dx, dy) => OnResize(-dx, dy));
+            _bottomRight = CreateHandle(Cursors.SizeNWSE, (dx, dy) => OnResize(dx, dy));
         }
 
         private Thumb CreateHandle(Cursor cursor, Action<double, double> onDrag)
@@ -50,9 +62,114 @@ namespace Desktop.Views.Controls
                 BorderThickness = new Thickness(2),
                 RenderTransformOrigin = new Point(0.5, 0.5),
             };
-            thumb.DragDelta += (s, e) => onDrag(e.HorizontalChange, e.VerticalChange);
+            thumb.DragDelta += (s, e) =>
+            {
+                var p = Mouse.GetPosition(_parentCanvas);
+                onDrag(p.X - _startMouse.X, p.Y - _startMouse.Y);
+            };
+            thumb.DragStarted += RememberShape;
+            thumb.DragCompleted += StopResizing;
+
+            EditorMouseIgnoreHook(thumb);
             _visuals.Add(thumb);
             return thumb;
+        }
+
+        private void RememberShape(object sender, DragStartedEventArgs _)
+        {
+            _hostWindow.PreviewKeyDown += LockRatio;
+            _hostWindow.PreviewKeyUp += ReleaseRatio;
+
+            _startMouse = Mouse.GetPosition(_parentCanvas);
+
+            _snapTransform = _transform.Snapshot();
+            _passDWidth = _passDHeight = 0;
+
+            _keepRatio = Keyboard.IsKeyDown(Key.LeftShift);
+
+            bool left = sender == _topLeft || sender == _bottomLeft;
+            bool top = sender == _topLeft || sender == _topRight;
+
+            _dirX = left ? -1 : 1;
+            _dirY = top ? -1 : 1;
+            _anchorX = left ? _snapTransform.X + _snapTransform.Width : _snapTransform.X;
+            _anchorY = top ? _snapTransform.Y + _snapTransform.Height : _snapTransform.Y;
+        }
+
+        private void StopResizing(object _1, DragCompletedEventArgs _2)
+        {
+            _hostWindow.PreviewKeyDown -= LockRatio;
+            _hostWindow.PreviewKeyUp -= ReleaseRatio;
+            _keepRatio = false;
+        }
+
+        private void LockRatio(object _1, KeyEventArgs ev)
+        {
+            if (ev.IsRepeat) return;
+
+            if (ev.Key == Key.LeftShift)
+            {
+                _keepRatio = true;
+                Apply();
+            }
+        }
+
+        private void ReleaseRatio(object _1, KeyEventArgs ev)
+        {
+            if (ev.Key == Key.LeftShift)
+            {
+                _keepRatio = false;
+                Apply();
+            }
+        }
+
+        private void EditorMouseIgnoreHook(Thumb thumb)
+        {
+            thumb.PreviewMouseDown += ForwardMiddle;
+            thumb.PreviewMouseUp += ForwardMiddle;
+            thumb.PreviewMouseWheel += ForwardWheel;
+        }
+
+        private void ForwardMiddle(object sender, MouseButtonEventArgs e)
+        {
+            if (e.ChangedButton != MouseButton.Middle) return;
+            e.Handled = true;
+
+            bool down = e.RoutedEvent == Mouse.PreviewMouseDownEvent;
+
+            if (!RaiseMiddle(e, down ? Mouse.PreviewMouseDownEvent : Mouse.PreviewMouseUpEvent))
+                RaiseMiddle(e, down ? Mouse.MouseDownEvent : Mouse.MouseUpEvent);
+        }
+
+        private bool RaiseMiddle(MouseButtonEventArgs e, RoutedEvent routedEvent)
+        {
+            var args = new MouseButtonEventArgs(e.MouseDevice, e.Timestamp, e.ChangedButton)
+            {
+                RoutedEvent = routedEvent,
+                Source = AdornedElement,
+            };
+            AdornedElement.RaiseEvent(args);
+            return args.Handled;
+        }
+
+        private void ForwardWheel(object sender, MouseWheelEventArgs e)
+        {
+            e.Handled = true;
+
+            if (!RaiseWheel(e, Mouse.PreviewMouseWheelEvent))
+                RaiseWheel(e, Mouse.MouseWheelEvent);
+        }
+
+        private bool RaiseWheel(MouseWheelEventArgs e, RoutedEvent routedEvent)
+        {
+            var args = new MouseWheelEventArgs(e.MouseDevice, e.Timestamp, e.Delta)
+            {
+                RoutedEvent = routedEvent,
+                Source = AdornedElement
+            };
+
+            AdornedElement.RaiseEvent(args);
+            return args.Handled;
         }
 
         private void OnMoveDragDelta(object sender, DragDeltaEventArgs e)
@@ -60,50 +177,71 @@ namespace Desktop.Views.Controls
             double changeX = _transform.X + e.HorizontalChange;
             double changeY = _transform.Y + e.VerticalChange;
 
-            _transform.X = Math.Clamp(changeX, 0, _parentCanvas.ActualWidth - _transform.Width);
-            _transform.Y = Math.Clamp(changeY, 0, _parentCanvas.ActualHeight - _transform.Height);
+            _transform.X = Math.Clamp(changeX, 0, Math.Max(0, _parentCanvas.ActualWidth - _transform.Width));
+            _transform.Y = Math.Clamp(changeY, 0, Math.Max(0, _parentCanvas.ActualHeight - _transform.Height));
         }
 
-        private void OnResize(double dWidth, double dHeight, double dLeft, double dTop)
+        private void OnResize(double dWidth, double dHeight)
         {
-            double x = _transform.X, w = _transform.Width;
-            ResizeAxis(_parentCanvas.ActualWidth, ref x, ref w, dWidth, dLeft, 64);
+            _passDWidth = dWidth;
+            _passDHeight = dHeight;
+            Apply();
+        }
+
+        private void Apply()
+        {
+            double minWidth = Math.Max(1, 64);
+            double minHeight = Math.Max(1, 64);
+
+            double snapshotWidth = Math.Max(_snapTransform.Width, 1);
+            double snapshotHeight = Math.Max(_snapTransform.Height, 1);
+
+            double desireWidth = _snapTransform.Width + _passDWidth;
+            double desireHeight = _snapTransform.Height + _passDHeight;
+            
+            double signWidth = desireWidth < 0 ? -1 : 1;
+            double signHeight = desireHeight < 0 ? -1 : 1;
+            double maxW = Math.Max(minWidth, (_dirX * signWidth) > 0 ? _parentCanvas.ActualWidth - _anchorX : _anchorX);
+            double maxH = Math.Max(minHeight, (_dirY * signHeight) > 0 ? _parentCanvas.ActualHeight - _anchorY : _anchorY);
+
+            double absW, absH;
+
+            if (_keepRatio)
+            {
+                double scale = Math.Max(Math.Abs(desireWidth) / snapshotWidth, Math.Abs(desireHeight) / snapshotHeight);
+
+                double minScale = Math.Max(minWidth / snapshotWidth, minHeight / snapshotHeight);
+                double maxScale = Math.Min(maxW / snapshotWidth, maxH / snapshotHeight);
+
+                scale = Math.Max(minScale, Math.Min(scale, maxScale));
+
+                absW = snapshotWidth * scale;
+                absH = snapshotHeight * scale;
+            }
+            else
+            {
+                absW = Math.Max(minWidth, Math.Min(Math.Abs(desireWidth), maxW));
+                absH = Math.Max(minHeight, Math.Min(Math.Abs(desireHeight), maxH));
+            }
+
+            desireWidth = signWidth * absW;
+            desireHeight = signHeight * absH;
+
+            double movingX = _anchorX + _dirX * desireWidth;
+            double movingY = _anchorY + _dirY * desireHeight;
+
+            double x = Math.Min(_anchorX, movingX);
+            double y = Math.Min(_anchorY, movingY);
+
+            x = Math.Clamp(x, 0, Math.Max(0, _parentCanvas.ActualWidth - absW));
+            y = Math.Clamp(y, 0, Math.Max(0, _parentCanvas.ActualHeight - absH));
+
+            if (double.IsNaN(x + y + absW + absH) || double.IsInfinity(x + y + absW + absH)) return;
+
             _transform.X = x;
-            _transform.Width = w;
-
-            double y = _transform.Y, h = _transform.Height;
-            ResizeAxis(_parentCanvas.ActualHeight, ref y, ref h, dHeight, dTop, 64);
             _transform.Y = y;
-            _transform.Height = h;
-        }
-
-        private static void ResizeAxis(double parent, ref double pos, ref double size,
-                               double dSize, double dPos, double min)
-        {
-            const double Step = 0.5;
-            if (dSize == 0) return;
-
-            double k = dPos / dSize;
-
-            double lower = min - size;
-            double upper = double.PositiveInfinity;
-
-            if (k < 0)
-                upper = Math.Min(upper, pos / -k);
-
-            if (k > -1)
-                upper = Math.Min(upper, (parent - pos - size) / (k + 1));
-
-            double applied = Math.Min(Math.Max(dSize, lower), upper);
-
-            double newPos = Math.Round((pos + k * applied) / Step) * Step;
-            double newSize = Math.Round((size + applied) / Step) * Step;
-
-            newPos = Math.Clamp(newPos, 0, Math.Max(0, parent));
-            newSize = Math.Min(newSize, parent - newPos);
-
-            pos = newPos;
-            size = newSize;
+            _transform.Width = absW;
+            _transform.Height = absH;
         }
 
         protected override void OnRender(DrawingContext drawingContext)
@@ -123,40 +261,6 @@ namespace Desktop.Views.Controls
             _bottomRight.Arrange(new Rect(finalSize.Width - thumbCenter, finalSize.Height - thumbCenter, thumbSize, thumbSize));
 
             return finalSize;
-        }
-
-        public override GeneralTransform GetDesiredTransform(GeneralTransform transform)
-        {
-            var result = new GeneralTransformGroup();
-            result.Children.Add(base.GetDesiredTransform(transform));
-
-            var viewbox = FindParent<Viewbox>(AdornedElement);
-            if (viewbox != null && viewbox.Child is FrameworkElement child && child.ActualWidth > 0)
-            {
-                double scaleX = viewbox.ActualWidth / child.ActualWidth;
-                double scaleY = viewbox.ActualHeight / child.ActualHeight;
-
-                double scale = Math.Min(scaleX, scaleY);
-
-                var inverseScale = new ScaleTransform(1.0 / scale, 1.0 / scale);
-                _topLeft.RenderTransform = inverseScale;
-                _topRight.RenderTransform = inverseScale;
-                _bottomLeft.RenderTransform = inverseScale;
-                _bottomRight.RenderTransform = inverseScale;
-            }
-
-            return result;
-        }
-
-        private static T? FindParent<T>(DependencyObject child) where T : DependencyObject
-        {
-            DependencyObject parent = VisualTreeHelper.GetParent(child);
-            while (parent != null)
-            {
-                if (parent is T typedParent) return typedParent;
-                parent = VisualTreeHelper.GetParent(parent);
-            }
-            return null;
         }
 
         protected override int VisualChildrenCount => _visuals.Count;
