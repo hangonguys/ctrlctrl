@@ -4,7 +4,7 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 
-namespace Desktop.Views.Controls
+namespace Desktop.Helpers
 {
     class ProfileAdorner : Adorner
     {
@@ -15,9 +15,9 @@ namespace Desktop.Views.Controls
 
         private readonly Canvas _parentCanvas;
 
-        private readonly Helpers.Transform _transform;
+        private readonly Transform _transform;
 
-        private Helpers.TransformSnapshot _snapTransform;
+        private TransformSnapshot _snapTransform;
         private double _passDWidth, _passDHeight, _anchorX, _anchorY;
         private int _dirX = 1, _dirY = 1;
         private bool _keepRatio = false;
@@ -25,7 +25,7 @@ namespace Desktop.Views.Controls
 
         private readonly Window _hostWindow = Application.Current.Windows[0];
 
-        public ProfileAdorner(FrameworkElement adornedElement, Helpers.Transform transform) : base(adornedElement)
+        public ProfileAdorner(FrameworkElement adornedElement, Transform transform) : base(adornedElement)
         {
             IsClipEnabled = true;
 
@@ -198,7 +198,7 @@ namespace Desktop.Views.Controls
 
             double desireWidth = _snapTransform.Width + _passDWidth;
             double desireHeight = _snapTransform.Height + _passDHeight;
-            
+
             double signWidth = desireWidth < 0 ? -1 : 1;
             double signHeight = desireHeight < 0 ? -1 : 1;
             double maxW = Math.Max(minWidth, (_dirX * signWidth) > 0 ? _parentCanvas.ActualWidth - _anchorX : _anchorX);

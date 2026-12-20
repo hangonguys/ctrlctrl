@@ -3,6 +3,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:helpers="clr-namespace:Desktop.Helpers"
     xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
     xmlns:local="clr-namespace:Desktop.Views.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -21,13 +22,28 @@
             </i:EventTrigger>
         </i:Interaction.Triggers>
         <Border
-            Width="{Binding ProfileDefinition.Width, RelativeSource={RelativeSource AncestorType=UserControl}}"
-            Height="{Binding ProfileDefinition.Height, RelativeSource={RelativeSource AncestorType=UserControl}}"
+            helpers:AnimatedSize.Height="{Binding ProfileDefinition.Height, RelativeSource={RelativeSource AncestorType=UserControl}}"
+            helpers:AnimatedSize.Power="0.085"
+            helpers:AnimatedSize.Width="{Binding ProfileDefinition.Width, RelativeSource={RelativeSource AncestorType=UserControl}}"
             Background="{ui:ThemeResource SolidBackgroundFillColorTertiaryBrush}"
             BorderBrush="{ui:ThemeResource CardStrokeColorDefaultBrush}"
             BorderThickness="{Binding InternalBorderThickness, RelativeSource={RelativeSource AncestorType=UserControl}}"
             CornerRadius="{Binding InternalCornerRadius, RelativeSource={RelativeSource AncestorType=UserControl}}">
             <local:ProfileLayout IsEditable="{Binding IsEditable, RelativeSource={RelativeSource AncestorType=UserControl}}" ProfileDefinition="{Binding ProfileDefinition, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+
+            <Border.Triggers>
+                <EventTrigger RoutedEvent="Binding.TargetUpdated">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation
+                                Storyboard.TargetProperty="Opacity"
+                                From="0.2"
+                                To="1.0"
+                                Duration="0:0:0.4" />
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Border.Triggers>
         </Border>
     </Viewbox>
 </UserControl>
