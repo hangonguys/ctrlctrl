@@ -52,7 +52,7 @@ namespace Desktop.ViewModels.Pages
         }
 
         [RelayCommand]
-        private async Task OnShowDialog()
+        private async Task OnShowQr()
         {
             var image = new Image()
             {

@@ -41,7 +41,7 @@
             <Separator Margin="8,0" />
             <ui:Button
                 Appearance="Primary"
-                Command="{Binding ViewModel.ShowDialogCommand}"
+                Command="{Binding ViewModel.ShowQrCommand}"
                 Content="QR Code"
                 Icon="{ui:SymbolIcon Symbol=QrCode20,
                                      FontSize=20}" />
