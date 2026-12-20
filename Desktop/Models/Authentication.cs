@@ -1,6 +1,6 @@
 ﻿using System.Security.Cryptography;
 
-namespace Desktop.Helpers
+namespace Desktop.Models
 {
     public partial class Authentication : ObservableObject
     {

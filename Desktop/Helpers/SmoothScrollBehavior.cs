@@ -2,12 +2,16 @@
 // If a copy of the MIT was not distributed with this file, You can obtain one at https://opensource.org/licenses/MIT.
 // Copyright (C) Huỳnh Công Xuân Mai. PR: https://github.com/lepoco/wpfui/pull/1578
 // All Rights Reserved.
+//
+// The animation implementation was changed to use exponential smoothing instead of
+// easing-based animation from the original PR code, to better match the behavior of
+// the native Windows 10/11 scroll animation.
 
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Animation;
 using System.Windows.Media.Media3D;
 
 namespace Desktop.Helpers
@@ -34,20 +38,20 @@ namespace Desktop.Helpers
             DependencyProperty.RegisterAttached("IsEnabled", typeof(bool), typeof(SmoothScrollBehavior),
                 new PropertyMetadata(false, OnIsEnabledChanged));
 
-        public static readonly DependencyProperty DurationProperty =
-            DependencyProperty.RegisterAttached("Duration", typeof(double), typeof(SmoothScrollBehavior),
-                new PropertyMetadata(300.0));
+        public static readonly DependencyProperty ScrollPowerProperty =
+            DependencyProperty.RegisterAttached("ScrollPower", typeof(double), typeof(SmoothScrollBehavior),
+                new PropertyMetadata(0.065));
 
-        public static readonly DependencyProperty MultiplierProperty =
-            DependencyProperty.RegisterAttached("Multiplier", typeof(double), typeof(SmoothScrollBehavior),
+        public static readonly DependencyProperty TargetMultiplierProperty =
+            DependencyProperty.RegisterAttached("TargetMultiplier", typeof(double), typeof(SmoothScrollBehavior),
                 new PropertyMetadata(1.0));
 
         public static bool GetIsEnabled(DependencyObject o) => (bool)o.GetValue(IsEnabledProperty);
         public static void SetIsEnabled(DependencyObject o, bool v) => o.SetValue(IsEnabledProperty, v);
-        public static double GetDuration(DependencyObject o) => (double)o.GetValue(DurationProperty);
-        public static void SetDuration(DependencyObject o, double v) => o.SetValue(DurationProperty, v);
-        public static double GetMultiplier(DependencyObject o) => (double)o.GetValue(MultiplierProperty);
-        public static void SetMultiplier(DependencyObject o, double v) => o.SetValue(MultiplierProperty, v);
+        public static double GetScrollPower(DependencyObject o) => (double)o.GetValue(ScrollPowerProperty);
+        public static void SetScrollPower(DependencyObject o, double v) => o.SetValue(ScrollPowerProperty, v);
+        public static double GetTargetMultiplier(DependencyObject o) => (double)o.GetValue(TargetMultiplierProperty);
+        public static void SetTargetMultiplier(DependencyObject o, double v) => o.SetValue(TargetMultiplierProperty, v);
 
         private static readonly DependencyProperty AnimatedVerticalOffsetProperty =
             DependencyProperty.RegisterAttached("AnimatedVerticalOffset", typeof(double), typeof(SmoothScrollBehavior),
@@ -116,7 +120,7 @@ namespace Desktop.Helpers
 
             if (!axis.IsAnimating) axis.Target = currentOffset;
 
-            double newTarget = Math.Clamp(axis.Target - delta * GetMultiplier(host), 0, scrollable);
+            double newTarget = Math.Clamp(axis.Target - delta * GetTargetMultiplier(host), 0, scrollable);
 
             if (Math.Abs(newTarget - axis.Target) < 0.1)
             {
@@ -136,30 +140,41 @@ namespace Desktop.Helpers
                 return true;
             }
 
-            Animate(sv, axis, prop, currentOffset, newTarget, GetDuration(host));
+            double scrollPower = GetScrollPower(host);
+
+            if (scrollPower < 0 || scrollPower > 1)
+                throw new ArgumentOutOfRangeException(nameof(scrollPower), "ScrollPower must be between 0 and 1.");
+
+            Animate(sv, axis, prop, scrollPower, newTarget);
             return true;
         }
 
-        private static void Animate(ScrollViewer sv, AxisState axis, DependencyProperty prop,
-                                    double from, double to, double durationMs)
+        private static void Animate(ScrollViewer sv, AxisState axis, DependencyProperty prop, double scrollPower, double to)
         {
-            int version = ++axis.Version;
+            axis.Target = to;
+            if (axis.IsAnimating) return;
+
             axis.IsAnimating = true;
-
-            var animation = new DoubleAnimation
+            long last = Stopwatch.GetTimestamp();
+            void handler(object? _1, EventArgs _2)
             {
-                From = from,
-                To = to,
-                Duration = TimeSpan.FromMilliseconds(durationMs),
-                EasingFunction = new ExponentialEase { EasingMode = EasingMode.EaseOut, Exponent = 2.5 }
-            };
+                long now = Stopwatch.GetTimestamp();
+                double dt = (now - last) / (double)Stopwatch.Frequency;
+                last = now;
 
-            animation.Completed += (_, _) =>
-            {
-                if (axis.Version == version) axis.IsAnimating = false;
-            };
+                double pos = (double)sv.GetValue(prop);
+                double next = pos + (axis.Target - pos) * (1 - Math.Exp(-dt / scrollPower));
 
-            sv.BeginAnimation(prop, animation);
+                if (Math.Abs(axis.Target - next) < 0.5)
+                {
+                    next = axis.Target;
+                    CompositionTarget.Rendering -= handler;
+                    axis.IsAnimating = false;
+                }
+
+                sv.SetValue(prop, next);
+            }
+            CompositionTarget.Rendering += handler;
         }
 
         private static void ApplyPixelScrollUnit(ScrollViewer sv)

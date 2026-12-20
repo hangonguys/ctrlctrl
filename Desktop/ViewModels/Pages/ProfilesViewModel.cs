@@ -1,6 +1,8 @@
 ﻿using Desktop.Models;
 using Microsoft.EntityFrameworkCore;
+using Nefarius.ViGEm.Client.Targets.Xbox360;
 using System.Collections.ObjectModel;
+using System.Windows.Media;
 
 namespace Desktop.ViewModels.Pages
 {
@@ -9,19 +11,23 @@ namespace Desktop.ViewModels.Pages
         [ObservableProperty]
         public partial ObservableCollection<ProfileDefinition> ObservableProfiles { get; private set; } = [];
 
+        [ObservableProperty]
+        public partial ProfileDefinition TestProfile { get; set; } = new("Hello", 1920, 1080)
+        {
+            Buttons = [ new() {
+                        KeyCode = Xbox360Button.A,
+                        Transform = new() { Height = 100, Width = 100, X = 0, Y = 0, Rotation = 0},
+                        Properties = new() { BorderColor = Color.FromRgb(255, 0, 0), FilledColor = Color.FromRgb(0, 255, 0) },
+                    } ]
+        };
+
         public ProfilesViewModel(IDbContextFactory<StoreContext> store)
         {
             Task.Run(async () =>
             {
                 var smth = await store.CreateDbContextAsync();
 
-                await smth.Profiles.AddAsync(new("Hello", 19.5, 9));
-                await smth.Profiles.AddAsync(new("Hello", 16, 9));
-                await smth.Profiles.AddAsync(new("Hello", 15, 9));
-                await smth.Profiles.AddAsync(new("Hello", 20, 10));
-                await smth.Profiles.AddAsync(new("Hello", 19.5, 9));
-                await smth.Profiles.AddAsync(new("Hello", 19.5, 9));
-                await smth.Profiles.AddAsync(new("Hello", 19.5, 9));
+                await smth.Profiles.AddAsync(TestProfile);
 
                 await smth.SaveChangesAsync();
 

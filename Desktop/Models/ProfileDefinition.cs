@@ -6,7 +6,7 @@ using System.Text.Json;
 namespace Desktop.Models
 {
     [Table("Profiles")]
-    public partial class ProfileDefinition(string profileName, double aspectWidth, double aspectHeight) : ObservableObject
+    public partial class ProfileDefinition(string profileName, double width, double height) : ObservableObject
     {
         [Key]
         [ObservableProperty]
@@ -19,16 +19,16 @@ namespace Desktop.Models
         public partial List<string> ActiveExecutables { get; set; } = [];
 
         [ObservableProperty]
-        public partial double AspectWidth { get; set; } = aspectWidth;
+        public partial double Width { get; set; } = width;
 
         [ObservableProperty]
-        public partial double AspectHeight { get; set; } = aspectHeight;
+        public partial double Height { get; set; } = height;
 
-        public readonly ObservableCollection<ButtonDefinition> Buttons = [];
+        public ObservableCollection<ButtonDefinition> Buttons { get; set; } = [];
 
-        public readonly ObservableCollection<ButtonDefinition> Triggers = [];
+        public ObservableCollection<ButtonDefinition> Triggers { get; set; } = [];
 
-        public readonly ObservableCollection<ButtonDefinition> Joysticks = [];
+        public ObservableCollection<ButtonDefinition> Joysticks { get; set; } = [];
 
         public string ExportJson() => JsonSerializer.Serialize(this);
     }

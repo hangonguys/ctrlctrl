@@ -24,21 +24,6 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <ScrollViewer>
-            <ItemsControl ItemsSource="{Binding ViewModel.ObservableProfiles}">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <UniformGrid VerticalAlignment="Top" Columns="3" />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <controls:ProfileEditable
-                            Margin="12"
-                            ProfileDefinition="{Binding}" />
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-        </ScrollViewer>
+        <controls:ProfileEditable Margin="12" ProfileDefinition="{Binding ViewModel.TestProfile}" />
     </Grid>
 </Page>

@@ -1,5 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
-using Desktop.Helpers;
+using Desktop.Helpers.Messages;
 using Desktop.Models;
 using Microsoft.Extensions.Hosting;
 using System.Collections.Concurrent;
@@ -109,7 +109,8 @@ namespace Desktop.Services
                         client.Value.ReportController();
                     Thread.Sleep(rate);
                 }
-            } finally
+            }
+            finally
             {
                 _ = TimeEndPeriod((uint)rate);
             }

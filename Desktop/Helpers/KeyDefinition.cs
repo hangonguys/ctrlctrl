@@ -1,24 +1,60 @@
-﻿namespace Desktop.Helpers
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace Desktop.Helpers
 {
-    public class KeyTransform
+    [ComplexType]
+    public partial class Transform : ObservableObject
     {
-        public double X { get; set; }
-        public double Y { get; set; }
-        public double Width { get; set; }
-        public double Height { get; set; }
-        public double Rotation { get; set; }
+        [ObservableProperty]
+        public partial double X { get; set; }
+
+        [ObservableProperty]
+        public partial double Y { get; set; }
+
+        [ObservableProperty]
+        public partial double Width { get; set; }
+
+        [ObservableProperty]
+        public partial double Height { get; set; }
+
+        [ObservableProperty]
+        public partial double Rotation { get; set; }
+
+        public TransformSnapshot Snapshot()
+        {
+            return new()
+            {
+                X = X,
+                Y = Y,
+                Width = Width,
+                Height = Height,
+                Rotation = Rotation,
+            };
+        }
+    }
+
+    public class TransformSnapshot
+    {
+        public double X;
+        public double Y;
+        public double Width;
+        public double Height;
+        public double Rotation;
     }
 
     public interface IKeyDefinition<T, P>
     {
         public T KeyCode { get; set; }
         public P Properties { get; set; }
-        public KeyTransform Transform { get; set; }
+        public Transform Transform { get; set; }
     }
 
-    public class OptionalFeature<T>(bool enabled, T value)
+    [ComplexType]
+    public partial class OptionalFeature<T>(bool enabled, T value) : ObservableObject
     {
-        public bool Enabled { get; set; } = enabled;
-        public T Value { get; set; } = value;
+        [ObservableProperty]
+        public partial bool Enabled { get; set; } = enabled;
+        [ObservableProperty]
+        public partial T Value { get; set; } = value;
     }
 }

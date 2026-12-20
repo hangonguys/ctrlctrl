@@ -60,9 +60,9 @@
         <ui:NavigationView
             x:Name="RootNavigation"
             Padding="42,0,42,0"
-            helpers:SmoothScrollBehavior.Duration="250"
             helpers:SmoothScrollBehavior.IsEnabled="True"
-            helpers:SmoothScrollBehavior.Multiplier="1.2"
+            helpers:SmoothScrollBehavior.ScrollPower="0.065"
+            helpers:SmoothScrollBehavior.TargetMultiplier="1"
             BreadcrumbBar="{Binding ElementName=BreadcrumbBar}"
             FooterMenuItemsSource="{Binding ViewModel.FooterMenuItems, Mode=OneWay}"
             FrameMargin="0"

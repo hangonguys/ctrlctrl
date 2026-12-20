@@ -1,5 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
-using Desktop.Helpers;
+using Desktop.Helpers.Messages;
 using System.IO;
 using System.Text.Json;
 

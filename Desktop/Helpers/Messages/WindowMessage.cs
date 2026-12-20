@@ -1,7 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.Messaging.Messages;
 using EventHook;
 
-namespace Desktop.Helpers
+namespace Desktop.Helpers.Messages
 {
     /// <summary>
     /// Message produced by `ProcessEventService` for tracking processes event.

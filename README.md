@@ -24,8 +24,15 @@ Boom, ~xPalm~ Ctrlctrl was born as a middle-man between devices and **viGEm** to
 
 Before any UI shows up on screen, the program deploy 6 services that cover the whole execution lifecycle, each serves its own distinct purpose.
 
-For 4 services that requires network to function, it will listen for restart signal message to recover/rebuild itself. The user also have the option
-to trip this restart mechanism on demand for unhandled situations, ensuring that the program will always be available.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" width="90%" alt="services-dark" srcset="https://github.com/user-attachments/assets/62baa6c2-e3c5-44ed-85b6-0986b1051d02" />
+    <source media="(prefers-color-scheme: light)" width="90%" alt="services-light" srcset="https://github.com/user-attachments/assets/6f4e9536-93e5-4d0b-af5e-0098e09e6076">
+    <img alt="services-light" src="https://github.com/user-attachments/assets/98f04213-c99c-4ac5-b89c-99aca2cfcc3f">
+  </picture>
+  <br>
+  <i><sup>Fig 01. Services flow overview</sup></i>
+</p>
 
 ## 1. `LocalIpService`
 
@@ -128,6 +135,17 @@ This service only listens for joysticks event on UDP, and call into `ClientHandl
 
 Since on mobile, moving the joystick will rapidly sends data that overwrites the previous state, it's not a good idea to use TCP.
 The TCP connection supports this message flag because it can serve purposes, like a static button guided as joystick input.
+
+# LLM Disclosure
+
+LLM usage is heavily controlled in this project, we carefully read through the generated code before implementing into our project. We never gave it the full context of the project,
+only small pieces, just enough to guide/fix our issues.
+
+- Generate examples of dependencies usage when there's no/clear documentation available.
+- Make boilerplate code, repeated code setup; allowing us to have more mental thinking room about the project itself.
+- Guide through MVVM/XAML quirks, fixing binding issues.
+
+Apart from these stated usage, everything else is thought out and implemented by us (services, protocol, logic, UI, flow,...)!
 
 # Credits & Attributions
 
