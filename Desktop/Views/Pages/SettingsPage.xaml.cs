@@ -14,6 +14,7 @@ namespace Desktop.Views.Pages
             DataContext = this;
 
             InitializeComponent();
+            ViewModel.SnackbarService.SetSnackbarPresenter(SnackbarPresenter);
         }
     }
 }

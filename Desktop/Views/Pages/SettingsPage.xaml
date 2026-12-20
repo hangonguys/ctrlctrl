@@ -3,7 +3,6 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:helpers="clr-namespace:Desktop.Helpers"
     xmlns:local="clr-namespace:Desktop.Views.Pages"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
@@ -17,9 +16,6 @@
     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
     ScrollViewer.CanContentScroll="False"
     mc:Ignorable="d">
-    <Page.Resources>
-        <helpers:EnumToBooleanConverter x:Key="EnumToBooleanConverter" />
-    </Page.Resources>
     <Grid ClipToBounds="True">
         <Grid.RowDefinitions>
             <RowDefinition Height="*" />
@@ -39,15 +35,9 @@
                     <ui:CardControl.Header>
                         <StackPanel>
                             <ui:TextBlock
-                                Margin="0"
                                 FontTypography="BodyStrong"
                                 Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                                Text="Choose your mode"
-                                TextWrapping="WrapWithOverflow" />
-                            <ui:TextBlock
-                                Appearance="Secondary"
-                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                Text="Change the colors that appear in Window"
+                                Text="Appearance"
                                 TextWrapping="WrapWithOverflow" />
                         </StackPanel>
                     </ui:CardControl.Header>
@@ -84,19 +74,16 @@
                         <ui:CardControl.Header>
                             <StackPanel>
                                 <ui:TextBlock
-                                    Margin="0"
                                     FontTypography="BodyStrong"
                                     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                     Text="Server Port"
                                     TextWrapping="WrapWithOverflow" />
                                 <ui:TextBlock
-                                    Margin="0,5,0,0"
                                     Appearance="Secondary"
                                     Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                     Text="Change which port does the server to communicate to clients."
                                     TextWrapping="WrapWithOverflow" />
                                 <ui:TextBlock
-                                    Margin="0,5,0,0"
                                     Appearance="Secondary"
                                     Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                     Text="This option can't change discovery port."
@@ -105,8 +92,6 @@
                         </ui:CardControl.Header>
                         <ui:NumberBox
                             Width="200"
-                            Maximum="65535"
-                            Minimum="1024"
                             PlaceholderText="1024 - 65535"
                             Value="{Binding ViewModel.Port, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                     </ui:CardControl>
@@ -119,19 +104,16 @@
                         <ui:CardControl.Header>
                             <StackPanel>
                                 <ui:TextBlock
-                                    Margin="0"
                                     FontTypography="BodyStrong"
                                     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                     Text="Polling Rate"
                                     TextWrapping="WrapWithOverflow" />
                                 <ui:TextBlock
-                                    Margin="0,5,0,0"
                                     Appearance="Secondary"
                                     Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                     Text="Adjust how frequent does Ctrlctrl updates the controller"
                                     TextWrapping="WrapWithOverflow" />
                                 <ui:TextBlock
-                                    Margin="0,5,0,0"
                                     Appearance="Secondary"
                                     Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                     Text="Extremely high polling rate may use more CPU with little to no improvement."
@@ -140,8 +122,6 @@
                         </ui:CardControl.Header>
                         <ui:NumberBox
                             Width="200"
-                            Maximum="1000"
-                            Minimum="125"
                             PlaceholderText="125 - 1000"
                             Value="{Binding ViewModel.PollingRate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                     </ui:CardControl>
@@ -153,13 +133,11 @@
                         <ui:CardControl.Header>
                             <StackPanel>
                                 <ui:TextBlock
-                                    Margin="0"
                                     FontTypography="BodyStrong"
                                     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                     Text="Community Api"
                                     TextWrapping="WrapWithOverflow" />
                                 <ui:TextBlock
-                                    Margin="0,5,0,0"
                                     Appearance="Secondary"
                                     Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                     Text="Customize server for accessing community-built profiles."
@@ -179,7 +157,6 @@
                         <ui:CardControl.Header>
                             <StackPanel>
                                 <ui:TextBlock
-                                    Margin="0"
                                     FontTypography="BodyStrong"
                                     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                     Text="Display Name"
@@ -200,7 +177,11 @@
             </StackPanel>
 
         </ScrollViewer>
-
+        <ui:SnackbarPresenter
+            x:Name="SnackbarPresenter"
+            Grid.Row="0"
+            Margin="0,0,0,-15"
+            VerticalAlignment="Bottom" />
         <StackPanel
             Grid.Row="1"
             HorizontalAlignment="Right"
@@ -209,13 +190,12 @@
             <ui:Button
                 Width="130"
                 Height="32"
-                Margin="0,15,10,10"
+                Margin="0,10,10,10"
+                Padding="0"
                 Appearance="Primary"
-                Background="{DynamicResource AccentFillColorDefaultBrush}"
-                ClickMode="Press"
-                Command="{Binding ViewModel.SaveSettingsCommand}"
-                Content="Apply"
-                Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+                Command="{Binding ViewModel.SaveSettingsCommand}">
+                <ui:TextBlock Margin="0,-3,0,0" Text="Apply" />
+            </ui:Button>
         </StackPanel>
     </Grid>
 
