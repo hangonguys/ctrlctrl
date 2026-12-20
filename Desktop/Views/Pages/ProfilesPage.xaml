@@ -18,12 +18,11 @@
     ScrollViewer.CanContentScroll="False"
     mc:Ignorable="d">
     <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
-        <controls:ProfileEditable Margin="12" ProfileDefinition="{Binding ViewModel.TestProfile}" />
+        <ui:Button
+            Appearance="Primary"
+            Command="{Binding ViewModel.CreateDialogCommand}"
+            Content="Create"
+            Icon="{ui:SymbolIcon Symbol=Add20,
+                                 FontSize=20}" />
     </Grid>
 </Page>
