@@ -7,7 +7,7 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 
-namespace Desktop.Views.Controls
+namespace Desktop.Controls
 {
     [DependencyProperty<ProfileDefinition>("ProfileDefinition")]
     [DependencyProperty<bool>("IsEditable", DefaultValue = false)]

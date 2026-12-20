@@ -1,5 +1,5 @@
 ﻿using Desktop.Models;
-using Desktop.Views.Controls;
+using Desktop.Controls;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Nefarius.ViGEm.Client.Targets.Xbox360;

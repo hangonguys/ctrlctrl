@@ -2,7 +2,7 @@
 using Desktop.Models;
 using System.Windows.Controls;
 
-namespace Desktop.Views.Controls
+namespace Desktop.Controls
 {
     [DependencyProperty<ProfileDefinition>("ProfileDefinition")]
     [DependencyProperty<bool>("IsEditable", DefaultValue = false)]
