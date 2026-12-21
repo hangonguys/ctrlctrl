@@ -194,7 +194,7 @@
                 Padding="0"
                 Appearance="Primary"
                 Command="{Binding ViewModel.SaveSettingsCommand}">
-                <ui:TextBlock Margin="0,-3,0,0" Text="Apply" />
+                <ui:TextBlock Text="Apply" />
             </ui:Button>
         </StackPanel>
     </Grid>
