@@ -58,6 +58,8 @@ namespace Desktop.Models
         public void SaveAndNotify()
         {
             Save();
+            if (_messenger != null)
+                Load(_messenger);
             Notify();
         }
 
