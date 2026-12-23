@@ -1,53 +1,72 @@
-﻿using Desktop.Views.Windows;
+﻿using Desktop.Helpers;
+using Desktop.Models;
+using Desktop.Views.Windows;
 using Microsoft.Extensions.Hosting;
+using System.ComponentModel;
 using Wpf.Ui;
+using Wpf.Ui.Appearance;
 
 namespace Desktop.Services
 {
-    /// <summary>
-    /// Managed host of the application.
-    /// </summary>
-    public class ApplicationHostService : IHostedService
+    public class ApplicationHostService(IServiceProvider serviceProvider, ServiceSettings serviceSettings) : IHostedService
     {
-        private readonly IServiceProvider _serviceProvider;
+        private INavigationWindow? _mainWindow;
+        private ThemeOption? _themeCache;
 
-        private INavigationWindow _navigationWindow;
-
-        public ApplicationHostService(IServiceProvider serviceProvider)
-        {
-            _serviceProvider = serviceProvider;
-        }
-
-        /// <summary>
-        /// Triggered when the application host is ready to start the service.
-        /// </summary>
-        /// <param name="cancellationToken">Indicates that the start process has been aborted.</param>
         public async Task StartAsync(CancellationToken cancellationToken)
         {
+            serviceSettings.PropertyChanged += OnSettingsPropertyChanged;
             await HandleActivationAsync();
         }
 
-        /// <summary>
-        /// Triggered when the application host is performing a graceful shutdown.
-        /// </summary>
-        /// <param name="cancellationToken">Indicates that the shutdown process should no longer be graceful.</param>
         public async Task StopAsync(CancellationToken cancellationToken)
         {
+            serviceSettings.PropertyChanged -= OnSettingsPropertyChanged;
             await Task.CompletedTask;
         }
 
-        /// <summary>
-        /// Creates main window during activation.
-        /// </summary>
+        private void OnSettingsPropertyChanged(object? _1, PropertyChangedEventArgs _2) => ResyncTheme();
+
+        private void ResyncTheme() => Application.Current.Dispatcher.Invoke(() =>
+        {
+            if (_mainWindow is not Window window)
+                return;
+
+            if (_themeCache == serviceSettings.Appearance)
+                return;
+
+            switch (serviceSettings.Appearance)
+            {
+                case ThemeOption.System:
+                    ApplicationThemeManager.ApplySystemTheme();
+                    SystemThemeWatcher.Watch(window);
+                    break;
+                case ThemeOption.Light:
+                    if (window.IsLoaded)
+                        SystemThemeWatcher.UnWatch(window);
+                    ApplicationThemeManager.Apply(ApplicationTheme.Light);
+                    break;
+                case ThemeOption.Dark:
+                    if (window.IsLoaded)
+                        SystemThemeWatcher.UnWatch(window);
+                    ApplicationThemeManager.Apply(ApplicationTheme.Dark);
+                    break;
+            }
+
+            _themeCache = serviceSettings.Appearance;
+        });
+
         private async Task HandleActivationAsync()
         {
-            await Application.Current.Dispatcher.InvokeAsync(() =>
+            await Application.Current.Dispatcher.InvokeAsync(async () =>
             {
                 if (!Application.Current.Windows.OfType<MainWindow>().Any())
                 {
-                    _navigationWindow = (INavigationWindow)_serviceProvider.GetService(typeof(INavigationWindow))!;
-                    _navigationWindow.ShowWindow();
-                    _navigationWindow.Navigate(typeof(Views.Pages.DashboardPage));
+                    _mainWindow = (INavigationWindow)serviceProvider.GetService(typeof(INavigationWindow))!;
+
+                    ResyncTheme();
+                    _mainWindow.ShowWindow();
+                    _mainWindow.Navigate(typeof(Views.Pages.DashboardPage));
                 }
             });
         }
