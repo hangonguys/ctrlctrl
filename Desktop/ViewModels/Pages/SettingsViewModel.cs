@@ -25,7 +25,7 @@ namespace Desktop.ViewModels.Pages
         public partial string CommunityApi { get; set; }
 
         [ObservableProperty]
-        public partial ApplicationTheme CurrentTheme { get; set; } = ApplicationTheme.Unknown;
+        public partial ApplicationTheme Appearence { get; set; }
 
         private readonly ServiceSettings _serviceSettings;
 
@@ -48,7 +48,7 @@ namespace Desktop.ViewModels.Pages
 
         private void PopulateViewModel()
         {
-            CurrentTheme = ApplicationThemeManager.GetAppTheme();
+            Appearence = _serviceSettings.Appearence;
             PollingRate = _serviceSettings.PollingRate;
             Port = _serviceSettings.Port;
             DisplayName = _serviceSettings.DisplayName;
@@ -126,20 +126,20 @@ namespace Desktop.ViewModels.Pages
             switch (parameter)
             {
                 case "theme_light":
-                    if (CurrentTheme == ApplicationTheme.Light)
+                    if (Appearence == ApplicationTheme.Light)
                         break;
 
                     ApplicationThemeManager.Apply(ApplicationTheme.Light);
-                    CurrentTheme = ApplicationTheme.Light;
+                    Appearence = ApplicationTheme.Light;
 
                     break;
 
                 default:
-                    if (CurrentTheme == ApplicationTheme.Dark)
+                    if (Appearence == ApplicationTheme.Dark)
                         break;
 
                     ApplicationThemeManager.Apply(ApplicationTheme.Dark);
-                    CurrentTheme = ApplicationTheme.Dark;
+                    Appearence = ApplicationTheme.Dark;
 
                     break;
             }
