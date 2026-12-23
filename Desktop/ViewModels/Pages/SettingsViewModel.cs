@@ -111,6 +111,7 @@ namespace Desktop.ViewModels.Pages
             _serviceSettings.CommunityApi = communityApi!;
             _serviceSettings.PollingRate = PollingRate;
             _serviceSettings.Port = Port;
+            _serviceSettings.Appearence = Appearence;
             _serviceSettings.SaveAndNotify();
 
             SnackbarService.Show(
