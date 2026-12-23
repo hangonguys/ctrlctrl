@@ -21,8 +21,6 @@ namespace Desktop.Views.Windows
             ViewModel = viewModel;
             DataContext = this;
 
-            SystemThemeWatcher.Watch(this);
-
             InitializeComponent();
             SetPageService(navigationViewPageProvider);
 
