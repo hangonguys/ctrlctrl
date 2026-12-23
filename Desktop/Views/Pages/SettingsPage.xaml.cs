@@ -1,4 +1,5 @@
 ﻿using Desktop.ViewModels.Pages;
+using System.Windows.Controls;
 using Wpf.Ui.Abstractions.Controls;
 
 namespace Desktop.Views.Pages
@@ -13,6 +14,7 @@ namespace Desktop.Views.Pages
             DataContext = this;
 
             InitializeComponent();
+            ViewModel.SnackbarService.SetSnackbarPresenter(SnackbarPresenter);
         }
     }
 }

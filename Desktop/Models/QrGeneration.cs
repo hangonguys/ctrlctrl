@@ -44,6 +44,6 @@ namespace Desktop.Models
         private string MakeConnectionString() =>
             $"{ToBase64(_serviceSettings.DisplayName)}|{ToBase64($"{_localIpService.LocalEndpoint}:{_serviceSettings.Port}")}";
 
-        private static string ToBase64(string text) => Convert.ToBase64String(Encoding.UTF8.GetBytes(text));
+        private static string ToBase64(string text) => Convert.ToBase64String(Encoding.UTF8.GetBytes(text ?? ""));
     }
 }
