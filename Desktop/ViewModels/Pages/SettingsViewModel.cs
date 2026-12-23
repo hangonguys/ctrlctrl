@@ -1,4 +1,5 @@
-﻿using Desktop.Models;
+﻿using Desktop.Helpers;
+using Desktop.Models;
 using System.Text;
 using Wpf.Ui;
 using Wpf.Ui.Abstractions.Controls;
@@ -25,7 +26,7 @@ namespace Desktop.ViewModels.Pages
         public partial string CommunityApi { get; set; }
 
         [ObservableProperty]
-        public partial ThemeOption Appearence { get; set; }
+        public partial ThemeOption Appearance { get; set; }
 
         private readonly ServiceSettings _serviceSettings;
 
@@ -48,7 +49,7 @@ namespace Desktop.ViewModels.Pages
 
         private void PopulateViewModel()
         {
-            Appearence = (ThemeOption)_serviceSettings.Appearence;
+            Appearance = _serviceSettings.Appearance;
             PollingRate = _serviceSettings.PollingRate;
             Port = _serviceSettings.Port;
             DisplayName = _serviceSettings.DisplayName;
@@ -111,7 +112,6 @@ namespace Desktop.ViewModels.Pages
             _serviceSettings.CommunityApi = communityApi!;
             _serviceSettings.PollingRate = PollingRate;
             _serviceSettings.Port = Port;
-            _serviceSettings.Appearence = (ApplicationTheme)Appearence;
             _serviceSettings.SaveAndNotify();
 
             SnackbarService.Show(
@@ -121,43 +121,16 @@ namespace Desktop.ViewModels.Pages
             PopulateViewModel();
         }
 
-        public enum ThemeOption
-        {
-            System = ApplicationTheme.Unknown, 
-            Dark = ApplicationTheme.Dark, 
-            Light = ApplicationTheme.Light 
-        }
-
         [RelayCommand]
         private void OnChangeTheme(string parameter)
         {
-            switch (parameter)
+            Appearance = parameter switch
             {
-                case "theme_light":
-                    if (Appearence == ThemeOption.Light)
-                        break;
-
-                    ApplicationThemeManager.Apply(ApplicationTheme.Light);
-                    Appearence = ThemeOption.Light;
-
-                    break;
-                case "theme_dark":
-                    if (Appearence == ThemeOption.Dark)
-                        return;
-                    ApplicationThemeManager.Apply(ApplicationTheme.Dark);
-                    Appearence = ThemeOption.Dark;
-
-                    break;
-
-                default:
-                    if (Appearence == ThemeOption.System)
-                        return;
-
-                    ApplicationThemeManager.ApplySystemTheme();
-                    Appearence = ThemeOption.System;
-                    break;
-
-            }
+                "theme_light" => ThemeOption.Light,
+                "theme_dark" => ThemeOption.Dark,
+                _ => ThemeOption.System,
+            };
+            _serviceSettings.Appearance = Appearance;
             _serviceSettings.Save();
         }
     }

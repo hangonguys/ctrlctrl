@@ -41,7 +41,7 @@
                                 TextWrapping="WrapWithOverflow" />
                         </StackPanel>
                     </ui:CardControl.Header>
-                    <ui:DropDownButton Width="100" Content="{Binding ViewModel.Appearence}">
+                    <ui:DropDownButton Width="100" Content="{Binding ViewModel.Appearance}">
 
                         <ui:DropDownButton.Flyout>
                             <ContextMenu>
