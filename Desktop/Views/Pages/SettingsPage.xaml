@@ -47,6 +47,10 @@
                             <ContextMenu>
                                 <MenuItem
                                     Command="{Binding ViewModel.ChangeThemeCommand}"
+                                    CommandParameter="theme_system"
+                                    Header="System" />
+                                <MenuItem
+                                    Command="{Binding ViewModel.ChangeThemeCommand}"
                                     CommandParameter="theme_light"
                                     Header="Light" />
 
