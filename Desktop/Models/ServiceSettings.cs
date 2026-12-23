@@ -1,15 +1,15 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
+using Desktop.Helpers;
 using Desktop.Helpers.Messages;
 using System.IO;
 using System.Text.Json;
-using Wpf.Ui.Appearance;
 
 namespace Desktop.Models
 {
     public partial class ServiceSettings : ObservableObject
     {
         [ObservableProperty]
-        public partial ApplicationTheme Appearence { get; set; } = ApplicationTheme.Unknown;
+        public partial ThemeOption Appearance { get; set; } = ThemeOption.System;
 
         [ObservableProperty]
         public partial string DisplayName { get; set; } = Environment.MachineName;
