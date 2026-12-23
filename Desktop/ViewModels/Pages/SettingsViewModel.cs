@@ -3,7 +3,7 @@ using Desktop.Models;
 using System.Text;
 using Wpf.Ui;
 using Wpf.Ui.Abstractions.Controls;
-using Wpf.Ui.Appearance;
+using Wpf.Ui.Controls;
 
 namespace Desktop.ViewModels.Pages
 {
@@ -65,46 +65,30 @@ namespace Desktop.ViewModels.Pages
 
 
         [RelayCommand(CanExecute = nameof(CanApply))]
-        public void SaveSettings()
+        public async Task SaveSettings()
         {
             var errors = new StringBuilder();
-            int duration = 0;
 
             if (PollingRate < 125 || PollingRate > 1000)
-            {
                 errors.AppendLine("• Polling rate must be between 125 and 1000.");
-                duration++;
-            }
 
             if (Port < 1024 || Port > 65535)
-            {
                 errors.AppendLine("• Port must be between 1024 and 65535.");
-                duration++;
-            }
 
             if (string.IsNullOrWhiteSpace(DisplayName))
-            {
                 errors.AppendLine("• Display name can't be empty.");
-                duration++;
-            }
 
             if (Encoding.UTF8.GetByteCount(DisplayName) >= 255)
-            {
                 errors.AppendLine("• Display name is too heavy to transport >:3");
-                duration++;
-            }
 
             if (!Uri.TryCreate(CommunityApi, UriKind.Absolute, out Uri? communityApi))
-            {
                 errors.AppendLine("• Community API must be a valid URL.");
-                duration++;
-            }
 
             if (errors.Length > 0)
             {
                 SnackbarService.Show(
-                    "Invalid settings", errors.ToString().TrimEnd(), Wpf.Ui.Controls.ControlAppearance.Danger,
-                    new Wpf.Ui.Controls.SymbolIcon(Wpf.Ui.Controls.SymbolRegular.ErrorCircle24), TimeSpan.FromSeconds(duration));
+                    "Invalid settings", errors.ToString().TrimEnd(), ControlAppearance.Danger,
+                    new SymbolIcon(SymbolRegular.ErrorCircle24), TimeSpan.MaxValue);
                 return;
             }
 
@@ -114,9 +98,12 @@ namespace Desktop.ViewModels.Pages
             _serviceSettings.Port = Port;
             _serviceSettings.SaveAndNotify();
 
+            if (SnackbarService.GetSnackbarPresenter() is SnackbarPresenter presenter)
+                await presenter.HideCurrent();
+
             SnackbarService.Show(
-                "Settings applied", "Your changes have been saved.", Wpf.Ui.Controls.ControlAppearance.Success,
-                new Wpf.Ui.Controls.SymbolIcon(Wpf.Ui.Controls.SymbolRegular.CheckmarkCircle24), TimeSpan.FromSeconds(3));
+                "Settings applied", "Your changes have been saved.", ControlAppearance.Success,
+                new SymbolIcon(SymbolRegular.CheckmarkCircle24), TimeSpan.FromSeconds(3));
 
             PopulateViewModel();
         }
