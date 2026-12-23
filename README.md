@@ -18,7 +18,7 @@ Boom, ~xPalm~ Ctrlctrl was born as a middle-man between devices and **viGEm** to
 - **Plug-and-play**: Hosts will show up on clients in the same network via multicast discovery.
 - **Simple protocol**: Make your own custom controller interface with literally anything. (ESP32, Pico W, another computer,...)
 - **Profile-based** (phone clients only, duh): Customize the client's buttons, joysticks positions, behavior; auto switch based on current active game.
-- **Community API**: Post your, save other profile layouts to not have to setup from scratch for every game!
+- **Community API**: Post yours, save others profile layouts to not have to setup from scratch for every game!
 
 # Technical
 
