@@ -1,5 +1,6 @@
-﻿using Desktop.Models;
-using Desktop.Controls;
+﻿using Desktop.Controls;
+using Desktop.Models;
+using Desktop.Views.Pages;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Nefarius.ViGEm.Client.Targets.Xbox360;
@@ -7,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Windows.Data;
 using System.Windows.Media;
 using Wpf.Ui;
+using Wpf.Ui.Controls;
 
 namespace Desktop.ViewModels.Pages
 {
@@ -28,14 +30,14 @@ namespace Desktop.ViewModels.Pages
         [ObservableProperty]
         public partial ProfileDefinition? CreateProfilePreview { get; set; }
 
-        [ObservableProperty]
-        public partial double CreateProfileWidth { get; set; } = 2340;
+        private readonly INavigationService _navigationService;
+        private readonly ProfileEditorViewModel _profileEditorViewModel;
 
-        [ObservableProperty]
-        public partial double CreateProfileHeight { get; set; } = 1080;
-
-        public ProfilesViewModel(IDbContextFactory<StoreContext> store)
+        public ProfilesViewModel(IDbContextFactory<StoreContext> store, ProfileEditorViewModel profileEditorViewModel, INavigationService navigationService)
         {
+            _profileEditorViewModel = profileEditorViewModel;
+            _navigationService = navigationService;
+
             Task.Run(async () =>
             {
                 var smth = await store.CreateDbContextAsync();
@@ -68,7 +70,15 @@ namespace Desktop.ViewModels.Pages
                 Mode = BindingMode.OneWay,
             });
 
-            await dialog.ShowAsync();
+            var result = await dialog.ShowAsync();
+
+            if (result != ContentDialogResult.Primary)
+                return;
+
+            _profileEditorViewModel.Reset();
+            _profileEditorViewModel.Profile = CreateProfilePreview;
+
+            _navigationService.NavigateWithHierarchy(typeof(ProfileEditorPage));
         }
     }
 }
