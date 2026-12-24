@@ -23,9 +23,13 @@
     <ui:ContentDialog.Resources>
         <Style BasedOn="{StaticResource {x:Type ui:ContentDialog}}" TargetType="{x:Type local:CustomProfileDialog}" />
     </ui:ContentDialog.Resources>
+
     <i:Interaction.Triggers>
         <i:EventTrigger EventName="Loaded">
             <i:InvokeCommandAction Command="{Binding InitializeInputsCommand, RelativeSource={RelativeSource AncestorType=ui:ContentDialog}}" />
+        </i:EventTrigger>
+        <i:EventTrigger EventName="ButtonClicked">
+            <i:InvokeCommandAction Command="{Binding SyncToProfileCommand, RelativeSource={RelativeSource AncestorType=ui:ContentDialog}}" />
         </i:EventTrigger>
     </i:Interaction.Triggers>
 
@@ -42,7 +46,7 @@
             </Grid.RowDefinitions>
 
             <Grid Grid.Row="0">
-                <local:ProfileViewport IsEditable="False" ProfileDefinition="{Binding Profile, RelativeSource={RelativeSource AncestorType=ui:ContentDialog}}" />
+                <local:ProfileViewport IsEditable="False" Profile="{Binding Profile, RelativeSource={RelativeSource AncestorType=ui:ContentDialog}}" />
             </Grid>
 
             <Grid Grid.Row="1" Margin="0,0,0,8">

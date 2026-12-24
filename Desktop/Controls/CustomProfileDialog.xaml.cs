@@ -26,6 +26,7 @@ namespace Desktop.Controls
             InputHeight = Profile.Height;
         }
 
+        [RelayCommand]
         private void SyncToProfile() => Application.Current.Dispatcher.Invoke(() =>
         {
             if (Profile is null) return;
