@@ -60,99 +60,127 @@
         </controls:ProfileViewport>
 
         <DockPanel LastChildFill="False">
-            <ui:Card
+            <ui:CardControl
                 Margin="16,16"
                 Padding="2"
                 HorizontalAlignment="Left"
+                CornerRadius="8"
                 DockPanel.Dock="Top">
-                <Menu>
-                    <ui:MenuItem
-                        FontWeight="SemiBold"
-                        Header="{Binding Profile.ProfileName}"
-                        Icon="{ui:SymbolIcon Symbol=SlideLayout24,
-                                             FontSize=20}" />
-                    <ui:MenuItem Icon="{ui:SymbolIcon Symbol=Ruler16, FontSize=20}">
-                        <ui:MenuItem.Header>
-                            <MultiBinding Converter="{StaticResource DimensionBindingConverter}">
-                                <Binding Path="Profile.Width" />
-                                <Binding Path="Profile.Height" />
-                            </MultiBinding>
-                        </ui:MenuItem.Header>
-                    </ui:MenuItem>
-                </Menu>
-            </ui:Card>
+                <ui:CardControl.Header>
+                    <Menu>
+                        <ui:MenuItem
+                            FontWeight="SemiBold"
+                            Header="{Binding Profile.ProfileName}"
+                            Icon="{ui:SymbolIcon Symbol=SlideLayout24,
+                                                 FontSize=20}" />
 
-            <ui:Card
+                        <Separator Margin="2,4" />
+
+                        <ui:MenuItem Icon="{ui:SymbolIcon Symbol=Ruler16, FontSize=20}">
+                            <ui:MenuItem.Header>
+                                <MultiBinding Converter="{StaticResource DimensionBindingConverter}">
+                                    <Binding Path="Profile.Width" />
+                                    <Binding Path="Profile.Height" />
+                                </MultiBinding>
+                            </ui:MenuItem.Header>
+                        </ui:MenuItem>
+
+                        <ui:MenuItem
+                            FontWeight="SemiBold"
+                            Header="Manage activation"
+                            Icon="{ui:SymbolIcon Symbol=Eye12,
+                                                 FontSize=20}" />
+                        <ui:MenuItem
+                            FontWeight="SemiBold"
+                            Header="Live Preview"
+                            Icon="{ui:SymbolIcon Symbol=Live24,
+                                                 FontSize=20}" />
+                    </Menu>
+                </ui:CardControl.Header>
+            </ui:CardControl>
+
+            <ui:CardControl
                 Margin="16,16"
                 Padding="8"
                 HorizontalAlignment="Center"
+                CornerRadius="8"
                 DockPanel.Dock="Bottom">
-                <StackPanel Orientation="Horizontal">
-                    <StackPanel.Resources>
-                        <Style BasedOn="{StaticResource {x:Type ui:DropDownButton}}" TargetType="ui:DropDownButton">
-                            <Setter Property="Appearance" Value="Transparent" />
-                            <Setter Property="BorderBrush" Value="Transparent" />
-                            <Setter Property="Margin" Value="4,0" />
-                        </Style>
-                    </StackPanel.Resources>
+                <ui:CardControl.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel.Resources>
+                            <Style BasedOn="{StaticResource {x:Type ui:DropDownButton}}" TargetType="ui:DropDownButton">
+                                <Setter Property="Appearance" Value="Transparent" />
+                                <Setter Property="BorderBrush" Value="Transparent" />
+                            </Style>
+                        </StackPanel.Resources>
 
-                    <ui:DropDownButton Icon="{res:XboxIconMarkup Symbol=XboxButtonA, FontSize=38}" ToolTip="Face buttons">
-                        <ui:DropDownButton.Flyout>
-                            <ContextMenu Placement="Top">
-                                <MenuItem Header="A" Icon="{res:XboxIconMarkup Symbol=XboxButtonA, FontSize=38}" />
-                                <MenuItem Header="B" Icon="{res:XboxIconMarkup Symbol=XboxButtonB, FontSize=38}" />
-                                <MenuItem Header="X" Icon="{res:XboxIconMarkup Symbol=XboxButtonX, FontSize=38}" />
-                                <MenuItem Header="Y" Icon="{res:XboxIconMarkup Symbol=XboxButtonY, FontSize=38}" />
+                        <ui:DropDownButton Icon="{res:XboxIconMarkup Symbol=XboxButtonA, FontSize=38}" ToolTip="Buttons">
+                            <ui:DropDownButton.Flyout>
+                                <ContextMenu Placement="Top">
+                                    <MenuItem Header="A" Icon="{res:XboxIconMarkup Symbol=XboxButtonA, FontSize=38}" />
+                                    <MenuItem Header="B" Icon="{res:XboxIconMarkup Symbol=XboxButtonB, FontSize=38}" />
+                                    <MenuItem Header="X" Icon="{res:XboxIconMarkup Symbol=XboxButtonX, FontSize=38}" />
+                                    <MenuItem Header="Y" Icon="{res:XboxIconMarkup Symbol=XboxButtonY, FontSize=38}" />
 
-                                <Separator />
+                                    <Separator Margin="4,2" />
 
-                                <MenuItem Header="Start" Icon="{res:XboxIconMarkup Symbol=XboxButtonStart, FontSize=38}" />
-                                <MenuItem Header="Back" Icon="{res:XboxIconMarkup Symbol=XboxButtonBack, FontSize=38}" />
-                                <MenuItem Header="Guide" Icon="{res:XboxIconMarkup Symbol=XboxGuide, FontSize=38}" />
+                                    <MenuItem Header="Start" Icon="{res:XboxIconMarkup Symbol=XboxButtonStart, FontSize=38}" />
+                                    <MenuItem Header="Back" Icon="{res:XboxIconMarkup Symbol=XboxButtonBack, FontSize=38}" />
+                                    <MenuItem Header="Guide" Icon="{res:XboxIconMarkup Symbol=XboxGuide, FontSize=38}" />
 
-                                <Separator />
+                                    <Separator Margin="4,2" />
 
-                                <MenuItem Header="Left Shoulder" Icon="{res:XboxIconMarkup Symbol=XboxLb, FontSize=38}" />
-                                <MenuItem Header="Right Shoulder" Icon="{res:XboxIconMarkup Symbol=XboxRb, FontSize=38}" />
-                            </ContextMenu>
-                        </ui:DropDownButton.Flyout>
-                    </ui:DropDownButton>
+                                    <MenuItem Header="Left Shoulder" Icon="{res:XboxIconMarkup Symbol=XboxLb, FontSize=38}" />
+                                    <MenuItem Header="Right Shoulder" Icon="{res:XboxIconMarkup Symbol=XboxRb, FontSize=38}" />
+                                </ContextMenu>
+                            </ui:DropDownButton.Flyout>
+                        </ui:DropDownButton>
 
-                    <ui:DropDownButton Icon="{res:XboxIconMarkup Symbol=XboxLt, FontSize=38}" ToolTip="Triggers">
-                        <ui:DropDownButton.Flyout>
-                            <ContextMenu Placement="Top">
-                                <MenuItem Header="Left Trigger" Icon="{res:XboxIconMarkup Symbol=XboxLt, FontSize=38}" />
-                                <MenuItem Header="Right Trigger" Icon="{res:XboxIconMarkup Symbol=XboxRt, FontSize=38}" />
-                            </ContextMenu>
-                        </ui:DropDownButton.Flyout>
-                    </ui:DropDownButton>
+                        <ui:DropDownButton
+                            Margin="4,0"
+                            Icon="{res:XboxIconMarkup Symbol=XboxLt,
+                                                      FontSize=38}"
+                            ToolTip="Triggers">
+                            <ui:DropDownButton.Flyout>
+                                <ContextMenu Placement="Top">
+                                    <MenuItem Header="Left Trigger" Icon="{res:XboxIconMarkup Symbol=XboxLt, FontSize=38}" />
+                                    <MenuItem Header="Right Trigger" Icon="{res:XboxIconMarkup Symbol=XboxRt, FontSize=38}" />
+                                </ContextMenu>
+                            </ui:DropDownButton.Flyout>
+                        </ui:DropDownButton>
 
-                    <ui:DropDownButton Icon="{res:XboxIconMarkup Symbol=XboxDpadUpOutline, FontSize=38}" ToolTip="D-Pad">
-                        <ui:DropDownButton.Flyout>
-                            <ContextMenu Placement="Top">
-                                <MenuItem Header="D-Pad Up" Icon="{res:XboxIconMarkup Symbol=XboxDpadUpOutline, FontSize=38}" />
-                                <MenuItem Header="D-Pad Down" Icon="{res:XboxIconMarkup Symbol=XboxDpadDownOutline, FontSize=38}" />
-                                <MenuItem Header="D-Pad Left" Icon="{res:XboxIconMarkup Symbol=XboxDpadLeftOutline, FontSize=38}" />
-                                <MenuItem Header="D-Pad Right" Icon="{res:XboxIconMarkup Symbol=XboxDpadRightOutline, FontSize=38}" />
-                            </ContextMenu>
-                        </ui:DropDownButton.Flyout>
-                    </ui:DropDownButton>
+                        <ui:DropDownButton
+                            Margin="4,0"
+                            Icon="{res:XboxIconMarkup Symbol=XboxDpadUpOutline,
+                                                      FontSize=38}"
+                            ToolTip="D-Pad">
+                            <ui:DropDownButton.Flyout>
+                                <ContextMenu Placement="Top">
+                                    <MenuItem Header="D-Pad Up" Icon="{res:XboxIconMarkup Symbol=XboxDpadUpOutline, FontSize=38}" />
+                                    <MenuItem Header="D-Pad Down" Icon="{res:XboxIconMarkup Symbol=XboxDpadDownOutline, FontSize=38}" />
+                                    <MenuItem Header="D-Pad Left" Icon="{res:XboxIconMarkup Symbol=XboxDpadLeftOutline, FontSize=38}" />
+                                    <MenuItem Header="D-Pad Right" Icon="{res:XboxIconMarkup Symbol=XboxDpadRightOutline, FontSize=38}" />
+                                </ContextMenu>
+                            </ui:DropDownButton.Flyout>
+                        </ui:DropDownButton>
 
-                    <ui:DropDownButton Icon="{res:XboxIconMarkup Symbol=XboxStickL, FontSize=38}" ToolTip="Joysticks">
-                        <ui:DropDownButton.Flyout>
-                            <ContextMenu Placement="Top">
-                                <MenuItem Header="Left Joystick" Icon="{res:XboxIconMarkup Symbol=XboxStickL, FontSize=38}" />
-                                <MenuItem Header="Right Joystick" Icon="{res:XboxIconMarkup Symbol=XboxStickR, FontSize=38}" />
+                        <ui:DropDownButton Icon="{res:XboxIconMarkup Symbol=XboxStickL, FontSize=38}" ToolTip="Joysticks">
+                            <ui:DropDownButton.Flyout>
+                                <ContextMenu Placement="Top">
+                                    <MenuItem Header="Left Joystick" Icon="{res:XboxIconMarkup Symbol=XboxStickL, FontSize=38}" />
+                                    <MenuItem Header="Right Joystick" Icon="{res:XboxIconMarkup Symbol=XboxStickR, FontSize=38}" />
 
-                                <Separator />
+                                    <Separator Margin="4,2" />
 
-                                <MenuItem Header="Left Thumb" Icon="{res:XboxIconMarkup Symbol=XboxStickLPress, FontSize=38}" />
-                                <MenuItem Header="Right Thumb" Icon="{res:XboxIconMarkup Symbol=XboxStickRPress, FontSize=38}" />
-                            </ContextMenu>
-                        </ui:DropDownButton.Flyout>
-                    </ui:DropDownButton>
-                </StackPanel>
-            </ui:Card>
+                                    <MenuItem Header="Left Thumb" Icon="{res:XboxIconMarkup Symbol=XboxStickLPress, FontSize=38}" />
+                                    <MenuItem Header="Right Thumb" Icon="{res:XboxIconMarkup Symbol=XboxStickRPress, FontSize=38}" />
+                                </ContextMenu>
+                            </ui:DropDownButton.Flyout>
+                        </ui:DropDownButton>
+                    </StackPanel>
+                </ui:CardControl.Header>
+
+            </ui:CardControl>
         </DockPanel>
 
     </Grid>
