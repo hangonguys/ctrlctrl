@@ -6,7 +6,7 @@ namespace Desktop.ViewModels.Pages
     public partial class ProfileEditorViewModel : ObservableObject
     {
         [ObservableProperty]
-        public partial Cursor EditorCursor { get; set; } = Cursors.Arrow;
+        public partial Cursor EditorCursor { get; set; } = Cursors.Cross;
 
         [ObservableProperty]
         public partial double Scale { get; set; } = 1;
@@ -19,5 +19,14 @@ namespace Desktop.ViewModels.Pages
 
         [ObservableProperty]
         public partial ProfileDefinition? Profile { get; set; }
+
+        public void Reset()
+        {
+            EditorCursor = Cursors.Cross;
+            Scale = 1;
+            OffsetX = 0;
+            OffsetY = 0;
+            Profile = null;
+        }
     }
 }
