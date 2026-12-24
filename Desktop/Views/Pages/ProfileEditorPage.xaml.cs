@@ -3,7 +3,7 @@ using System.Windows.Controls;
 
 namespace Desktop.Views.Pages
 {
-    public partial class ProfileEditorPage : Page, INavigationGuard
+    public partial class ProfileEditorPage : Page
     {
         public ProfileEditorViewModel? ViewModel => DataContext as ProfileEditorViewModel;
 

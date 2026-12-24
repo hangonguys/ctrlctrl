@@ -2,7 +2,6 @@
 using System.ComponentModel;
 using Wpf.Ui;
 using Wpf.Ui.Abstractions;
-using Wpf.Ui.Appearance;
 using Wpf.Ui.Controls;
 
 namespace Desktop.Views.Windows

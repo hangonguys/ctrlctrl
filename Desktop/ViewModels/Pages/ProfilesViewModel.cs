@@ -31,11 +31,9 @@ namespace Desktop.ViewModels.Pages
         public partial ProfileDefinition? CreateProfilePreview { get; set; }
 
         private readonly INavigationService _navigationService;
-        private readonly ProfileEditorViewModel _profileEditorViewModel;
 
-        public ProfilesViewModel(IDbContextFactory<StoreContext> store, ProfileEditorViewModel profileEditorViewModel, INavigationService navigationService)
+        public ProfilesViewModel(IDbContextFactory<StoreContext> store, INavigationService navigationService)
         {
-            _profileEditorViewModel = profileEditorViewModel;
             _navigationService = navigationService;
 
             Task.Run(async () =>
@@ -75,10 +73,12 @@ namespace Desktop.ViewModels.Pages
             if (result != ContentDialogResult.Primary)
                 return;
 
-            _profileEditorViewModel.Reset();
-            _profileEditorViewModel.Profile = CreateProfilePreview;
+            ProfileEditorViewModel profileEditorViewModel = new()
+            {
+                Profile = CreateProfilePreview,
+            };
 
-            _navigationService.NavigateWithHierarchy(typeof(ProfileEditorPage));
+            _navigationService.NavigateWithHierarchy(typeof(ProfileEditorPage), profileEditorViewModel);
         }
     }
 }

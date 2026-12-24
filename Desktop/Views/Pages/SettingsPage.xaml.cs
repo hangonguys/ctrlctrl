@@ -1,5 +1,4 @@
 ﻿using Desktop.ViewModels.Pages;
-using System.Windows.Controls;
 using Wpf.Ui.Abstractions.Controls;
 
 namespace Desktop.Views.Pages

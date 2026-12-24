@@ -8,8 +8,9 @@
     xmlns:local="clr-namespace:Desktop.Views.Pages"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:viewModel="clr-namespace:Desktop.ViewModels.Pages"
     Title="ProfileEditorPage"
-    d:DataContext="{d:DesignInstance local:ProfileEditorPage,
+    d:DataContext="{d:DesignInstance viewModel:ProfileEditorViewModel,
                                      IsDesignTimeCreatable=False}"
     d:DesignHeight="450"
     d:DesignWidth="800"
@@ -37,10 +38,10 @@
             Grid.Row="1"
             Background="Transparent"
             ClipToBounds="True"
-            Cursor="{Binding ViewModel.EditorCursor}">
+            Cursor="{Binding EditorCursor}">
             <i:Interaction.Triggers>
                 <i:EventTrigger EventName="Loaded">
-                    <i:InvokeCommandAction Command="{Binding LoadedActionCommand}" />
+                    <i:InvokeCommandAction Command="{Binding LoadedActionCommand, RelativeSource={RelativeSource AncestorType=Page}}" />
                 </i:EventTrigger>
                 <i:EventTrigger EventName="MouseWheel">
                     <i:InvokeCommandAction Command="{Binding ScrollWheelActionCommand}" PassEventArgsToCommand="True" />
@@ -56,11 +57,11 @@
                 </i:EventTrigger>
             </i:Interaction.Triggers>
 
-            <controls:ProfileViewport IsEditable="True" Profile="{Binding ViewModel.Profile}">
+            <controls:ProfileViewport IsEditable="True" Profile="{Binding Profile}">
                 <controls:ProfileViewport.RenderTransform>
                     <TransformGroup>
-                        <ScaleTransform ScaleX="{Binding ViewModel.Scale}" ScaleY="{Binding ViewModel.Scale}" />
-                        <TranslateTransform X="{Binding ViewModel.OffsetX}" Y="{Binding ViewModel.OffsetY}" />
+                        <ScaleTransform ScaleX="{Binding Scale}" ScaleY="{Binding Scale}" />
+                        <TranslateTransform X="{Binding OffsetX}" Y="{Binding OffsetY}" />
                     </TransformGroup>
                 </controls:ProfileViewport.RenderTransform>
             </controls:ProfileViewport>
