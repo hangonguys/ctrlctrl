@@ -91,8 +91,11 @@ namespace Desktop
                 services.AddSingleton<DevicesPage>();
                 services.AddSingleton<DevicesViewModel>();
 
-                services.AddSingleton<ProfilesViewModel>();
                 services.AddSingleton<ProfilesPage>();
+                services.AddSingleton<ProfilesViewModel>();
+
+                services.AddSingleton<ProfileEditorPage>();
+                services.AddSingleton<ProfileEditorViewModel>();
 
                 services.AddSingleton<SettingsPage>();
                 services.AddSingleton<SettingsViewModel>();
