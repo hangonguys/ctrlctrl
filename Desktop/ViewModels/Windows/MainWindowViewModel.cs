@@ -47,7 +47,7 @@ namespace Desktop.ViewModels.Windows
         ];
 
         [RelayCommand]
-        public void OnSizeChanged(SizeChangedEventArgs ev)
+        private void OnSizeChanged(SizeChangedEventArgs ev)
         {
             if (!ev.WidthChanged) return;
             if ((ev.NewSize.Width >= 1024) != IsPaneOpen)
@@ -55,13 +55,10 @@ namespace Desktop.ViewModels.Windows
         }
 
         [RelayCommand]
-        public static void OnOpen()
-        {
-            Application.Current.MainWindow?.Show();
-        }
+        private static void OnOpen() => Application.Current.MainWindow?.Show();
 
         [RelayCommand]
-        public void OnOpenDevices()
+        private void OnOpenDevices()
         {
             var navigationWindow = (INavigationWindow)serviceProvider.GetService(typeof(INavigationWindow))!;
             navigationWindow.Navigate(typeof(Views.Pages.DevicesPage));
@@ -70,13 +67,10 @@ namespace Desktop.ViewModels.Windows
         }
 
         [RelayCommand]
-        public static void OnRestartServer()
-        {
-            WeakReferenceMessenger.Default.Send(new ServiceRestartMessage());
-        }
+        private static void OnRestartServer() => WeakReferenceMessenger.Default.Send(new ServiceRestartMessage());
 
         [RelayCommand]
-        public void OnOpenSettings()
+        private void OnOpenSettings()
         {
             var navigationWindow = (INavigationWindow)serviceProvider.GetService(typeof(INavigationWindow))!;
             navigationWindow.Navigate(typeof(Views.Pages.SettingsPage));
@@ -85,9 +79,6 @@ namespace Desktop.ViewModels.Windows
         }
 
         [RelayCommand]
-        public static void OnExit()
-        {
-            Application.Current.Shutdown();
-        }
+        private static void OnExit() => Application.Current.Shutdown();
     }
 }
