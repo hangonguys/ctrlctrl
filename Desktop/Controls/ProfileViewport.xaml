@@ -22,14 +22,15 @@
             </i:EventTrigger>
         </i:Interaction.Triggers>
         <Border
-            helpers:AnimatedSize.Height="{Binding ProfileDefinition.Height, RelativeSource={RelativeSource AncestorType=UserControl}}"
+            helpers:AnimatedSize.Height="{Binding Profile.Height, RelativeSource={RelativeSource AncestorType=UserControl}}"
             helpers:AnimatedSize.Power="0.085"
-            helpers:AnimatedSize.Width="{Binding ProfileDefinition.Width, RelativeSource={RelativeSource AncestorType=UserControl}}"
+            helpers:AnimatedSize.Width="{Binding Profile.Width, RelativeSource={RelativeSource AncestorType=UserControl}}"
             Background="{ui:ThemeResource SolidBackgroundFillColorTertiaryBrush}"
             BorderBrush="{ui:ThemeResource CardStrokeColorDefaultBrush}"
             BorderThickness="{Binding InternalBorderThickness, RelativeSource={RelativeSource AncestorType=UserControl}}"
             CornerRadius="{Binding InternalCornerRadius, RelativeSource={RelativeSource AncestorType=UserControl}}">
-            <local:ProfileLayout IsEditable="{Binding IsEditable, RelativeSource={RelativeSource AncestorType=UserControl}}" ProfileDefinition="{Binding ProfileDefinition, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+
+            <local:ProfileLayout IsEditable="{Binding IsEditable, RelativeSource={RelativeSource AncestorType=UserControl}}" Profile="{Binding Profile, RelativeSource={RelativeSource AncestorType=UserControl}}" />
 
             <Border.Triggers>
                 <EventTrigger RoutedEvent="Binding.TargetUpdated">
@@ -44,6 +45,7 @@
                     </BeginStoryboard>
                 </EventTrigger>
             </Border.Triggers>
+
         </Border>
     </Viewbox>
 </UserControl>

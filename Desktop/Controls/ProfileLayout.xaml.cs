@@ -9,7 +9,7 @@ using System.Windows.Media;
 
 namespace Desktop.Controls
 {
-    [DependencyProperty<ProfileDefinition>("ProfileDefinition")]
+    [DependencyProperty<ProfileDefinition>("Profile")]
     [DependencyProperty<bool>("IsEditable", DefaultValue = false)]
     public partial class ProfileLayout : UserControl
     {

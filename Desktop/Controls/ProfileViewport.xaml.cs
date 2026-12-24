@@ -4,7 +4,7 @@ using System.Windows.Controls;
 
 namespace Desktop.Controls
 {
-    [DependencyProperty<ProfileDefinition>("ProfileDefinition")]
+    [DependencyProperty<ProfileDefinition>("Profile")]
     [DependencyProperty<bool>("IsEditable", DefaultValue = false)]
 
     [DependencyProperty<double>("BorderThickness", DefaultValue = 2)]
@@ -18,7 +18,7 @@ namespace Desktop.Controls
             InitializeComponent();
         }
 
-        partial void OnProfileDefinitionChanged() => BorderSync();
+        partial void OnProfileChanged() => BorderSync();
 
         partial void OnBorderThicknessChanged() => BorderSync();
         partial void OnCornerRadiusChanged() => BorderSync();
@@ -26,17 +26,17 @@ namespace Desktop.Controls
         [RelayCommand]
         public void BorderSync()
         {
-            if (ProfileDefinition is null)
+            if (Profile is null)
                 return;
 
-            if (ProfileDefinition.Width <= 0 || ProfileDefinition.Height <= 0)
+            if (Profile.Width <= 0 || Profile.Height <= 0)
                 return;
             if (ActualWidth <= 0 || ActualHeight <= 0)
                 return;
 
             double scale = Math.Min(
-                ActualWidth / ProfileDefinition.Width,
-                ActualHeight / ProfileDefinition.Height
+                ActualWidth / Profile.Width,
+                ActualHeight / Profile.Height
             );
 
             if (scale <= 0)
