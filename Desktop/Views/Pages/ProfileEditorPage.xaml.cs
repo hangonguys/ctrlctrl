@@ -5,9 +5,6 @@ using Wpf.Ui.Abstractions.Controls;
 
 namespace Desktop.Views.Pages
 {
-    /// <summary>
-    /// Interaction logic for EditorPage.xaml
-    /// </summary>
     public partial class ProfileEditorPage : INavigableView<ProfileEditorViewModel>
     {
         public ProfileEditorViewModel ViewModel { get; }
@@ -16,9 +13,11 @@ namespace Desktop.Views.Pages
         private bool _panning = false;
         private AdornerLayer? _editorAdornerLayer;
 
-        public ProfileEditorPage()
+        public ProfileEditorPage(ProfileEditorViewModel viewModel)
         {
-            ViewModel = new();
+            ViewModel = viewModel;
+
+            DataContext = this;
             InitializeComponent();
         }
 
