@@ -22,7 +22,7 @@ namespace Desktop.ViewModels.Pages
         {
             Buttons = [ new() {
                         KeyCode = Xbox360Button.A,
-                        Transform = new() { Height = 100, Width = 100, X = 0, Y = 0, Rotation = 0},
+                        Transform = new() { Height = 100, Width = 100, X = 0, Y = 0 },
                         Properties = new() { BorderColor = Color.FromRgb(255, 0, 0), FilledColor = Color.FromRgb(0, 255, 0) },
                     } ]
         };
