@@ -3,7 +3,7 @@ using System.Windows.Media;
 
 namespace Desktop.Helpers
 {
-    public static class AnimatedSize
+    public static class AnimatedStuff
     {
         private sealed class AxisState
         {
@@ -13,23 +13,38 @@ namespace Desktop.Helpers
         }
 
         private static readonly DependencyProperty WidthStateProperty =
-            DependencyProperty.RegisterAttached("WidthState", typeof(AxisState), typeof(AnimatedSize));
+            DependencyProperty.RegisterAttached("WidthState", typeof(AxisState), typeof(AnimatedStuff));
         private static readonly DependencyProperty HeightStateProperty =
-            DependencyProperty.RegisterAttached("HeightState", typeof(AxisState), typeof(AnimatedSize));
+            DependencyProperty.RegisterAttached("HeightState", typeof(AxisState), typeof(AnimatedStuff));
+
+        private static readonly DependencyProperty XStateProperty =
+            DependencyProperty.RegisterAttached("XState", typeof(AxisState), typeof(AnimatedStuff));
+        private static readonly DependencyProperty YStateProperty =
+            DependencyProperty.RegisterAttached("YState", typeof(AxisState), typeof(AnimatedStuff));
 
         public static readonly DependencyProperty PowerProperty =
-            DependencyProperty.RegisterAttached("Power", typeof(double), typeof(AnimatedSize),
+            DependencyProperty.RegisterAttached("Power", typeof(double), typeof(AnimatedStuff),
                 new PropertyMetadata(0.08));
 
         public static readonly DependencyProperty WidthProperty =
-            DependencyProperty.RegisterAttached("Width", typeof(double), typeof(AnimatedSize),
+            DependencyProperty.RegisterAttached("Width", typeof(double), typeof(AnimatedStuff),
                 new PropertyMetadata(double.NaN,
                     (d, e) => OnChanged(d, FrameworkElement.WidthProperty, WidthStateProperty, e)));
 
         public static readonly DependencyProperty HeightProperty =
-           DependencyProperty.RegisterAttached("Height", typeof(double), typeof(AnimatedSize),
+           DependencyProperty.RegisterAttached("Height", typeof(double), typeof(AnimatedStuff),
                new PropertyMetadata(double.NaN,
                    (d, e) => OnChanged(d, FrameworkElement.HeightProperty, HeightStateProperty, e)));
+
+        public static readonly DependencyProperty XProperty =
+            DependencyProperty.RegisterAttached("X", typeof(double), typeof(AnimatedStuff),
+                new PropertyMetadata(double.NaN,
+                    (d, e) => OnChanged(d, TranslateTransform.XProperty, XStateProperty, e)));
+
+        public static readonly DependencyProperty YProperty =
+           DependencyProperty.RegisterAttached("Y", typeof(double), typeof(AnimatedStuff),
+               new PropertyMetadata(double.NaN,
+                   (d, e) => OnChanged(d, TranslateTransform.YProperty, YStateProperty, e)));
 
         public static void SetPower(DependencyObject d, double v) => d.SetValue(PowerProperty, v);
         public static double GetPower(DependencyObject d) => (double)d.GetValue(PowerProperty);
@@ -37,6 +52,24 @@ namespace Desktop.Helpers
         public static double GetWidth(DependencyObject d) => (double)d.GetValue(WidthProperty);
         public static void SetHeight(DependencyObject d, double v) => d.SetValue(HeightProperty, v);
         public static double GetHeight(DependencyObject d) => (double)d.GetValue(HeightProperty);
+        public static void SetX(DependencyObject d, double v) => d.SetValue(XProperty, v);
+        public static double GetX(DependencyObject d) => (double)d.GetValue(XProperty);
+        public static void SetY(DependencyObject d, double v) => d.SetValue(YProperty, v);
+        public static double GetY(DependencyObject d) => (double)d.GetValue(YProperty);
+
+        private static DependencyObject GetTarget(FrameworkElement fe, DependencyProperty prop)
+        {
+            if (prop != TranslateTransform.XProperty && prop != TranslateTransform.YProperty)
+                return fe;
+
+            if (fe.RenderTransform is not TranslateTransform target || target.IsFrozen)
+            {
+                target = new TranslateTransform();
+                fe.RenderTransform = target;
+            }
+
+            return target;
+        }
 
         private static void OnChanged(DependencyObject d, DependencyProperty prop,
                                       DependencyProperty stateProp, DependencyPropertyChangedEventArgs e)
@@ -44,7 +77,8 @@ namespace Desktop.Helpers
             if (d is not FrameworkElement fe) return;
 
             double to = (double)e.NewValue;
-            double current = (double)fe.GetValue(prop);
+            DependencyObject target = GetTarget(fe, prop);
+            double current = (double)target.GetValue(prop);
 
             var axis = (AxisState?)fe.GetValue(stateProp);
             if (axis == null)
@@ -56,7 +90,7 @@ namespace Desktop.Helpers
             if (double.IsNaN(to) || double.IsNaN(current))
             {
                 Stop(axis);
-                fe.SetValue(prop, to);
+                target.SetValue(prop, double.IsNaN(to) && target != fe ? 0.0 : to);
                 return;
             }
 
@@ -66,6 +100,7 @@ namespace Desktop.Helpers
         private static void Animate(FrameworkElement fe, AxisState axis, DependencyProperty prop,
                                     double smoothTime, double to)
         {
+            DependencyObject target = GetTarget(fe, prop);
             axis.Target = to;
             if (axis.IsAnimating) return;
 
@@ -78,7 +113,7 @@ namespace Desktop.Helpers
                 double dt = (now - last) / (double)Stopwatch.Frequency;
                 last = now;
 
-                double pos = (double)fe.GetValue(prop);
+                double pos = (double)target.GetValue(prop);
                 double next = pos + (axis.Target - pos) * (1 - Math.Exp(-dt / smoothTime));
 
                 if (Math.Abs(axis.Target - next) < 0.5)
@@ -87,7 +122,7 @@ namespace Desktop.Helpers
                     Stop(axis);
                 }
 
-                fe.SetValue(prop, next);
+                target.SetValue(prop, next);
             }
 
             axis.Handler = handler;
@@ -99,7 +134,7 @@ namespace Desktop.Helpers
                 if (axis.IsAnimating)
                 {
                     Stop(axis);
-                    fe.SetValue(prop, axis.Target);
+                    target.SetValue(prop, axis.Target);
                 }
             }
             fe.Unloaded += unloaded;

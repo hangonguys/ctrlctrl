@@ -22,9 +22,9 @@
             </i:EventTrigger>
         </i:Interaction.Triggers>
         <Border
-            helpers:AnimatedSize.Height="{Binding Profile.Height, RelativeSource={RelativeSource AncestorType=UserControl}}"
-            helpers:AnimatedSize.Power="0.085"
-            helpers:AnimatedSize.Width="{Binding Profile.Width, RelativeSource={RelativeSource AncestorType=UserControl}}"
+            helpers:AnimatedStuff.Height="{Binding Profile.Height, RelativeSource={RelativeSource AncestorType=UserControl}}"
+            helpers:AnimatedStuff.Power="0.085"
+            helpers:AnimatedStuff.Width="{Binding Profile.Width, RelativeSource={RelativeSource AncestorType=UserControl}}"
             Background="{ui:ThemeResource SolidBackgroundFillColorTertiaryBrush}"
             BorderBrush="{ui:ThemeResource CardStrokeColorDefaultBrush}"
             BorderThickness="{Binding InternalBorderThickness, RelativeSource={RelativeSource AncestorType=UserControl}}"
