@@ -60,44 +60,106 @@
         </controls:ProfileViewport>
 
         <DockPanel LastChildFill="False">
-            <ui:CardControl
+            <Grid
                 Margin="16,16"
-                Padding="2"
                 HorizontalAlignment="Left"
-                CornerRadius="8"
+                ClipToBounds="True"
                 DockPanel.Dock="Top">
-                <ui:CardControl.Header>
-                    <Menu>
-                        <ui:MenuItem
-                            FontWeight="SemiBold"
-                            Header="{Binding Profile.ProfileName}"
-                            Icon="{ui:SymbolIcon Symbol=SlideLayout24,
-                                                 FontSize=20}" />
+                <Grid.RowDefinitions>
+                    <RowDefinition />
+                    <RowDefinition />
+                </Grid.RowDefinitions>
 
-                        <Separator Margin="2,4" />
+                <Grid.Resources>
+                    <Style TargetType="controls:EditorSettingFlyIn">
+                        <Setter Property="Grid.Row" Value="1" />
+                        <Setter Property="Margin" Value="0,8" />
+                        <Setter Property="HorizontalAlignment" Value="Left" />
+                        <Setter Property="VerticalAlignment" Value="Top" />
+                        <Setter Property="CornerRadius" Value="8" />
+                    </Style>
+                </Grid.Resources>
 
-                        <ui:MenuItem Icon="{ui:SymbolIcon Symbol=Ruler16, FontSize=20}">
-                            <ui:MenuItem.Header>
-                                <MultiBinding Converter="{StaticResource DimensionBindingConverter}">
-                                    <Binding Path="Profile.Width" />
-                                    <Binding Path="Profile.Height" />
-                                </MultiBinding>
-                            </ui:MenuItem.Header>
-                        </ui:MenuItem>
+                <ui:CardControl
+                    Grid.Row="0"
+                    Padding="2"
+                    HorizontalAlignment="Left"
+                    CornerRadius="8">
+                    <ui:CardControl.Header>
+                        <Menu>
+                            <ui:MenuItem MaxWidth="240" Icon="{ui:SymbolIcon Symbol=SlideLayout24, FontSize=20}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="Click">
+                                        <i:InvokeCommandAction Command="{Binding RenamePanelCommand}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
 
-                        <ui:MenuItem
-                            FontWeight="SemiBold"
-                            Header="Manage activation"
-                            Icon="{ui:SymbolIcon Symbol=Eye12,
-                                                 FontSize=20}" />
-                        <ui:MenuItem
-                            FontWeight="SemiBold"
-                            Header="Live Preview"
-                            Icon="{ui:SymbolIcon Symbol=Live24,
-                                                 FontSize=20}" />
-                    </Menu>
-                </ui:CardControl.Header>
-            </ui:CardControl>
+                                <ui:MenuItem.Header>
+                                    <TextBlock
+                                        FontWeight="SemiBold"
+                                        Text="{Binding Profile.ProfileName}"
+                                        TextTrimming="CharacterEllipsis" />
+                                </ui:MenuItem.Header>
+                            </ui:MenuItem>
+
+                            <Separator Margin="2,4" />
+
+                            <ui:MenuItem Icon="{ui:SymbolIcon Symbol=Ruler16, FontSize=20}">
+                                <ui:MenuItem.Header>
+                                    <MultiBinding Converter="{StaticResource DimensionBindingConverter}">
+                                        <Binding Path="Profile.Width" />
+                                        <Binding Path="Profile.Height" />
+                                    </MultiBinding>
+                                </ui:MenuItem.Header>
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="Click">
+                                        <i:InvokeCommandAction Command="{Binding DimensionPanelCommand}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </ui:MenuItem>
+
+                            <ui:MenuItem Header="Manage activation" Icon="{ui:SymbolIcon Symbol=Eye12, FontSize=20}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="Click">
+                                        <i:InvokeCommandAction Command="{Binding ActivationPanelCommand}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </ui:MenuItem>
+
+                            <ui:MenuItem Header="Live Preview" Icon="{ui:SymbolIcon Symbol=Live24, FontSize=20}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="Click">
+                                        <i:InvokeCommandAction Command="{Binding LivePreviewPanelCommand}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </ui:MenuItem>
+                        </Menu>
+                    </ui:CardControl.Header>
+                </ui:CardControl>
+
+                <controls:EditorSettingFlyIn Width="240" IsOpen="{Binding IsRenameOpen}">
+                    <StackPanel>
+                        <TextBlock Margin="0,0,0,12" FontSize="16">Rename profile</TextBlock>
+                        <ui:TextBox Text="{Binding Profile.ProfileName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+                </controls:EditorSettingFlyIn>
+
+                <controls:EditorSettingFlyIn IsOpen="{Binding IsDimensionOpen}">
+                    <StackPanel>
+                        <TextBlock Margin="0,0,0,12" FontSize="16">Change dimension</TextBlock>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Margin="0,0,8,0" VerticalAlignment="Center">Width:</TextBlock>
+                            <ui:TextBox Text="{Binding Profile.Width, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Margin="12,0,8,0" VerticalAlignment="Center">Height:</TextBlock>
+                            <ui:TextBox Text="{Binding Profile.Height, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                    </StackPanel>
+                </controls:EditorSettingFlyIn>
+
+                <controls:EditorSettingFlyIn IsOpen="{Binding IsActivationOpen}" />
+
+                <controls:EditorSettingFlyIn IsOpen="{Binding IsLivePreviewOpen}" />
+            </Grid>
 
             <ui:CardControl
                 Margin="16,16"

@@ -1,4 +1,5 @@
 ﻿using Desktop.Models;
+using System.Diagnostics;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Input;
@@ -20,6 +21,18 @@ namespace Desktop.ViewModels.Pages
         public partial double OffsetY { get; set; } = 0;
 
         [ObservableProperty]
+        public partial bool IsRenameOpen { get; set; } = false;
+
+        [ObservableProperty]
+        public partial bool IsDimensionOpen { get; set; } = false;
+
+        [ObservableProperty]
+        public partial bool IsActivationOpen { get; set; } = false;
+
+        [ObservableProperty]
+        public partial bool IsLivePreviewOpen { get; set; } = false;
+
+        [ObservableProperty]
         public partial ProfileDefinition? Profile { get; set; }
 
         private Grid? _editorGrid;
@@ -34,7 +47,7 @@ namespace Desktop.ViewModels.Pages
         }
 
         [RelayCommand]
-        public void ScrollWheelAction(MouseWheelEventArgs ev)
+        private void ScrollWheelAction(MouseWheelEventArgs ev)
         {
             var ctrl = Keyboard.IsKeyDown(Key.LeftCtrl);
             var shift = Keyboard.IsKeyDown(Key.LeftShift);
@@ -71,7 +84,7 @@ namespace Desktop.ViewModels.Pages
         }
 
         [RelayCommand]
-        public void MouseDownAction(MouseButtonEventArgs ev)
+        private void MouseDownAction(MouseButtonEventArgs ev)
         {
             if (ev.ChangedButton != MouseButton.Middle)
                 return;
@@ -84,7 +97,7 @@ namespace Desktop.ViewModels.Pages
         }
 
         [RelayCommand]
-        public void MouseMoveAction(MouseEventArgs ev)
+        private void MouseMoveAction(MouseEventArgs ev)
         {
             if (!_panning) return;
 
@@ -97,7 +110,7 @@ namespace Desktop.ViewModels.Pages
         }
 
         [RelayCommand]
-        public void MouseUpAction(MouseButtonEventArgs ev)
+        private void MouseUpAction(MouseButtonEventArgs ev)
         {
             if (ev.ChangedButton != MouseButton.Middle)
                 return;
@@ -108,7 +121,47 @@ namespace Desktop.ViewModels.Pages
             _panning = false;
         }
 
-        public void ResetEditorStates()
+        [RelayCommand]
+        private void RenamePanel()
+        {
+            bool tmp = IsRenameOpen;
+            ResetSidePanels();
+            IsRenameOpen = !tmp;
+        }
+
+        [RelayCommand]
+        private void DimensionPanel()
+        {
+            bool tmp = IsDimensionOpen;
+            ResetSidePanels();
+            IsDimensionOpen = !tmp;
+        }
+
+        [RelayCommand]
+        private void ActivationPanel()
+        {
+            bool tmp = IsActivationOpen;
+            ResetSidePanels();
+            IsActivationOpen = !tmp;
+        }
+
+        [RelayCommand]
+        private void LivePreviewPanel()
+        {
+            bool tmp = IsLivePreviewOpen;
+            ResetSidePanels();
+            IsLivePreviewOpen = !tmp;
+        }
+
+        public void ResetSidePanels()
+        {
+            IsRenameOpen = false;
+            IsDimensionOpen = false;
+            IsActivationOpen = false;
+            IsLivePreviewOpen = false;
+        }
+
+        public void ResetEditorPosition()
         {
             EditorCursor = Cursors.Arrow;
             Scale = 1;
