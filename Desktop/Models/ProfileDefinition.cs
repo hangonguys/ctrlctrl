@@ -16,7 +16,7 @@ namespace Desktop.Models
         public partial string ProfileName { get; set; } = profileName;
 
         [ObservableProperty]
-        public partial List<string> ActiveExecutables { get; set; } = [];
+        public partial ObservableCollection<string> ActivationPrograms { get; set; } = [];
 
         [ObservableProperty]
         public partial double Width { get; set; } = width;
