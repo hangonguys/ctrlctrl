@@ -139,26 +139,104 @@
 
                 <controls:EditorSettingFlyIn Width="240" IsOpen="{Binding IsRenameOpen}">
                     <StackPanel>
-                        <TextBlock Margin="0,0,0,12" FontSize="16">Rename profile</TextBlock>
+                        <TextBlock Margin="0,0,0,16" FontSize="18">Rename profile:</TextBlock>
                         <ui:TextBox Text="{Binding Profile.ProfileName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                     </StackPanel>
                 </controls:EditorSettingFlyIn>
 
                 <controls:EditorSettingFlyIn IsOpen="{Binding IsDimensionOpen}">
                     <StackPanel>
-                        <TextBlock Margin="0,0,0,12" FontSize="16">Change dimension</TextBlock>
+                        <TextBlock Margin="0,0,0,16" FontSize="18">Change dimension:</TextBlock>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Margin="0,0,8,0" VerticalAlignment="Center">Width:</TextBlock>
-                            <ui:TextBox Text="{Binding Profile.Width, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <ui:NumberBox Text="{Binding Profile.Width, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                             <TextBlock Margin="12,0,8,0" VerticalAlignment="Center">Height:</TextBlock>
-                            <ui:TextBox Text="{Binding Profile.Height, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <ui:NumberBox Text="{Binding Profile.Height, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                         </StackPanel>
                     </StackPanel>
                 </controls:EditorSettingFlyIn>
 
-                <controls:EditorSettingFlyIn IsOpen="{Binding IsActivationOpen}" />
+                <controls:EditorSettingFlyIn
+                    MinWidth="360"
+                    MaxHeight="374"
+                    IsOpen="{Binding IsActivationOpen}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
 
-                <controls:EditorSettingFlyIn IsOpen="{Binding IsLivePreviewOpen}" />
+                        <TextBlock
+                            Grid.Row="0"
+                            Margin="0,0,0,12"
+                            FontSize="18">
+                            Profile activation:
+                        </TextBlock>
+
+                        <DockPanel
+                            Grid.Row="1"
+                            Margin="0,0,0,8"
+                            LastChildFill="False">
+                            <Button Command="{Binding PromptSelectProgramsCommand}" DockPanel.Dock="Left">Add Executable</Button>
+                            <ui:Button DockPanel.Dock="Right" Icon="{ui:SymbolIcon Delete24}" />
+                            <TextBlock
+                                Margin="0,0,8,0"
+                                VerticalAlignment="Center"
+                                DockPanel.Dock="Right" />
+                        </DockPanel>
+
+                        <ScrollViewer
+                            Grid.Row="2"
+                            HorizontalScrollBarVisibility="Disabled"
+                            VerticalScrollBarVisibility="Auto">
+                            <ItemsControl ItemsSource="{Binding Profile.ActivationPrograms}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <ui:CardControl Icon="{ui:SymbolIcon AppGeneric20, FontSize=24}">
+                                            <ui:CardControl.Header>
+                                                <ui:TextBlock
+                                                    Margin="0"
+                                                    FontTypography="BodyStrong"
+                                                    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                                    Text="{Binding}"
+                                                    TextWrapping="WrapWithOverflow" />
+                                            </ui:CardControl.Header>
+                                            <ui:CardControl.Content>
+                                                <CheckBox />
+                                            </ui:CardControl.Content>
+                                        </ui:CardControl>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Grid>
+                </controls:EditorSettingFlyIn>
+
+                <controls:EditorSettingFlyIn MinWidth="360" IsOpen="{Binding IsLivePreviewOpen}">
+                    <StackPanel>
+                        <TextBlock Margin="0,0,0,16" FontSize="18">See live preview:</TextBlock>
+                        <ItemsControl ItemsSource="{Binding ClientsCentral.ObservableClients, RelativeSource={RelativeSource AncestorType=Page}}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <ui:CardControl Icon="{ui:SymbolIcon XboxController20, FontSize=24}">
+                                        <ui:CardControl.Header>
+                                            <ui:TextBlock
+                                                Margin="0"
+                                                FontTypography="BodyStrong"
+                                                Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                                Text="{Binding Value.DeviceName}"
+                                                TextWrapping="WrapWithOverflow" />
+                                        </ui:CardControl.Header>
+                                        <ui:CardControl.Content>
+                                            <CheckBox />
+                                        </ui:CardControl.Content>
+                                    </ui:CardControl>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </controls:EditorSettingFlyIn>
             </Grid>
 
             <ui:CardControl

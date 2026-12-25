@@ -1,4 +1,5 @@
-﻿using Desktop.ViewModels.Pages;
+﻿using Desktop.Services;
+using Desktop.ViewModels.Pages;
 using System.Windows.Controls;
 
 namespace Desktop.Views.Pages
@@ -7,8 +8,11 @@ namespace Desktop.Views.Pages
     {
         public ProfileEditorViewModel? ViewModel => DataContext as ProfileEditorViewModel;
 
-        public ProfileEditorPage()
+        public ClientsCentral ClientsCentral { get; private set; }
+
+        public ProfileEditorPage(ClientsCentral clientsCentral)
         {
+            ClientsCentral = clientsCentral;
             InitializeComponent();
         }
 
