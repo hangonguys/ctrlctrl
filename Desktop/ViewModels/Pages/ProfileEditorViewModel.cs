@@ -47,6 +47,25 @@ namespace Desktop.ViewModels.Pages
         }
 
         [RelayCommand]
+        private void PromptSelectPrograms()
+        {
+            using System.Windows.Forms.OpenFileDialog dialog = new();
+            dialog.Title = "Select activation executables";
+            dialog.Multiselect = true;
+            dialog.Filter = "Executable Files (*.exe)|*.exe";
+            dialog.FilterIndex = 1;
+            dialog.RestoreDirectory = true;
+
+            if (dialog.ShowDialog() != System.Windows.Forms.DialogResult.OK)
+                return;
+
+            foreach (string path in dialog.FileNames)
+            {
+                Profile?.ActivationPrograms.Add(path);
+            }
+        }
+
+        [RelayCommand]
         private void ScrollWheelAction(MouseWheelEventArgs ev)
         {
             var ctrl = Keyboard.IsKeyDown(Key.LeftCtrl);
